@@ -515,7 +515,7 @@ Rust reference pass (branch `feat/rust-port`, 2026-12-06):
 | Toolchain review | Homebrew Rust 1.100.1 official bottle; Cargo/rustc hashes recorded | accepted, point release fixes an Iterator regression |
 | Toolchain re-pin | dispatcher, supervisor and launcher pins advanced | `agent-safe cargo --version` → `cargo 1.100.1` |
 | Admission | `agent-safe --status` after re-pin | PASS, exit 0 |
-| Rust unit tests | `agent-safe cargo test --offline --locked` | 49 tests, 0 failed; execution `4604c604115f45c19d4b0daae12ffb6a` |
-| Rust build | `agent-safe cargo build --offline --locked` | exit 0; execution `b7d7c0e8b019422995c7fb475795320b` |
+| Rust unit tests | `agent-safe cargo test --offline --locked` | 49 tests, 0 failed; execution `981211247e0d4288b4f90de21a0e1331` |
+| Rust build | `agent-safe cargo build --offline --locked` | exit 0; execution `2498d88e8a8d448da81b395d2bee3f83` |
 | Live differential | `god-governance --status` vs `agent-safe --status` | both PASS, exit 0 |
 | Python suite | `python3 -B -m unittest discover -s tests` | 104 tests, 1 skipped, 0 failed |

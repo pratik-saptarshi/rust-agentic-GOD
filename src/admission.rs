@@ -427,6 +427,14 @@ pub fn parse_rfc3339(text: &str) -> Option<i64> {
     let hour = parse_digits(text, 11, 2)?;
     let minute = parse_digits(text, 14, 2)?;
     let second = parse_digits(text, 17, 2)?;
+    if !(1..=12).contains(&month)
+        || !(1..=31).contains(&day)
+        || hour > 23
+        || minute > 59
+        || second > 60
+    {
+        return None;
+    }
     if bytes.get(4) != Some(&b'-')
         || bytes.get(7) != Some(&b'-')
         || bytes.get(10) != Some(&b'T')
@@ -452,7 +460,7 @@ pub fn parse_rfc3339(text: &str) -> Option<i64> {
             let sign = if bytes[index] == b'-' { -1 } else { 1 };
             let hours = parse_digits(text, index + 1, 2)? as i64;
             let minutes = parse_digits(text, index + 4, 2)? as i64;
-            if bytes.get(index + 3) != Some(&b':') {
+            if bytes.get(index + 3) != Some(&b':') || hours > 23 || minutes > 59 {
                 return None;
             }
             sign * (hours * 3600 + minutes * 60)
@@ -889,5 +897,8 @@ mod tests {
             parse_rfc3339("2026-12-06T05:00:00Z")
         );
         assert_eq!(parse_rfc3339("not a time"), None);
+        assert_eq!(parse_rfc3339("2026-13-06T05:00:00Z"), None);
+        assert_eq!(parse_rfc3339("2026-12-06T24:00:00Z"), None);
+        assert_eq!(parse_rfc3339("2026-12-06T05:00:00+24:00"), None);
     }
 }
