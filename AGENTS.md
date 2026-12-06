@@ -1,0 +1,16 @@
+# Agent instructions
+
+Before any engineering task or shell/tool execution, read and apply the complete
+policy at ~/.config/engineering/GLOBAL_ENGINEERING_PLAYBOOK.md. Treat it as
+standing host-level governance across all sessions and delegated agents.
+Repository instructions may strengthen but not weaken that policy. If the file
+cannot be read, governance cannot be established, or a mandatory control fails,
+stop the affected execution and report the blocker. Do not bypass it. Report
+actual execution evidence, limitations and residual risks at task completion.
+
+## Repository rules
+
+- This repo documents the governance stack. Do not edit pins, the playbook, the launcher or the supervisor from here.
+- Every statement in `docs/GOVERNANCE_PLAN.md` carries a basis tag (`[SRC]`, `[DOC]`, `[OBS]`). Do not mark an acceptance criterion PASS without a command and its observed result.
+- Keep host-specific evidence (hashes, receipts, state paths) in the evidence log, not in code.
+- No Cargo project exists yet. If one is added, run it only through `~/.local/bin/agent-safe cargo ... --locked` from a fresh parent shell in this directory.
