@@ -69,7 +69,7 @@ Out of scope for this plan:
 | P0 | Baseline and document what exists (this file) | Each capability has features, tasks and acceptance criteria with a basis tag |
 | P1 | Reconcile drift and close documentation gaps (`GAP-01`, `GAP-02`) | Pins agree in all four places, with owner approval |
 | P2 | Add test seams and fix operational defects (`GAP-05`, `GAP-08`) | Negative-path criteria can run without touching real host files |
-| P3 | Consolidate into one codebase (proposed, owner decision, section 6) | A design review passes before any implementation |
+| P3 | Consolidate into one codebase (owner-approved Rust reference port; not deployed) | Rust reference port builds/tests through the governed chain and its live `--status` matches `agent-safe`; deployment remains a separate decision |
 
 ## 2. Capability map
 
@@ -398,22 +398,25 @@ Exit codes: 0 success, 1 usage/graph error, 2 partial or failed verification, 3 
 
 Pins live in four places: playbook section 9, the launcher `HASHES`, the dispatcher `HASHES`, and the supervisor fingerprint check.
 
-Live hashes on 2026-12-05:
+Live hashes after the 2026-12-06 toolchain re-pin:
 
-| Component | SHA-256 (live) | Matches playbook v1.2 section 9 |
+| Component | SHA-256 (live) | Matches playbook v1.3 section 9 |
 |---|---|---|
-| `agent-safe` | `441ef70b9f53566197857d4ba5976f90447edbbef3c76a198abc955b6601d69b` | no |
-| dispatcher v2 | `d18e632d0ee4b87356041e4276e06c4b98d82af4c03d003a4cc32a8461682680` | no |
-| supervisor v3.4.1 | `45c013242efc15578fdc717f92c37b62916a2980dae18c098fffa1a268b3b2d9` | no |
+| `agent-safe` | `e02edeb33e141590232bbe758dc4e129833d65e850beca0b24323ce351de654e` | yes |
+| dispatcher v2 | `8979eab056ae39c584f5410c0cb7fa9ff2671eb83a98b8e0c65b71f68c9bcda2` | yes |
+| supervisor v3.4.1 | `7fe2f680ea6d964974849a12df1963d9400d23c6ea30dacf1d92a2c9ce587536` | yes |
 | router `cargo-safe` | `a44ad8105b64be62a9a0c91cf81c0aa3731fa6a8931c1180633bf89d8af75f8e` | yes |
 
-The three that differ match a recorded change (`/Volumes/Build/rust/tools/merge-prs-scoped-approval-20261203`: `manifest-before.txt`, `manifest-after.txt`, and `.bak` copies). The "after" manifest equals the live hashes, and the launcher's and dispatcher's own pins agree with disk. So the playbook table is behind, not the host.
+The 2026-12-06 change reviewed Homebrew Rust 1.100.1, updated the
+dispatcher/supervisor/launcher identity pins in one chain, and updated playbook
+section 9. The router was unchanged. The previous Dec 3 manifest remains the
+record for the earlier supervisor change.
 
 - Tasks:
-  - T-08.1.1 `PLAN` owner-approved update of playbook section 9 (`GAP-01`). This document does not edit it.
+  - T-08.1.1 `DONE` owner-approved update of playbook section 9 (`GAP-01`).
   - T-08.1.2 `PLAN` single source for pins (`GAP-02`).
 - Outcome O-08.1: one answer to "what is the approved hash of X".
-- AC-08.1.1 Given the playbook table, then it equals the live hashes of its four rows. **FAIL** `[OBS]` for three rows.
+- AC-08.1.1 Given the playbook table, then it equals the live hashes of its four rows. **PASS** `[OBS]` after the 2026-12-06 re-pin.
 - AC-08.1.2 Given the launcher's pins, then they equal the live files. **PASS** `[OBS]` (admission passes).
 
 #### F-08.2 Scoped change records `[OBS]`
@@ -448,16 +451,16 @@ The three that differ match a recorded change (`/Volumes/Build/rust/tools/merge-
 | CAP-05 | 3 | 3 | 1 | 0 | 2 |
 | CAP-06 | 4 | 5 | 3 | 1 | 1 |
 | CAP-07 | 6 | 9 | 7 | 1 | 1 |
-| CAP-08 | 4 | 5 | 4 | 1 | 0 |
-| Total | 34 | 45 | 27 | 3 | 15 |
+| CAP-08 | 4 | 5 | 5 | 0 | 0 |
+| Total | 34 | 45 | 28 | 2 | 15 |
 
-Counts were produced by a script that tallies the `AC-` lines in this file by their bold status marker. Re-run the count whenever a criterion changes. The three FAIL results are `AC-06.2.2`, `AC-07.4.2` and `AC-08.1.1`.
+Counts were produced by a script that tallies the `AC-` lines in this file by their bold status marker. Re-run the count whenever a criterion changes. The two FAIL results are `AC-06.2.2` and `AC-07.4.2`.
 
 ## 5. Known gaps and risks
 
 | ID | Gap | Severity | Evidence | Next step |
 |---|---|---|---|---|
-| GAP-01 | Playbook section 9 hashes for `agent-safe`, dispatcher and supervisor are stale | medium (documentation drift, not tampering) | change manifests in `merge-prs-scoped-approval-20261203` | owner-approved playbook update |
+| GAP-01 | Playbook section 9 hashes for `agent-safe`, dispatcher and supervisor were stale | resolved 2026-12-06 (documentation drift, not tampering) | toolchain re-pin review and playbook v1.3 | closed; keep future changes in the same chain |
 | GAP-02 | `agent-safe` is not in its own hash list, and pins are duplicated in four places | medium | `HASHES` in source | single pin source plus a record for the launcher |
 | GAP-03 | Launcher blocks `CARGO_POLICY_ACTIVE`; the dispatcher's marker is `CARGO_POLICY_DISPATCH_ACTIVE`. The launcher also omits `CARGO` from its list | low (the dispatcher still rejects both) | both sources | align names |
 | GAP-04 | The router's `verification` category is only reachable through `CARGO_SAFE_CATEGORY`, which the launcher and dispatcher block. The dispatcher also says `agents` for `~/Build/*` where the router's own fallback says `main`; the dispatcher always exports the category, so the router rule never decides it | low, informational | both sources; `tests/test_routing.py` | confirm intent or remove |
@@ -475,9 +478,9 @@ Counts were produced by a script that tallies the `AC-` lines in this file by th
 ## 6. Open decisions for the owner
 
 1. Repository visibility. The repo was created private because this document names host paths and component hashes.
-2. Whether P3 (a single Rust implementation of the director, suggested by the repo name) is wanted, or whether the Python and Bash stack stays and only gets documented and tested.
+2. P3 (a single Rust implementation of the director) was owner-approved on 2026-12-06. The current result is a check-only Rust reference port of admission, dispatch policy, routing and config; it is not deployed and does not replace the installed chain.
 3. The Project title and linked repository for the live sync board (`T-07.3.2`, `T-07.3.3`).
-4. Whether to update playbook section 9 now (`T-08.1.1`).
+4. Playbook section 9 was updated to v1.3 on 2026-12-06 as part of the toolchain re-pin; future pin changes follow the same review-and-backup path.
 
 ## 7. Evidence log (this pass)
 
@@ -503,4 +506,16 @@ Reference implementation pass (branch `feat/reference-implementations`, details 
 | Mutation check | five breaks on a scratch copy | all caught |
 | Dispatcher candidate versus live | `diff` | one line, the supervisor pin |
 
-No Cargo build or test was run in this pass.
+No Cargo build or test was run in the original Python port pass. The Rust reference pass below is separate.
+
+Rust reference pass (branch `feat/rust-port`, 2026-12-06):
+
+| What | Command or source | Result |
+|---|---|---|
+| Toolchain review | Homebrew Rust 1.100.1 official bottle; Cargo/rustc hashes recorded | accepted, point release fixes an Iterator regression |
+| Toolchain re-pin | dispatcher, supervisor and launcher pins advanced | `agent-safe cargo --version` → `cargo 1.100.1` |
+| Admission | `agent-safe --status` after re-pin | PASS, exit 0 |
+| Rust unit tests | `agent-safe cargo test --offline --locked` | 49 tests, 0 failed; execution `4604c604115f45c19d4b0daae12ffb6a` |
+| Rust build | `agent-safe cargo build --offline --locked` | exit 0; execution `b7d7c0e8b019422995c7fb475795320b` |
+| Live differential | `god-governance --status` vs `agent-safe --status` | both PASS, exit 0 |
+| Python suite | `python3 -B -m unittest discover -s tests` | 104 tests, 1 skipped, 0 failed |
