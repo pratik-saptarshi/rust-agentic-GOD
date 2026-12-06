@@ -224,10 +224,7 @@ class Anonymizer:
             return ""
         if raw in self._repos:
             return self._repos[raw]
-        if "/" in raw:
-            owner, repo = raw.split("/", 1)
-        else:
-            owner, repo = raw, raw
+        owner = raw.split("/", 1)[0]
         if owner not in self._orgs:
             self._org_count += 1
             self._orgs[owner] = f"org-{self._org_count}"
