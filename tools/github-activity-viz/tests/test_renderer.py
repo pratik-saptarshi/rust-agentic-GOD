@@ -22,7 +22,7 @@ VH_RE = re.compile(r"\bvh\b|\b100vh\b")
 HEIGHT_FULL_RE = re.compile(r"height\s*:\s*100%")
 EXTERNAL_RE = re.compile(r"https?://")
 INLINE_SCRIPT_RE = re.compile(
-    r"<script(?![^>]*type=\"application/json\")[^>]*>(.*?)</script>",
+    r"<script(?![^>]*type=\"application/json\")[^>]*>(.*?)</script[^>]*>",
     re.IGNORECASE | re.DOTALL,
 )
 
