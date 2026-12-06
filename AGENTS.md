@@ -14,3 +14,6 @@ actual execution evidence, limitations and residual risks at task completion.
 - Every statement in `docs/GOVERNANCE_PLAN.md` carries a basis tag (`[SRC]`, `[DOC]`, `[OBS]`). Do not mark an acceptance criterion PASS without a command and its observed result.
 - Keep host-specific evidence (hashes, receipts, state paths) in the evidence log, not in code.
 - No Cargo project exists yet. If one is added, run it only through `~/.local/bin/agent-safe cargo ... --locked` from a fresh parent shell in this directory.
+- `god_governance/` is check-only. It must never exec a command, write to the host, or accept a command to run. Real pins live only in the git-ignored `config/host.local.json`; never commit them.
+- A change to the port must keep behavior identical to the installed script, or list the difference in section 4 of `docs/ANALYSIS_INSTALLED_SCRIPTS.md`.
+- Run `python3 -B -m unittest discover -s tests` before committing; gate the commit on its exit code.
