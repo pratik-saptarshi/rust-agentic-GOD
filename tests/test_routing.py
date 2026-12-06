@@ -59,6 +59,9 @@ class AgainstTheShell(unittest.TestCase):
         for ws in self.NON_ASCII:
             self.assertEqual(R.target_key(ws, utf8=False), shell_key(ws, LC_ALL="C"), ws)
 
+    @unittest.skipUnless(sys.platform == "darwin",
+                         "macOS (BSD) tr is multibyte-aware in UTF-8 locales; GNU tr is byte-oriented, so "
+                         "Linux CI cannot reproduce the host router's UTF-8 behaviour")
     def test_non_ascii_names_match_the_shell_in_a_utf8_locale(self):
         for ws in self.NON_ASCII:
             self.assertEqual(R.target_key(ws, utf8=True), shell_key(ws, LC_ALL="en_US.UTF-8"), ws)
