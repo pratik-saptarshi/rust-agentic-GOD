@@ -43,7 +43,7 @@ class Layout(unittest.TestCase):
         with self.assertRaises(C.ConfigError):
             C.HostConfig.for_home("/h", dict(GOOD, router="XYZ"))
         with self.assertRaises(C.ConfigError):
-            C.HostConfig.for_home("/h", dict(GOOD, router=GOOD["router"].upper()))
+            C.HostConfig.for_home("/h", dict(GOOD, router="AB" * 32))
 
 
 class PinsFile(unittest.TestCase):
