@@ -431,7 +431,7 @@ record for the earlier supervisor change.
 - FN-08.3.a the user's global instruction file points every agent session to the playbook. The playbook and runbook each have a `.sha256` companion.
 - Tasks: T-08.3.1 `DONE`.
 - Outcome O-08.3: the policy an agent reads is the one that was approved.
-- AC-08.3.1 Given the playbook, then its checksum equals its `.sha256` file. **PASS** `[OBS]` (`2777d183…`, version 1.2).
+- AC-08.3.1 Given the playbook, then its checksum equals its `.sha256` file. **PASS** `[OBS]` (`49f762f0…`, version 1.3).
 
 #### F-08.4 Protected roots and retention `[DOC]`
 
@@ -489,7 +489,7 @@ Counts were produced by a script that tallies the `AC-` lines in this file by th
 | Admission from the new repo | `~/.local/bin/agent-safe --status` in `~/Git-SCM/rust-agentic-GOD` | `PASS: Governed agent admission`, exit 0 |
 | Admission from the ancestor | same, in `~/Git-SCM` | `AGENT ADMISSION HOLD: Protected workspace boundary`, exit 1 |
 | Live hashes | `shasum -a 256` on four components | see F-08.1 |
-| Playbook checksum | `.sha256` vs computed | equal (`2777d183…`, version 1.2) |
+| Playbook checksum | `.sha256` vs computed | equal (`49f762f0…`, version 1.3) |
 | Latest receipt | `~/.local/state/cargo-safe/terminal-9a50743e….json` | exit 101, reconciled, flags false |
 | Monitors | `heartbeat.json`, `observer.json`, `observations.jsonl` | heartbeat `WARNING` (transient), observer `NORMAL`, last observation `NORMAL` |
 | Disk | `df -h` | Data 203 GiB free, Build 41 GiB free |
