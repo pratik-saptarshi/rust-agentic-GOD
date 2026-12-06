@@ -75,14 +75,27 @@ jobs:
       - name: Whitespace errors
         run: git diff --check "$(git hash-object -t tree /dev/null)" HEAD
 
+  rust:
+    name: rust
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Toolchain
+        run: rustc --version && cargo --version
+      - name: Rust tests (offline, locked, no dependencies)
+        run: cargo test --locked --offline
+
   gate:
     name: ci-gate
     if: always()
-    needs: [test, lint, hygiene]
+    needs: [test, lint, hygiene, rust]
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
       - name: All required jobs passed
         run: |
           set -eu
-          [ "${{ needs.test.result }}" = "success" ] && [ "${{ needs.lint.result }}" = "success" ] && [ "${{ needs.hygiene.result }}" = "success" ]
+          [ "${{ needs.test.result }}" = "success" ] && [ "${{ needs.lint.result }}" = "success" ] && [ "${{ needs.hygiene.result }}" = "success" ] && [ "${{ needs.rust.result }}" = "success" ]

@@ -2,7 +2,7 @@
 
 Baseline: 2026-12-05 (host clock). Branch: `feat/reference-implementations`.
 
-The scripts under `~/.local/bin`, `/Volumes/Build/rust/tools` and `~/.local/state/cargo-watchdog` are the only enforcement path on this host, and their hashes are pinned. Nothing here replaces, edits or deploys them. This document records what was found, what was adapted into this repo, and exactly how the adapted code differs.
+The scripts under `~/.local/bin`, `/Volumes/Build/rust/tools` and `~/.local/state/cargo-watchdog` are the only enforcement path on this host, and their hashes are pinned. Nothing in the reference ports replaces, edits or deploys them. The separate 2026-12-06 owner-approved toolchain re-pin updated only the Cargo/rustc identity pins in the dispatcher, supervisor and launcher, plus playbook v1.3; that change is recorded in section 5 and the evidence log. This document records what was found, what was adapted into this repo, and exactly how the adapted code differs.
 
 ## 1. What was adapted, and what the adaptation is
 
@@ -17,7 +17,7 @@ The scripts under `~/.local/bin`, `/Volumes/Build/rust/tools` and `~/.local/stat
 
 Properties that hold for all of it:
 
-- **Check-only.** It never execs a command, never writes, never creates a directory. `python3 -m god_governance.admission` accepts only `--status`. It cannot start an agent, so it is not a second launcher and cannot bypass the pinned one.
+- **Check-only.** It never execs a command, never writes, never creates a directory. `python3 -m god_governance.admission` accepts only `--status`. The Rust binary does the same. Neither can start an agent, so neither is a second launcher or a bypass of the pinned one.
 - **Behavior-preserving.** Same checks, same order, same messages. Every difference is listed in section 4.
 - **Injectable.** Paths, pins and host reads (boot identity, `launchctl`, clock, disk, cwd) are data or probes, so negative paths run against a temp-dir fixture instead of real host files (plan `GAP-08`).
 - **Pins stay out of git.** Real pins belong in `config/host.local.json` (ignored). The committed example holds placeholders and is refused at load time.
@@ -43,7 +43,7 @@ Properties that hold for all of it:
 
 Each was established by reading source and then checking against live behaviour or a recorded receipt.
 
-**F1. The dispatcher change on Dec 5 was one line.** `~/Git-SCM/cargo-dispatcher-v2-candidate.py` hashes to the playbook's old dispatcher pin (`b44e28b6…`). A diff against the live dispatcher shows a single changed line, the supervisor pin (`6e0d2af4…` to `45c013242…`). That fully explains why playbook section 9 is stale for the dispatcher (plan `GAP-01`).
+**F1. The dispatcher change on Dec 5 was one line.** `~/Git-SCM/cargo-dispatcher-v2-candidate.py` hashes to the playbook's old dispatcher pin (`b44e28b6…`). A diff against the live dispatcher shows a single changed line, the supervisor pin (`6e0d2af4…` to `45c013242…`). That explained the playbook section 9 drift; the 2026-12-06 toolchain re-pin advanced the whole chain and updated the table (plan `GAP-01`, resolved).
 
 **F2. Target directory names end in an underscore.** `basename` prints a newline and `tr -c` translates it, so `merge-pr-455` becomes `merge-pr-455_`. A recorded receipt confirms it: `targets/agents/merge-pr-455_-24880ea22ee28c1e`. `routing.py` reproduces that name exactly.
 
@@ -72,7 +72,24 @@ Each was established by reading source and then checking against live behaviour 
 | `routing` | exports variables, creates the target, execs Cargo | returns values only | check-only |
 | `routing` locale | whatever `tr` does in the caller's locale | explicit `utf8` argument, default UTF-8 | F3 |
 
-Nothing in the installed scripts was changed, and the pinned files' hashes were not touched.
+### 4.1 Rust reference port
+
+`src/` is a std-only port of the four Python modules. It has no third-party
+dependencies and builds with `--offline --locked`.
+
+| Area | Difference from the Python port | Why |
+|---|---|---|
+| SHA-256 | implemented in `src/sha256.rs` | no crates; needed for pin and workspace hashes |
+| JSON | small reader in `src/json.rs` | monitor records and pin files are the only JSON inputs |
+| Unicode | generated tables for Python `isalpha`/`isdecimal` | preserves the router's exact character class, including non-decimal numeric characters |
+| Admission probes | `Probes` trait; live implementation uses `geteuid`/`getuid`, `sysctl`, `launchctl`, `df` | test seams without editing host files |
+| CLI | `god-governance --status` only | check-only; it never launches the requested command |
+| Toolchain | built with Homebrew Cargo/rustc 1.100.1 through the re-pinned chain | owner-approved toolchain review on 2026-12-06 |
+
+The Rust binary is a reference implementation, not a deployed replacement. It
+does not write receipts, create leases, or sit on the production path.
+
+Nothing in the Python or Rust reference ports edits the installed scripts. The separate owner-approved toolchain re-pin on 2026-12-06 did update the dispatcher, supervisor and launcher pins, as recorded in playbook v1.3 and the evidence log.
 
 ## 5. Verification
 
@@ -86,12 +103,16 @@ Nothing in the installed scripts was changed, and the pinned files' hashes were 
 | Receipt vector | `ns-wt/merge-pr-455` produces the exact target in a recorded terminal receipt |
 | Mutation check | five deliberate breaks of a scratch copy (job ceiling, toolchain selector, heartbeat age, symlink check, protected-root direction) each failed a test; the working copy was never mutated |
 | Live differential | `GOD_LIVE=1`: the port and the installed `agent-safe --status` both pass on this host |
+| Rust unit suite | `agent-safe cargo test --offline --locked` | 49 tests, 0 failed |
+| Rust live differential | built binary `god-governance --status` versus `agent-safe --status` | both PASS, exit 0 |
+| Toolchain re-pin | Homebrew Rust 1.100.0 → 1.100.1; dispatcher, supervisor and launcher pins updated | `agent-safe cargo --version` reports 1.100.1; admission PASS |
 
 Limits to know about:
 
 - The live differential compares the **pass** path only. Forcing a live HOLD would mean altering the host, which the playbook forbids, so the hold paths are covered by fixtures, not by the real launcher.
 - The dispatcher port is checked against the dispatcher's source, not against a run of the real dispatcher: the only entry point that exercises its argument rules also reaches the supervisor and Cargo.
-- No Cargo build or test was run, and nothing was run through `agent-safe` beyond `--status`.
+- The Rust live differential is also a pass-path comparison. It does not replace the installed launcher, dispatcher, supervisor or router.
+- The Python suite is 104 tests, one skipped; the Rust suite is 49 tests. The Rust live differential ran through `agent-safe` and matched the launcher on the pass path.
 
 ## 6. How to run
 
@@ -107,3 +128,4 @@ python3 -m god_governance.admission --status        # needs config/host.local.js
 2. Port the watchdog and observer with an injectable clock and disk probe.
 3. Decide whether the pins should live in one place the installed scripts also read (`GAP-02`); that touches pinned files and needs owner approval.
 4. Decide whether the router's locale-dependent key (`GAP-13`) is worth fixing in the installed router. It is harmless for ASCII workspace names.
+5. Decide whether the Rust reference port should replace any Python component. It is not deployed; the installed chain remains authoritative.
