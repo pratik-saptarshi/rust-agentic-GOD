@@ -13,6 +13,7 @@ Nothing here is deployed software. `docs/GOVERNANCE_PLAN.md` describes what exis
 | `docs/GOVERNANCE_PLAN.md` | the plan, capability tree, gap register and evidence log |
 | `docs/BOARD.md` | the GitHub Projects V2 board that mirrors the plan, and how to sync it |
 | `tools/plan_to_project.py` | dry-run-first sync of the plan to the board (stdlib only) |
+| `tools/github-activity-viz/` | reusable account & repository GitHub activity exporter and HTML dashboard (stdlib only) |
 | `tests/` | offline tests for the parser and batch builders |
 | `AGENTS.md` | the standing instruction for agents working in this repo |
 
