@@ -460,15 +460,17 @@ Counts were produced by a script that tallies the `AC-` lines in this file by th
 | GAP-01 | Playbook section 9 hashes for `agent-safe`, dispatcher and supervisor are stale | medium (documentation drift, not tampering) | change manifests in `merge-prs-scoped-approval-20261203` | owner-approved playbook update |
 | GAP-02 | `agent-safe` is not in its own hash list, and pins are duplicated in four places | medium | `HASHES` in source | single pin source plus a record for the launcher |
 | GAP-03 | Launcher blocks `CARGO_POLICY_ACTIVE`; the dispatcher's marker is `CARGO_POLICY_DISPATCH_ACTIVE`. The launcher also omits `CARGO` from its list | low (the dispatcher still rejects both) | both sources | align names |
-| GAP-04 | The router's `verification` category is only reachable through `CARGO_SAFE_CATEGORY`, which the launcher and dispatcher block | low, informational | both sources | confirm intent or remove |
+| GAP-04 | The router's `verification` category is only reachable through `CARGO_SAFE_CATEGORY`, which the launcher and dispatcher block. The dispatcher also says `agents` for `~/Build/*` where the router's own fallback says `main`; the dispatcher always exports the category, so the router rule never decides it | low, informational | both sources; `tests/test_routing.py` | confirm intent or remove |
 | GAP-05 | `FIELD_BATCH = 40` draws HTTP 502 from GitHub; no flag to change it | medium (operational) | failed apply, then success at 8 | configurable batch size and backoff, with review |
 | GAP-06 | Heartbeat showed `WARNING` with no recorded reason; the latest observation line was `NORMAL` | low to medium | `heartbeat.json`, `observations.jsonl` | investigate and include the reason in the record |
 | GAP-07 | Governance is cooperative and can be bypassed by raw paths, other shells and non-Cargo workloads | accepted | playbook section 10 | none; keep stated |
-| GAP-08 | Paths and hashes are hard-coded, so negative-path criteria cannot run without touching real files | medium | source | add test seams |
+| GAP-08 | Paths and hashes are hard-coded, so negative-path criteria cannot run without touching real files | medium (partly mitigated: `god_governance/` is a check-only port with injectable paths, pins and probes; the installed scripts are unchanged) | source; `docs/ANALYSIS_INSTALLED_SCRIPTS.md` | decide whether the installed scripts get the same seams |
 | GAP-09 | T3 Code integration is unvalidated, and its tool shell is not governed by default | medium | playbook section 3.2 and the user's global instructions | use an externally launched governed session for Rust |
 | GAP-10 | The sync canary was skipped by owner decision; rollback has never run live | accepted, with residual risk | this session | run a canary before any re-sync that changes structure |
 | GAP-11 | Production path still carries "candidate" version labels | low | file names and `VERSION` | decide when to drop the label |
 | GAP-12 | `RuntimeExecution` (supervisor lines 1107–1450) and config-handling functions were outlined, not read in full | documentation limit | this pass | read and document |
+| GAP-13 | The router's target key depends on the calling shell's locale: UTF-8 keeps letters and digits of any script, the C locale turns every non-ASCII byte into `_`. One non-ASCII workspace name can map to two target directories. ASCII names are unaffected | low | `tests/test_routing.py` against macOS `tr` in both locales | decide whether to pin the locale in the router |
+| GAP-14 | The dispatcher's "Protected verification workspace" branch is unreachable: both roots it names are protected, so the earlier boundary check always refuses them | low, informational | `tests/test_dispatch_policy.py` | remove the branch or give the roots a path through |
 
 ## 6. Open decisions for the owner
 
@@ -491,5 +493,14 @@ Counts were produced by a script that tallies the `AC-` lines in this file by th
 | Interlocks | `ls` on the two marker files | both absent |
 | Sync tests | `python3 -B -m unittest` | 65 of 65 and 45 of 45 |
 | Sync verify | `sync_github.py verify` on project 4 | PASS, 12 of 12 |
+
+Reference implementation pass (branch `feat/reference-implementations`, details in `docs/ANALYSIS_INSTALLED_SCRIPTS.md`):
+
+| What | Command or source | Result |
+|---|---|---|
+| Unit tests | `python3 -B -m unittest discover -s tests` | 104 tests, 1 skipped (live), 0 failed |
+| Live differential | `GOD_LIVE=1`, port versus the real `agent-safe --status` | both PASS |
+| Mutation check | five breaks on a scratch copy | all caught |
+| Dispatcher candidate versus live | `diff` | one line, the supervisor pin |
 
 No Cargo build or test was run in this pass.
