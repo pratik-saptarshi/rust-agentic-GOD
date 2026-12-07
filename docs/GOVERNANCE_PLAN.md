@@ -6,7 +6,7 @@ Status: reverse-documentation of the stack that exists today. Nothing in this re
 
 This document covers three things that already run on the host:
 
-- **agent-safe**, the launcher that admits an agent session (`~/.local/bin/agent-safe`)
+- **agent-safe**, the launcher that admits an agent session (`<home>/.local/bin/agent-safe`)
 - **cargo-safe**, the managed Cargo path: dispatcher v2, router, supervisor v3.4.1, cache management, and the watchdog/observer that monitor the host
 - **RG sync**, the tool that projects the AEP Resource Governor bead graph into a GitHub Projects V2 board (`aep-resource-governor-roadmap/tracking/sync_github.py`)
 
@@ -75,9 +75,9 @@ Out of scope for this plan:
 
 | ID | Capability | Component | Language and size | Basis |
 |---|---|---|---|---|
-| CAP-01 | Governed agent admission | `~/.local/bin/agent-safe` | Python, 281 lines | SRC, OBS |
+| CAP-01 | Governed agent admission | `<home>/.local/bin/agent-safe` | Python, 281 lines | SRC, OBS |
 | CAP-02 | Cargo policy dispatch | `cargo-dispatcher-v2/cargo` (2.0.0-candidate) | Python, 505 lines | SRC |
-| CAP-03 | Workspace routing and target isolation | `~/.local/bin/cargo-safe` (router) | Bash, 165 lines | SRC |
+| CAP-03 | Workspace routing and target isolation | `<home>/.local/bin/cargo-safe` (router) | Bash, 165 lines | SRC |
 | CAP-04 | Supervised execution and evidence | `cargo-supervisor-v3.4.1-runtime-candidate` | Python, 1,491 lines | SRC (partial), OBS |
 | CAP-05 | Managed compiler cache | sccache management in the supervisor; `cargo-safe-v3.2` lineage | Python | SRC |
 | CAP-06 | Host health monitoring | watchdog v1.1.1, observer, launchd services | Python | SRC (outline), DOC, OBS |
@@ -88,7 +88,7 @@ Call chain for a Rust command `[SRC]`:
 
 ```text
 agent-safe → dispatcher v2 → supervisor v3.4.1 → cargo-safe router → pinned Homebrew cargo
-                                      ↘ intent / journal / receipt        ↘ /Volumes/Build/rust/targets/<category>/<key>
+                                      ↘ intent / journal / receipt        ↘ <build-volume>/rust/targets/<category>/<key>
 watchdog + observer (independent, observation-only) → heartbeat.json / observer.json → read by agent-safe
 ```
 
@@ -107,12 +107,12 @@ Component: `agent-safe`. It runs a preflight, rewrites the environment, then `ex
   - T-01.1.2 `PLAN` record the launcher's own hash somewhere it verifies (it does not hash itself) — `GAP-02`.
   - T-01.1.3 `PLAN` add a test seam so a tampered fixture can be checked without editing real files — `GAP-08`.
 - Outcome O-01.1: no governed session starts if a pinned component differs from its recorded hash.
-- AC-01.1.1 Given the pinned files on this host, when `agent-safe --status` runs from an approved workspace, then it prints `PASS: Governed agent admission` and exits 0. **PASS** (2026-12-05, from `~/Git-SCM/rust-agentic-GOD`, exit 0) `[OBS]`.
+- AC-01.1.1 Given the pinned files on this host, when `agent-safe --status` runs from an approved workspace, then it prints `PASS: Governed agent admission` and exits 0. **PASS** (2026-12-05, from `<workspace>/rust-agentic-GOD`, exit 0) `[OBS]`.
 - AC-01.1.2 Given one pinned file differs by one byte, when admission runs, then it exits 1 with `Fingerprint mismatch: <path>`. **UNTESTED**: paths are hard-coded, and the real files must not be altered (`GAP-08`).
 
 #### F-01.2 Interlock and monitor gating `[SRC]`
 
-- FN-01.2.a refuses to start if `active-execution.json` or `lifecycle-hold.json` exists in `~/.local/state/cargo-safe`.
+- FN-01.2.a refuses to start if `active-execution.json` or `lifecycle-hold.json` exists in `<home>/.local/state/cargo-safe`.
 - FN-01.2.b `boot_identity()` reads `kern.boottime` via `sysctl`.
 - FN-01.2.c `safe_json()` opens monitoring records with `O_NOFOLLOW`. They must be regular files, owned by the user, with one hard link, no group or other permissions, and at most 64 KiB.
 - FN-01.2.d freshness and state: the watchdog heartbeat must be at most 90 s old and the observer record at most 120 s old, both `NORMAL`, `observation_only` true, and from the current boot.
@@ -126,13 +126,13 @@ Component: `agent-safe`. It runs a preflight, rewrites the environment, then `ex
 
 #### F-01.3 Workspace and storage admission `[SRC]`
 
-- FN-01.3.a the current directory must sit under `~/Git-SCM` or `~/Build`.
-- FN-01.3.b protected-root check in both directions. The workspace may not be inside a protected root, and a protected root may not be inside the workspace. That second rule is why ancestors such as `~/Git-SCM` are refused.
-- FN-01.3.c `/Volumes/Build` must be a mount, with at least 40 GiB free on the home volume and 20 GiB on Build.
+- FN-01.3.a the current directory must sit under `<workspace>` or `<workspace>`.
+- FN-01.3.b protected-root check in both directions. The workspace may not be inside a protected root, and a protected root may not be inside the workspace. That second rule is why ancestors such as `<workspace>` are refused.
+- FN-01.3.c `<build-volume>` must be a mount, with at least 40 GiB free on the home volume and 20 GiB on Build.
 - Tasks: T-01.3.1 `DONE`.
 - Outcome O-01.3: agents start only in a concrete repository, never in a broad parent.
-- AC-01.3.1 Given the current directory is `~/Git-SCM`, when admission runs, then it exits 1 with `Protected workspace boundary`. **PASS** `[OBS]`.
-- AC-01.3.2 Given a concrete repo under `~/Git-SCM`, when admission runs, then it passes. **PASS** `[OBS]`.
+- AC-01.3.1 Given the current directory is `<workspace>`, when admission runs, then it exits 1 with `Protected workspace boundary`. **PASS** `[OBS]`.
+- AC-01.3.2 Given a concrete repo under `<workspace>`, when admission runs, then it passes. **PASS** `[OBS]`.
 
 #### F-01.4 Environment normalization and handoff `[SRC]`
 
@@ -177,34 +177,34 @@ Component: dispatcher v2 (`2.0.0-candidate`, "advisory execution policy, not a s
 - FN-02.3.f unresolved recovery state (`active-execution.json`, `lifecycle-hold.json`) blocks execution.
 - Tasks: T-02.3.1 `DONE`; T-02.3.2 `PLAN` re-pin procedure for toolchain upgrades must be written down, since a Cargo upgrade deliberately breaks this check.
 - Outcome O-02.3: the dispatcher refuses to run on a changed toolchain, wrong volume or tampered supervisor.
-- AC-02.3.1 Given the supervisor and router hashes in the dispatcher match disk, then the check passes. **PASS** `[OBS]`: dispatcher pins `45c013…` and `a44ad8…` equal the live files.
+- AC-02.3.1 Given the supervisor and router hashes in the dispatcher match disk, then the check passes. **PASS** `[OBS]`: dispatcher pins `<component-hash>` and `<component-hash>` equal the live files.
 
 #### F-02.4 Classification and handoff `[SRC]`
 
-- FN-02.4.a `classify()` returns `main` for ordinary workspaces and `agents` for `~/Git-SCM/ns-wt/*`, `~/Git-SCM/.remediation/*` and `~/Build/*`. Protected roots, and `ns-wt/kani-*` and `ns-wt/verify-*`, are rejected as needing a separate workflow.
+- FN-02.4.a `classify()` returns `main` for ordinary workspaces and `agents` for `<workspace>/ns-wt/*`, `<workspace>/.remediation/*` and `<workspace>/*`. Protected roots, and `ns-wt/kani-*` and `ns-wt/verify-*`, are rejected as needing a separate workflow.
 - FN-02.4.b emits a `CARGO_POLICY` JSON line (version, command, workspace, category, jobs, mode, cache, supervisor) and `execve`s the supervisor under `/opt/homebrew/bin/python3`.
 - Tasks: T-02.4.1 `DONE`.
 - Outcome O-02.4: each workspace is assigned a category before any compile starts.
-- AC-02.4.1 Given a workspace under `~/Git-SCM/ns-wt/kani-x`, then the dispatcher exits 1 with `Dedicated verification workflow required`. **UNTESTED** this pass.
+- AC-02.4.1 Given a workspace under `<workspace>/ns-wt/kani-x`, then the dispatcher exits 1 with `Dedicated verification workflow required`. **UNTESTED** this pass.
 
 ### CAP-03 Workspace routing and target isolation
 
-Component: `cargo-safe` router (Bash). Pinned hash `a44ad8…` in the playbook, the launcher and the dispatcher.
+Component: `cargo-safe` router (Bash). Pinned hash `<component-hash>` in the playbook, the launcher and the dispatcher.
 
 #### F-03.1 Volume and capacity preflight `[SRC]`
 
-- FN-03.1.a confirms `/Volumes/Build` is a mount via `df`, and requires 40 GiB free on Data and 20 GiB on Build.
+- FN-03.1.a confirms `<build-volume>` is a mount via `df`, and requires 40 GiB free on Data and 20 GiB on Build.
 - Tasks: T-03.1.1 `DONE`.
 - Outcome O-03.1: no write starts to a missing or full build volume.
-- AC-03.1.1 Given Build is mounted with 41 GiB free, then the preflight passes. **PASS** `[OBS]` (Build showed 41 GiB available).
+- AC-03.1.1 Given Build is mounted with <free> GiB free, then the preflight passes. **PASS** `[OBS]` (Build showed <free> GiB available).
 
 #### F-03.2 Deterministic target key `[SRC]`
 
 - FN-03.2.a workspace root comes from `cargo locate-project --workspace`.
-- FN-03.2.b target is `/Volumes/Build/rust/targets/<category>/<sanitized-basename>-<first 16 hex of sha256(workspace path)>`. `CARGO_TARGET_DIR` and `CARGO_BUILD_BUILD_DIR` are both set to it.
+- FN-03.2.b target is `<build-volume>/rust/targets/<category>/<sanitized-basename>-<first 16 hex of sha256(workspace path)>`. `CARGO_TARGET_DIR` and `CARGO_BUILD_BUILD_DIR` are both set to it.
 - Tasks: T-03.2.1 `DONE`; T-03.2.2 `PLAN` add a test that two workspaces with the same basename get different keys.
 - Outcome O-03.2: each workspace owns an isolated, reproducible build directory, and no repo-local `target` is created.
-- AC-03.2.1 Given the receipt of a recent run, then the target path is under `targets/<category>/` and ends in a 16-hex key. **PASS** `[OBS]`: execution `9a50743e…` used `targets/agents/merge-pr-455_-24880ea22ee28c1e`.
+- AC-03.2.1 Given the receipt of a recent run, then the target path is under `targets/<category>/` and ends in a 16-hex key. **PASS** `[OBS]`: execution `<execution-id>` used `targets/agents/merge-pr-455_-<workspace-hash>`.
 - AC-03.2.2 Given two checkouts named `app` in different directories, then their targets differ. **UNTESTED**.
 
 #### F-03.3 Build modes `[SRC]`
@@ -225,7 +225,7 @@ Component: `cargo-safe` router (Bash). Pinned hash `a44ad8…` in the playbook, 
 
 ### CAP-04 Supervised execution and evidence
 
-Component: supervisor v3.4.1 (hash `45c013…` as of 2026-12-05).
+Component: supervisor v3.4.1 (hash `<component-hash>` as of 2026-12-05).
 
 #### F-04.1 Admission and single-workload lock `[SRC]`
 
@@ -251,15 +251,15 @@ Component: supervisor v3.4.1 (hash `45c013…` as of 2026-12-05).
 - FN-04.3.c lifecycle states: `NOT_STARTED`, `ACTIVE`, `INTERRUPTED`, `WATCHDOG_ABORT`, `PARENT_AND_GROUP_COMPLETE`, `SURVIVING_DESCENDANTS`, `UNRESOLVED_PROCESS_GROUP`. Surviving descendants force exit 70 and write `lifecycle-hold.json`.
 - Tasks: T-04.3.1 `DONE`; T-04.3.2 `VERIFY` fault-injection results exist from earlier validation `[DOC]` but were not re-run.
 - Outcome O-04.3: no workload outlives its supervisor unnoticed.
-- AC-04.3.1 Given a run that completed cleanly, then the terminal receipt shows `PARENT_AND_GROUP_COMPLETE` with `recovery_required`, `journal_failure` and `runtime_integrity_violation` all false. **PASS** `[OBS]` (execution `9a50743e…`).
+- AC-04.3.1 Given a run that completed cleanly, then the terminal receipt shows `PARENT_AND_GROUP_COMPLETE` with `recovery_required`, `journal_failure` and `runtime_integrity_violation` all false. **PASS** `[OBS]` (execution `<execution-id>`).
 
 #### F-04.4 Transactional evidence `[DOC]`, receipt `[OBS]`
 
-- FN-04.4.a records: `active-execution.json` (in flight), `completed-<ID>.json` (archived intent), `terminal-<ID>.json` (receipt), `/Volumes/Build/rust/logs/execution-<ID>.jsonl` (journal).
+- FN-04.4.a records: `active-execution.json` (in flight), `completed-<ID>.json` (archived intent), `terminal-<ID>.json` (receipt), `<build-volume>/rust/logs/execution-<ID>.jsonl` (journal).
 - FN-04.4.b committed journal sequence: `EXECUTION_INTENT`, `PROCESS_STARTED`, `EXECUTION_COMPLETE`. `RuntimeExecution` (lines 1107–1450) implements it. That class was not read line by line in this pass.
 - Tasks: T-04.4.1 `DONE`; T-04.4.2 `PLAN` read and document `RuntimeExecution` fully (`GAP-12`).
 - Outcome O-04.4: every governed execution can be audited after the fact. A nonzero compiler exit is a valid committed record, not a missing one.
-- AC-04.4.1 Given execution `9a50743e68d943829e369d3f2efcd153`, then its receipt names workspace `ns-wt/merge-pr-455`, supervisor exit 101, lifecycle `PARENT_AND_GROUP_COMPLETE`, minimum free Data 201.3 GiB and Build 41.3 GiB. **PASS** `[OBS]`. This is a reconciled failure (exit 101), not a successful build.
+- AC-04.4.1 Given execution `<execution-id>`, then its receipt names workspace `ns-wt/merge-pr-455`, supervisor exit 101, lifecycle `PARENT_AND_GROUP_COMPLETE`, minimum free Data <free> GiB and Build <free> GiB. **PASS** `[OBS]`. This is a reconciled failure (exit 101), not a successful build.
 - AC-04.4.2 Given the same ID, then the journal holds exactly the three expected events. **UNTESTED** here; not read in this pass.
 
 #### F-04.5 Target containment `[SRC outline]`
@@ -267,7 +267,7 @@ Component: supervisor v3.4.1 (hash `45c013…` as of 2026-12-05).
 - FN-04.5.a `contained()`, `ensure_managed_target()`, `directory_identity()`: managed paths must be absolute, resolved, under the Build root and on the Build device.
 - Tasks: T-04.5.1 `DONE`.
 - Outcome O-04.5: no managed output lands outside the build volume.
-- AC-04.5.1 Given the receipt in AC-04.4.1, then the target is under `/Volumes/Build/rust/targets`. **PASS** `[OBS]`.
+- AC-04.5.1 Given the receipt in AC-04.4.1, then the target is under `<build-volume>/rust/targets`. **PASS** `[OBS]`.
 
 ### CAP-05 Managed compiler cache
 
@@ -275,7 +275,7 @@ Component: cache logic in the supervisor, with its origin in `cargo-safe-v3.2` (
 
 #### F-05.1 Explicit opt-in `[SRC]`
 
-- FN-05.1.a `CARGO_SAFE_CACHE=1` makes the router use sccache (`/opt/homebrew/bin/sccache`) with `SCCACHE_DIR=/Volumes/Build/rust/cache/sccache`, a 10 GiB size and incremental compilation off.
+- FN-05.1.a `CARGO_SAFE_CACHE=1` makes the router use sccache (`/opt/homebrew/bin/sccache`) with `SCCACHE_DIR=<build-volume>/rust/cache/sccache`, a 10 GiB size and incremental compilation off.
 - Tasks: T-05.1.1 `DONE`.
 - Outcome O-05.1: cache use is deliberate and visible in the preflight output.
 - AC-05.1.1 Given no variable set, then `Cache: 0` in the preflight. **PASS** `[OBS]` through the admission event.
@@ -357,10 +357,10 @@ Component: `sync_github.py` (about 3,960 lines, stdlib only) and the bead packag
 - FN-07.3.a an existing project is reused only with the README marker `aep-rg-v2:project-marker` or `--adopt-existing`. Otherwise `PROJECT_NOT_ADOPTED`. Two title matches give `PROJECT_AMBIGUOUS`; none gives `PROJECT_NOT_FOUND`. Creation needs `--create-project`. The tool never renames or deletes a project, field or issue.
 - Tasks:
   - T-07.3.1 `DONE`.
-  - T-07.3.2 `PLAN` decide the Project title. The live board is titled `NeuroStrata — Roadmap` while its content is the AEP bead graph, and the default title is `AEP Resource Governor V2`.
+  - T-07.3.2 `PLAN` decide the Project title. The live board is titled `<private project title>` while its content is the AEP bead graph, and the default title is `AEP Resource Governor V2`.
   - T-07.3.3 `PLAN` decide the linked repository. Default is `autonomous-engineering-platform`; the board is linked to the `NeuroStrata` fork.
 - Outcome O-07.3: a title match alone can never cause an unrelated project to be written to.
-- AC-07.3.1 Given project 4 adopted explicitly, then `verify` reports `PROJECT_IDENTITY ... marker=True`. **PASS** `[OBS]`.
+- AC-07.3.1 Given project <project number> adopted explicitly, then `verify` reports `PROJECT_IDENTITY ... marker=True`. **PASS** `[OBS]`.
 
 #### F-07.4 Schema and item writes `[DOC]`, run `[OBS]`
 
@@ -371,8 +371,8 @@ Component: `sync_github.py` (about 3,960 lines, stdlib only) and the bead packag
   - T-07.4.1 `DONE`.
   - T-07.4.2 `PLAN` make `FIELD_BATCH` configurable and back off on HTTP 502 (`GAP-05`). The source is reviewed code, so the change needs re-review.
 - Outcome O-07.4: 505 items with all managed fields land without duplicates.
-- AC-07.4.1 Given project 4 after the run, then it holds 505 managed items and 8 managed fields. **PASS** `[OBS]`.
-- AC-07.4.2 Given the first `apply` with `FIELD_BATCH=40`, then it completes. **FAIL** `[OBS]`: 41 errors (HTTP 502), 4,015 field updates left. A resume with the batch set to 8 at runtime (source untouched) completed 3,990 operations with 0 errors. The source hash `fa1265a398b4efd2…` was unchanged before and after.
+- AC-07.4.1 Given project <project number> after the run, then it holds 505 managed items and 8 managed fields. **PASS** `[OBS]`.
+- AC-07.4.2 Given the first `apply` with `FIELD_BATCH=40`, then it completes. **FAIL** `[OBS]`: 41 errors (HTTP 502), 4,015 field updates left. A resume with the batch set to 8 at runtime (source untouched) completed 3,990 operations with 0 errors. The source hash `<component-hash>` was unchanged before and after.
 
 #### F-07.5 Journal, resume and rollback `[DOC]`
 
@@ -388,7 +388,7 @@ Component: `sync_github.py` (about 3,960 lines, stdlib only) and the bead packag
 - FN-07.6.a `verify` is read-only and checks: source integrity, project identity, field schema, coverage, uniqueness, matrix version, field values, body markers, edge parity, blocked parity, hygiene, exclusions.
 - Tasks: T-07.6.1 `DONE`.
 - Outcome O-07.6: the board can be proven equal to the graph at any time.
-- AC-07.6.1 Given project 4, then `verify` passes every check. **PASS** `[OBS]`: 12 of 12, including 505/505 coverage and 1,804 typed edges in bodies.
+- AC-07.6.1 Given project <project number>, then `verify` passes every check. **PASS** `[OBS]`: 12 of 12, including 505/505 coverage and 1,804 typed edges in bodies.
 
 Exit codes: 0 success, 1 usage/graph error, 2 partial or failed verification, 3 authorization, 4 capability or pagination ceiling, 5 conflict or drift, 6 rate limit, 7 state not writable or locked `[DOC]`.
 
@@ -402,10 +402,10 @@ Live hashes after the 2026-12-06 toolchain re-pin:
 
 | Component | SHA-256 (live) | Matches playbook v1.3 section 9 |
 |---|---|---|
-| `agent-safe` | `e02edeb33e141590232bbe758dc4e129833d65e850beca0b24323ce351de654e` | yes |
-| dispatcher v2 | `8979eab056ae39c584f5410c0cb7fa9ff2671eb83a98b8e0c65b71f68c9bcda2` | yes |
-| supervisor v3.4.1 | `7fe2f680ea6d964974849a12df1963d9400d23c6ea30dacf1d92a2c9ce587536` | yes |
-| router `cargo-safe` | `a44ad8105b64be62a9a0c91cf81c0aa3731fa6a8931c1180633bf89d8af75f8e` | yes |
+| `agent-safe` | `<component-hash>` | yes |
+| dispatcher v2 | `<component-hash>` | yes |
+| supervisor v3.4.1 | `<component-hash>` | yes |
+| router `cargo-safe` | `<component-hash>` | yes |
 
 The 2026-12-06 change reviewed Homebrew Rust 1.100.1, updated the
 dispatcher/supervisor/launcher identity pins in one chain, and updated playbook
@@ -431,14 +431,14 @@ record for the earlier supervisor change.
 - FN-08.3.a the user's global instruction file points every agent session to the playbook. The playbook and runbook each have a `.sha256` companion.
 - Tasks: T-08.3.1 `DONE`.
 - Outcome O-08.3: the policy an agent reads is the one that was approved.
-- AC-08.3.1 Given the playbook, then its checksum equals its `.sha256` file. **PASS** `[OBS]` (`49f762f0…`, version 1.3).
+- AC-08.3.1 Given the playbook, then its checksum equals its `.sha256` file. **PASS** `[OBS]` (`<component-hash>`, version 1.3).
 
 #### F-08.4 Protected roots and retention `[DOC]`
 
-- FN-08.4.a protected roots include `~/Git-SCM/ladybug-rust-pr47`, `~/Build/kani-rerun`, `~/Build/ns-panel`, `~/.cargo`, `~/.kani`, `~/.rustup`, `~/.rustup-localkani`. No deletion without an exact-path manifest and authorization.
+- FN-08.4.a protected roots include `<workspace>/ladybug-rust-pr47`, `<workspace>/kani-rerun`, `<workspace>/ns-panel`, `<home>/.cargo`, `<home>/.kani`, `<home>/.rustup`, `<home>/.rustup-localkani`. No deletion without an exact-path manifest and authorization.
 - Tasks: T-08.4.1 `DONE`.
 - Outcome O-08.4: no cleanup removes evidence or toolchains.
-- AC-08.4.1 Given a workspace that contains a protected root, then admission refuses it. **PASS** `[OBS]` (`~/Git-SCM` refused).
+- AC-08.4.1 Given a workspace that contains a protected root, then admission refuses it. **PASS** `[OBS]` (`<workspace>` refused).
 
 ## 4. Traceability summary
 
@@ -463,7 +463,7 @@ Counts were produced by a script that tallies the `AC-` lines in this file by th
 | GAP-01 | Playbook section 9 hashes for `agent-safe`, dispatcher and supervisor were stale | resolved 2026-12-06 (documentation drift, not tampering) | toolchain re-pin review and playbook v1.3 | closed; keep future changes in the same chain |
 | GAP-02 | `agent-safe` is not in its own hash list, and pins are duplicated in four places | medium | `HASHES` in source | single pin source plus a record for the launcher |
 | GAP-03 | Launcher blocks `CARGO_POLICY_ACTIVE`; the dispatcher's marker is `CARGO_POLICY_DISPATCH_ACTIVE`. The launcher also omits `CARGO` from its list | low (the dispatcher still rejects both) | both sources | align names |
-| GAP-04 | The router's `verification` category is only reachable through `CARGO_SAFE_CATEGORY`, which the launcher and dispatcher block. The dispatcher also says `agents` for `~/Build/*` where the router's own fallback says `main`; the dispatcher always exports the category, so the router rule never decides it | low, informational | both sources; `tests/test_routing.py` | confirm intent or remove |
+| GAP-04 | The router's `verification` category is only reachable through `CARGO_SAFE_CATEGORY`, which the launcher and dispatcher block. The dispatcher also says `agents` for `<workspace>/*` where the router's own fallback says `main`; the dispatcher always exports the category, so the router rule never decides it | low, informational | both sources; `tests/test_routing.py` | confirm intent or remove |
 | GAP-05 | `FIELD_BATCH = 40` draws HTTP 502 from GitHub; no flag to change it | medium (operational) | failed apply, then success at 8 | configurable batch size and backoff, with review |
 | GAP-06 | Heartbeat showed `WARNING` with no recorded reason; the latest observation line was `NORMAL` | low to medium | `heartbeat.json`, `observations.jsonl` | investigate and include the reason in the record |
 | GAP-07 | Governance is cooperative and can be bypassed by raw paths, other shells and non-Cargo workloads | accepted | playbook section 10 | none; keep stated |
@@ -486,16 +486,16 @@ Counts were produced by a script that tallies the `AC-` lines in this file by th
 
 | What | Command or source | Result |
 |---|---|---|
-| Admission from the new repo | `~/.local/bin/agent-safe --status` in `~/Git-SCM/rust-agentic-GOD` | `PASS: Governed agent admission`, exit 0 |
-| Admission from the ancestor | same, in `~/Git-SCM` | `AGENT ADMISSION HOLD: Protected workspace boundary`, exit 1 |
+| Admission from the new repo | `<home>/.local/bin/agent-safe --status` in `<workspace>/rust-agentic-GOD` | `PASS: Governed agent admission`, exit 0 |
+| Admission from the ancestor | same, in `<workspace>` | `AGENT ADMISSION HOLD: Protected workspace boundary`, exit 1 |
 | Live hashes | `shasum -a 256` on four components | see F-08.1 |
-| Playbook checksum | `.sha256` vs computed | equal (`49f762f0…`, version 1.3) |
-| Latest receipt | `~/.local/state/cargo-safe/terminal-9a50743e….json` | exit 101, reconciled, flags false |
+| Playbook checksum | `.sha256` vs computed | equal (`<component-hash>`, version 1.3) |
+| Latest receipt | `<home>/.local/state/cargo-safe/terminal-<execution-id>.json` | exit 101, reconciled, flags false |
 | Monitors | `heartbeat.json`, `observer.json`, `observations.jsonl` | heartbeat `WARNING` (transient), observer `NORMAL`, last observation `NORMAL` |
-| Disk | `df -h` | Data 203 GiB free, Build 41 GiB free |
+| Disk | `df -h` | Data <free> GiB free, Build <free> GiB free |
 | Interlocks | `ls` on the two marker files | both absent |
 | Sync tests | `python3 -B -m unittest` | 65 of 65 and 45 of 45 |
-| Sync verify | `sync_github.py verify` on project 4 | PASS, 12 of 12 |
+| Sync verify | `sync_github.py verify` on project <project number> | PASS, 12 of 12 |
 
 Reference implementation pass (branch `feat/reference-implementations`, details in `docs/ANALYSIS_INSTALLED_SCRIPTS.md`):
 
@@ -515,7 +515,7 @@ Rust reference pass (branch `feat/rust-port`, 2026-12-06):
 | Toolchain review | Homebrew Rust 1.100.1 official bottle; Cargo/rustc hashes recorded | accepted, point release fixes an Iterator regression |
 | Toolchain re-pin | dispatcher, supervisor and launcher pins advanced | `agent-safe cargo --version` → `cargo 1.100.1` |
 | Admission | `agent-safe --status` after re-pin | PASS, exit 0 |
-| Rust unit tests | `agent-safe cargo test --offline --locked` | 49 tests, 0 failed; execution `981211247e0d4288b4f90de21a0e1331` |
-| Rust build | `agent-safe cargo build --offline --locked` | exit 0; execution `2498d88e8a8d448da81b395d2bee3f83` |
+| Rust unit tests | `agent-safe cargo test --offline --locked` | 49 tests, 0 failed; execution `<execution-id>` |
+| Rust build | `agent-safe cargo build --offline --locked` | exit 0; execution `<execution-id>` |
 | Live differential | `god-governance --status` vs `agent-safe --status` | both PASS, exit 0 |
 | Python suite | `python3 -B -m unittest discover -s tests` | 104 tests, 1 skipped, 0 failed |
