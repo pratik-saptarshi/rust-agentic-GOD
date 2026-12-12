@@ -1,0 +1,281 @@
+{
+  "schema_version": "1.0.0",
+  "schema_dialect": "JSON-Schema-2020-12",
+  "title": "AEP Resource Governor V2 roadmap-to-beads document",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "kind",
+    "generated_at",
+    "matrix_version",
+    "source",
+    "status_legend",
+    "evidence_legend",
+    "counts",
+    "status_counts",
+    "nodes",
+    "edges"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "kind": {
+      "type": "string",
+      "const": "aep-resource-governor-roadmap-beads"
+    },
+    "generated_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "matrix_version": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}\\.[0-9]+$"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "matrix_path",
+        "matrix_version",
+        "matrix_generated_at",
+        "matrix_row_count",
+        "sha256",
+        "algorithm"
+      ],
+      "properties": {
+        "matrix_path": {
+          "type": "string",
+          "const": "matrix/roadmap-matrix.json"
+        },
+        "matrix_version": {
+          "type": "string"
+        },
+        "matrix_generated_at": {
+          "type": "string"
+        },
+        "matrix_row_count": {
+          "type": "integer",
+          "const": 235
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "algorithm": {
+          "type": "string",
+          "const": "sha256"
+        }
+      }
+    },
+    "status_legend": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["READY", "BLOCKED", "DRAFT", "DECISION-REQUIRED", "DONE"],
+      "properties": {
+        "READY": {"type": "string"},
+        "BLOCKED": {"type": "string"},
+        "DRAFT": {"type": "string"},
+        "DECISION-REQUIRED": {"type": "string"},
+        "DONE": {"type": "string"}
+      }
+    },
+    "evidence_legend": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["actual_os", "isolated_os", "simulated", "expected_fail", "expected_limitation", "not_run"],
+      "properties": {
+        "actual_os": {"type": "string"},
+        "isolated_os": {"type": "string"},
+        "simulated": {"type": "string"},
+        "expected_fail": {"type": "string"},
+        "expected_limitation": {"type": "string"},
+        "not_run": {"type": "string"}
+      }
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": {"type": "integer", "minimum": 0},
+      "required": [
+        "stage",
+        "ruling",
+        "capability",
+        "feature",
+        "module",
+        "subfeature",
+        "behavior",
+        "function",
+        "task",
+        "task_step",
+        "test_case",
+        "eval",
+        "acceptance_criterion",
+        "artifact",
+        "gate",
+        "killed_candidate"
+      ]
+    },
+    "status_counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["READY", "BLOCKED", "DRAFT", "DECISION-REQUIRED", "DONE"],
+      "properties": {
+        "READY": {"type": "integer", "minimum": 0},
+        "BLOCKED": {"type": "integer", "minimum": 0},
+        "DRAFT": {"type": "integer", "minimum": 0},
+        "DECISION-REQUIRED": {"type": "integer", "minimum": 0},
+        "DONE": {"type": "integer", "minimum": 0}
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/bead"}
+    },
+    "edges": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/edge"}
+    }
+  },
+  "$defs": {
+    "bead": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "node_type",
+        "level",
+        "stage",
+        "status",
+        "title",
+        "parent_id",
+        "source_row",
+        "source_refs",
+        "depends_on_ruling",
+        "evidence_refs",
+        "evidence_class",
+        "eval_level",
+        "safety_bearing",
+        "target_path",
+        "produces_artifacts",
+        "metadata"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9-]*$"
+        },
+        "node_type": {
+          "type": "string",
+          "enum": [
+            "stage",
+            "ruling",
+            "capability",
+            "feature",
+            "module",
+            "subfeature",
+            "behavior",
+            "function",
+            "task",
+            "task_step",
+            "test_case",
+            "eval",
+            "acceptance_criterion",
+            "artifact",
+            "gate",
+            "killed_candidate"
+          ]
+        },
+        "level": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "stage": {
+          "type": "string",
+          "pattern": "^(S[0-6]|GLOBAL)$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["READY", "BLOCKED", "DRAFT", "DECISION-REQUIRED", "DONE"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "parent_id": {
+          "type": ["string", "null"]
+        },
+        "source_row": {
+          "type": ["string", "null"]
+        },
+        "source_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "depends_on_ruling": {
+          "type": "array",
+          "items": {"type": "string", "pattern": "^R-[0-9]{2}$"}
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {"type": "string", "pattern": "^SRC-[A-Z0-9]+(-[A-Z0-9]+)*$"}
+        },
+        "evidence_class": {
+          "type": ["string", "null"],
+          "enum": [
+            "actual_os",
+            "isolated_os",
+            "simulated",
+            "expected_fail",
+            "expected_limitation",
+            "not_run",
+            null
+          ]
+        },
+        "eval_level": {
+          "type": ["string", "null"],
+          "enum": ["L1", "L2", "L3", null]
+        },
+        "safety_bearing": {
+          "type": "boolean"
+        },
+        "target_path": {
+          "type": ["string", "null"]
+        },
+        "produces_artifacts": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "metadata": {
+          "type": "object"
+        }
+      }
+    },
+    "edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from", "to", "type"],
+      "properties": {
+        "from": {"type": "string", "minLength": 1},
+        "to": {"type": "string", "minLength": 1},
+        "type": {
+          "type": "string",
+          "enum": [
+            "parent",
+            "implements",
+            "tests",
+            "evaluates",
+            "satisfies",
+            "depends_on",
+            "blocked_by",
+            "produces"
+          ]
+        }
+      }
+    }
+  }
+}
