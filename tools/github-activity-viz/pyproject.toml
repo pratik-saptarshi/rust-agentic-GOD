@@ -9,7 +9,7 @@ description = "Export and visualize account-level and repository-level GitHub ac
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
-authors = [{ name = "github-activity-viz contributors" }]
+authors = [{ name = "Pratik Saptarshi" }]
 keywords = ["github", "activity", "dashboard", "visualization", "csv", "json"]
 classifiers = [
     "Programming Language :: Python :: 3",
