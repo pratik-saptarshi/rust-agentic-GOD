@@ -1,3 +1,4 @@
 [tool.ruff]
 # installed/ holds verbatim copies of host tooling, not code maintained here.
-extend-exclude = ["installed"]
+# roadmaps/ holds archived self-contained roadmap packages.
+extend-exclude = ["installed", "roadmaps"]

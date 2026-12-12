@@ -1,0 +1,4441 @@
+{
+  "schema_version": "1.1.0",
+  "matrix_version": "2026-11-27.3",
+  "generated_at": "2026-11-27",
+  "run": "AEP Resource Governor V2 roadmapping - Stage C judge adjudication",
+  "hygiene": "Public-safe. Every source is cited by SRC-* alias only. No host identifiers.",
+  "source_catalog": {
+    "count": 143,
+    "families": {
+      "ARG-001..006": [
+        "ARG-001",
+        "ARG-002",
+        "ARG-003",
+        "ARG-004",
+        "ARG-005",
+        "ARG-006"
+      ],
+      "ARG-101..110": [
+        "ARG-101",
+        "ARG-102",
+        "ARG-103",
+        "ARG-104",
+        "ARG-105",
+        "ARG-106",
+        "ARG-107",
+        "ARG-108",
+        "ARG-109",
+        "ARG-110"
+      ],
+      "ARG-201..210": [
+        "ARG-201",
+        "ARG-202",
+        "ARG-203",
+        "ARG-204",
+        "ARG-205",
+        "ARG-206",
+        "ARG-207",
+        "ARG-208",
+        "ARG-209",
+        "ARG-210"
+      ],
+      "ARG-301..309": [
+        "ARG-301",
+        "ARG-302",
+        "ARG-303",
+        "ARG-304",
+        "ARG-305",
+        "ARG-306",
+        "ARG-307",
+        "ARG-308",
+        "ARG-309"
+      ],
+      "ARG-401..409": [
+        "ARG-401",
+        "ARG-402",
+        "ARG-403",
+        "ARG-404",
+        "ARG-405",
+        "ARG-406",
+        "ARG-407",
+        "ARG-408",
+        "ARG-409"
+      ],
+      "ARG-501..510": [
+        "ARG-501",
+        "ARG-502",
+        "ARG-503",
+        "ARG-504",
+        "ARG-505",
+        "ARG-506",
+        "ARG-507",
+        "ARG-508",
+        "ARG-509",
+        "ARG-510"
+      ],
+      "ARG-601..610": [
+        "ARG-601",
+        "ARG-602",
+        "ARG-603",
+        "ARG-604",
+        "ARG-605",
+        "ARG-606",
+        "ARG-607",
+        "ARG-608",
+        "ARG-609",
+        "ARG-610"
+      ],
+      "ARG-701..710": [
+        "ARG-701",
+        "ARG-702",
+        "ARG-703",
+        "ARG-704",
+        "ARG-705",
+        "ARG-706",
+        "ARG-707",
+        "ARG-708",
+        "ARG-709",
+        "ARG-710"
+      ],
+      "RG-01..10": [
+        "RG-01",
+        "RG-02",
+        "RG-03",
+        "RG-04",
+        "RG-05",
+        "RG-06",
+        "RG-07",
+        "RG-08",
+        "RG-09",
+        "RG-10"
+      ],
+      "AEX-101..108": [
+        "AEX-101",
+        "AEX-102",
+        "AEX-103",
+        "AEX-104",
+        "AEX-105",
+        "AEX-106",
+        "AEX-107",
+        "AEX-108"
+      ],
+      "AEX-201..205": [
+        "AEX-201",
+        "AEX-202",
+        "AEX-203",
+        "AEX-204",
+        "AEX-205"
+      ],
+      "AEX-301..307": [
+        "AEX-301",
+        "AEX-302",
+        "AEX-303",
+        "AEX-304",
+        "AEX-305",
+        "AEX-306",
+        "AEX-307"
+      ],
+      "AEX-401..407": [
+        "AEX-401",
+        "AEX-402",
+        "AEX-403",
+        "AEX-404",
+        "AEX-405",
+        "AEX-406",
+        "AEX-407"
+      ],
+      "AEX-501..506": [
+        "AEX-501",
+        "AEX-502",
+        "AEX-503",
+        "AEX-504",
+        "AEX-505",
+        "AEX-506"
+      ],
+      "AEX-601..606": [
+        "AEX-601",
+        "AEX-602",
+        "AEX-603",
+        "AEX-604",
+        "AEX-605",
+        "AEX-606"
+      ],
+      "B01..B12": [
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B07",
+        "B08",
+        "B09",
+        "B10",
+        "B11",
+        "B12"
+      ],
+      "validation-baseline": [
+        "REG-ENV-001",
+        "REG-ENV-002",
+        "FP-OS-001",
+        "SIG-OS-004",
+        "CACHE-OS-003",
+        "CACHE-SIM-003",
+        "CACHE-SIM-006",
+        "PERF-OS-002"
+      ]
+    },
+    "all_source_ids": [
+      "ARG-001",
+      "ARG-002",
+      "ARG-003",
+      "ARG-004",
+      "ARG-005",
+      "ARG-006",
+      "ARG-101",
+      "ARG-102",
+      "ARG-103",
+      "ARG-104",
+      "ARG-105",
+      "ARG-106",
+      "ARG-107",
+      "ARG-108",
+      "ARG-109",
+      "ARG-110",
+      "ARG-201",
+      "ARG-202",
+      "ARG-203",
+      "ARG-204",
+      "ARG-205",
+      "ARG-206",
+      "ARG-207",
+      "ARG-208",
+      "ARG-209",
+      "ARG-210",
+      "ARG-301",
+      "ARG-302",
+      "ARG-303",
+      "ARG-304",
+      "ARG-305",
+      "ARG-306",
+      "ARG-307",
+      "ARG-308",
+      "ARG-309",
+      "ARG-401",
+      "ARG-402",
+      "ARG-403",
+      "ARG-404",
+      "ARG-405",
+      "ARG-406",
+      "ARG-407",
+      "ARG-408",
+      "ARG-409",
+      "ARG-501",
+      "ARG-502",
+      "ARG-503",
+      "ARG-504",
+      "ARG-505",
+      "ARG-506",
+      "ARG-507",
+      "ARG-508",
+      "ARG-509",
+      "ARG-510",
+      "ARG-601",
+      "ARG-602",
+      "ARG-603",
+      "ARG-604",
+      "ARG-605",
+      "ARG-606",
+      "ARG-607",
+      "ARG-608",
+      "ARG-609",
+      "ARG-610",
+      "ARG-701",
+      "ARG-702",
+      "ARG-703",
+      "ARG-704",
+      "ARG-705",
+      "ARG-706",
+      "ARG-707",
+      "ARG-708",
+      "ARG-709",
+      "ARG-710",
+      "RG-01",
+      "RG-02",
+      "RG-03",
+      "RG-04",
+      "RG-05",
+      "RG-06",
+      "RG-07",
+      "RG-08",
+      "RG-09",
+      "RG-10",
+      "AEX-101",
+      "AEX-102",
+      "AEX-103",
+      "AEX-104",
+      "AEX-105",
+      "AEX-106",
+      "AEX-107",
+      "AEX-108",
+      "AEX-201",
+      "AEX-202",
+      "AEX-203",
+      "AEX-204",
+      "AEX-205",
+      "AEX-301",
+      "AEX-302",
+      "AEX-303",
+      "AEX-304",
+      "AEX-305",
+      "AEX-306",
+      "AEX-307",
+      "AEX-401",
+      "AEX-402",
+      "AEX-403",
+      "AEX-404",
+      "AEX-405",
+      "AEX-406",
+      "AEX-407",
+      "AEX-501",
+      "AEX-502",
+      "AEX-503",
+      "AEX-504",
+      "AEX-505",
+      "AEX-506",
+      "AEX-601",
+      "AEX-602",
+      "AEX-603",
+      "AEX-604",
+      "AEX-605",
+      "AEX-606",
+      "B01",
+      "B02",
+      "B03",
+      "B04",
+      "B05",
+      "B06",
+      "B07",
+      "B08",
+      "B09",
+      "B10",
+      "B11",
+      "B12",
+      "REG-ENV-001",
+      "REG-ENV-002",
+      "FP-OS-001",
+      "SIG-OS-004",
+      "CACHE-OS-003",
+      "CACHE-SIM-003",
+      "CACHE-SIM-006",
+      "PERF-OS-002"
+    ]
+  },
+  "source_aliases": {
+    "SRC-V2-PROP": "AEP Resource Governor V2 product proposal, V1 sections 1-10 and V2 sections 11-20",
+    "SRC-V2-SPEC": "AEP Resource Governor V2 agent implementation mandate",
+    "SRC-AEP-REPO": "AEP repository origin/develop at f76892cb",
+    "SRC-AEP-RUNTIME": "Go cmd/aep and internal/platform/{lock,memory,process}",
+    "SRC-AEP-ORCH": "Python scripts/orch dry-run orchestrator",
+    "SRC-AEP-OPS": "Verifier of record, boot gate, ops/bin, tools/ghg, AGENTS.md, ci.yml",
+    "SRC-AEP-SKILLS": "product-roadmapping, writing-plans, planning-wringer, ralph_loop, disk-triage",
+    "SRC-CS-VAL-RPT": "cargo-safe v3.2 validation report: 61 tests, 44 pass, 8 confirmed fail, BLOCKED",
+    "SRC-CS-FINDINGS": "cargo-safe experimental findings and acceptance criteria",
+    "SRC-ENV-MAC": "macOS reference-host probes, point-in-time"
+  },
+  "rulings": [
+    {
+      "id": "R-01",
+      "row_type": "ruling",
+      "stage": "GLOBAL",
+      "title": "Control-plane language, CLI surface and reuse of AEP runtime primitives",
+      "links": [],
+      "depends_on_ruling": [],
+      "status": "OPEN",
+      "evidence": "SRC-V2-PROP §9, §10; SRC-AEP-RUNTIME internal/platform/*; SRC-AEP-ORCH scripts/orch/*; SRC-AEP-REPO AGENTS.md",
+      "options": [
+        "A — Hybrid: Go enforcement and supervision reusing internal/platform/{process,lock,memory}; Python orchestration, advisor and benchmarks; no Python on the admission path",
+        "B — Pure Python control plane extending scripts/orch with OS-delegated containment",
+        "C — Pure Go rewrite of orchestration, advisor and benchmarks",
+        "D — Deferred Rust rewrite of the control plane after a measured profile; not eligible before R-01 evidence exists"
+      ],
+      "recommendation": "Option A — hybrid. Go owns enforcement and the aep resource CLI; Python owns orchestration, advisor and benchmark evidence, and never computes an allow or deny decision.",
+      "cheapest_test": "Symmetric S0 spike: scripts/rg_s0/spike_r01.py measures the Go cmd/aep path and the Python scripts/orch path in an isolated worktree with SCCACHE_DISABLE=1 and a disposable target; compare reuse, median startup, test setup and boot-gate compatibility.",
+      "blocks_stages": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "owner_question": "Do you approve Option A (hybrid, no Python on the admission path), Option B (pure Python), Option C (pure Go) or Option D (deferred Rust rewrite)?"
+    },
+    {
+      "id": "R-02",
+      "row_type": "ruling",
+      "stage": "GLOBAL",
+      "title": "cargo-safe v3.2.1 remediation versus freezing the reference supervisor",
+      "links": [],
+      "depends_on_ruling": [],
+      "status": "OPEN",
+      "evidence": "SRC-CS-VAL-RPT verdict BLOCKED and known_deficiencies; SRC-CS-FINDINGS defect root causes; SRC-V2-PROP §8",
+      "options": [
+        "A — Freeze cargo-safe v3.2 as evidence-only and close the eight defects only inside the governor",
+        "B — Publish a v3.2.1 candidate with only the eight fixes and re-run all 61 tests before any default",
+        "C — Retain v3.1 as default and treat v3.2 as an experimental adapter"
+      ],
+      "recommendation": "Option B with a hard two-day box and a written fallback to Option A. Patch only the eight named defects, re-run all 61 tests, and publish the diff; never promote on warm-build evidence.",
+      "cheapest_test": "Re-run the 61-test suite against a disposable v3.2.1 candidate; require zero confirmed failures, the audited subject hash unchanged and v3.1 rollback present.",
+      "blocks_stages": [
+        "S2",
+        "S3"
+      ],
+      "owner_question": "Do you authorize a time-boxed v3.2.1 remediation with a fallback to freeze, or freeze v3.2 now as evidence-only?"
+    },
+    {
+      "id": "R-03",
+      "row_type": "ruling",
+      "stage": "GLOBAL",
+      "title": "Linux host capabilities, cgroup delegation and supervisor privilege model",
+      "links": [],
+      "depends_on_ruling": [],
+      "status": "OPEN",
+      "evidence": "SRC-V2-PROP §7 platform matrix; SRC-AEP-OPS README.md known limitations; SRC-ENV-MAC Linux status",
+      "options": [
+        "A — Delegated cgroups v2 only; fail closed when delegation is absent",
+        "B — Rootless POSIX fallback only; memory limits advisory",
+        "C — Capability-tiered: probe, prefer delegated cgroups v2, declare POSIX fallback and deny workloads whose hard requirements the tier cannot enforce"
+      ],
+      "recommendation": "Option C — capability-tiered and probe-first. Never assume cgroups and never present POSIX as equivalent; a workload above the declared tier is denied with a stable reason code.",
+      "cheapest_test": "Execute scripts/rg_s0/probe_linux.py on a disposable Linux VM; record cgroup.controllers, delegation writability, memory.pressure and user D-Bus. G-01 cannot close R-03 on macOS UNKNOWN.",
+      "blocks_stages": [
+        "S2",
+        "S4"
+      ],
+      "owner_question": "Do you approve Option C (capability tiers), Option A (delegated cgroups only) or Option B (POSIX fallback only)?"
+    },
+    {
+      "id": "R-04",
+      "row_type": "ruling",
+      "stage": "GLOBAL",
+      "title": "Destructive storage reclamation approval and disk-triage contract",
+      "links": [],
+      "depends_on_ruling": [],
+      "status": "OPEN",
+      "evidence": "SRC-V2-PROP §5 artifact lifecycle; SRC-V2-SPEC:12; SRC-AEP-SKILLS disk-triage",
+      "options": [
+        "A — Permanently dry-run only; deletion stays an operator action outside the product",
+        "B — Dry-run in M0; destructive execution only as an owner-ruled disk-triage plan with identity, lease, protection and byte checks",
+        "C — Policy-driven automatic eviction once watermarks are crossed"
+      ],
+      "recommendation": "Option B. Keep M0 dry-run only; authorize destructive execution later as a plan-and-ruling transaction integrated with disk-triage, never as automatic watermark eviction.",
+      "cheapest_test": "Run the dry-run planner against a fixture with protected, unknown and disposable paths; assert zero deletion syscalls, then apply one ruled deletion and verify bytes and audit.",
+      "blocks_stages": [
+        "S6"
+      ],
+      "owner_question": "Do you approve Option B (ruled disk-triage plan), Option A (never delete) or Option C (automatic eviction)?"
+    },
+    {
+      "id": "R-05",
+      "row_type": "ruling",
+      "stage": "GLOBAL",
+      "title": "Concurrency above one and shared writable cache trust-domain promotion",
+      "links": [],
+      "depends_on_ruling": [],
+      "status": "OPEN",
+      "evidence": "SRC-V2-PROP §3, §4, §15; SRC-CS-VAL-RPT CACHE-OS-003, CACHE-SIM-003, CACHE-SIM-006",
+      "options": [
+        "A — Stay at concurrency 1 indefinitely",
+        "B — Raise concurrency to 2 with per-workload cache namespaces; promote a shared writable cache only after separate poisoning evidence",
+        "C — Raise concurrency to 4+ and a shared writable cache immediately"
+      ],
+      "recommendation": "Option B. Concurrency 1 to 2 with isolated cache namespaces first; shared writable cache is a separate later promotion requiring exact-path ownership, TZ-stable provenance, fail-closed inspection and L2 poisoning tests.",
+      "cheapest_test": "Run the B11 two-agent lab with per-workload cache namespaces; inject a foreign path, symlink, stale daemon, TZ switch and lsof failure; require fail-closed or uncached fallback.",
+      "blocks_stages": [
+        "S5",
+        "S6"
+      ],
+      "owner_question": "Do you approve Option B (concurrency 2 with isolated namespaces, separate shared-cache ruling), Option A (stay at 1) or Option C (4+ and shared cache now)?"
+    },
+    {
+      "id": "R-06",
+      "row_type": "ruling",
+      "stage": "GLOBAL",
+      "title": "Remote worker fleet and P2 experimental toolchain authorization",
+      "links": [],
+      "depends_on_ruling": [],
+      "status": "OPEN",
+      "evidence": "SRC-V2-PROP §13, §14, §18; SRC-AEP-SKILLS adoption-evaluation, preregistered-pilot",
+      "options": [
+        "A — Defer all remote and P2 work",
+        "B — One remote worker and one P2 toolchain pilot at a time through adoption-evaluation and preregistered-pilot",
+        "C — Authorize the broad fleet and all P2 tools now"
+      ],
+      "recommendation": "Option B. One authenticated remote worker and one P2 toolchain pilot at a time, each with frozen criteria and a kill condition; promotion only by recorded ADR.",
+      "cheapest_test": "One disposable Linux worker with one immutable commit dispatch and one P2 adoption-evaluation at a pinned HEAD; kill the channel mid-build and verify lease reconciliation.",
+      "blocks_stages": [
+        "S5",
+        "S6"
+      ],
+      "owner_question": "Do you approve Option B (one-at-a-time pilots), Option A (defer all) or Option C (broad fleet and all P2 tools now)?"
+    }
+  ],
+  "stages": [
+    {
+      "id": "S0",
+      "row_type": "stage",
+      "stage": "S0",
+      "title": "S0 · Discovery, neutral schemas, symmetric probes and gate evidence",
+      "links": [
+        "R-01",
+        "R-03"
+      ],
+      "evidence": "SRC-V2-PROP §3 W1, §7, §9; SRC-V2-SPEC:9-17, :396; SRC-CS-VAL-RPT; SRC-AEP-OPS ci.yml:65",
+      "depends_on_ruling": [],
+      "status": "UNBLOCKED",
+      "depth": "FULL",
+      "gate": "G-01",
+      "scope": "Language-neutral JSON Schemas; read-only discovery and probes; ADR; defect remediation spec; seed corpus fixture and baseline verifier; symmetric R-01 Go-versus-Python spike; honest R-03 Linux probe; scripts/orch/backpressure.py; gate evidence aggregation.",
+      "scope_source_ids": [
+        "ARG-001",
+        "ARG-002",
+        "ARG-003",
+        "ARG-004",
+        "ARG-005",
+        "ARG-006",
+        "RG-01",
+        "RG-02",
+        "RG-03",
+        "RG-04",
+        "RG-07",
+        "RG-08",
+        "RG-10",
+        "AEX-101",
+        "AEX-201",
+        "REG-ENV-001",
+        "REG-ENV-002",
+        "FP-OS-001",
+        "SIG-OS-004",
+        "CACHE-OS-003",
+        "CACHE-SIM-003",
+        "CACHE-SIM-006",
+        "PERF-OS-002"
+      ],
+      "notes": "The only UNBLOCKED stage. No language, privilege model or enforcement decision is recorded. All S0 code lives under scripts/rg_s0 and scripts/tests; the backpressure module belongs to the existing scripts/orch subsystem, not a new runtime package."
+    },
+    {
+      "id": "S1",
+      "row_type": "stage",
+      "stage": "S1",
+      "title": "S1 · Dry-run admission, lease, two-stage classifier and CLI surface",
+      "links": [
+        "S0"
+      ],
+      "evidence": "SRC-V2-PROP §9, §10 RG-05, RG-06, RG-09; SRC-V2-SPEC:10-12",
+      "depends_on_ruling": [
+        "R-01"
+      ],
+      "status": "BLOCKED-ON-RULING",
+      "depth": "MODULE",
+      "gate": null,
+      "scope": "RG-05 dry-run admission engine; RG-06 dry-run lease manager with Acquire, Release, Expire, ParentExit-with-live-descendants and CrashReconcile; RG-08 dry-run runner against the S0 seed corpus; RG-09 two-stage protected artifact classifier; F-21 dry-run CLI surface.",
+      "scope_source_ids": [
+        "RG-05",
+        "RG-06",
+        "RG-08",
+        "RG-09"
+      ],
+      "notes": "Stage after next. Module-level interfaces only: zero UC, zero AC, zero FN and no G-02 gate. The dry-run CLI never writes a lease, reservation or deletion."
+    },
+    {
+      "id": "S2",
+      "row_type": "stage",
+      "stage": "S2",
+      "title": "S2 · P0 enforcement, defect-lesson controls and R-02-gated re-run",
+      "links": [
+        "S1"
+      ],
+      "evidence": "SRC-V2-PROP §3 W2-6 ARG-101..110; SRC-CS-VAL-RPT known_deficiencies; SRC-V2-SPEC:10-12",
+      "depends_on_ruling": [
+        "R-01",
+        "R-02",
+        "R-03"
+      ],
+      "status": "BLOCKED-ON-RULING",
+      "depth": "FEATURE",
+      "gate": null,
+      "scope": "ARG-101..110 enforcement features; all eight cargo-safe v3.2 defect lessons encoded as governor controls; optional R-02-gated v3.2.1 61-test re-run feature.",
+      "scope_source_ids": [
+        "ARG-101",
+        "ARG-102",
+        "ARG-103",
+        "ARG-104",
+        "ARG-105",
+        "ARG-106",
+        "ARG-107",
+        "ARG-108",
+        "ARG-109",
+        "ARG-110",
+        "REG-ENV-001",
+        "REG-ENV-002",
+        "FP-OS-001",
+        "SIG-OS-004",
+        "CACHE-OS-003",
+        "CACHE-SIM-003",
+        "CACHE-SIM-006",
+        "PERF-OS-002"
+      ],
+      "notes": "Feature-level only. No module, use case, acceptance criterion, task or gate is drafted."
+    },
+    {
+      "id": "S3",
+      "row_type": "stage",
+      "stage": "S3",
+      "title": "S3 · Workload adapters, optimization advisor and benchmark lab",
+      "links": [
+        "S2"
+      ],
+      "evidence": "SRC-V2-PROP §3 W5-8, §12, §13, §16",
+      "depends_on_ruling": [
+        "R-01",
+        "R-02"
+      ],
+      "status": "BLOCKED-ON-RULING",
+      "depth": "FEATURE",
+      "gate": null,
+      "scope": "ARG-201..210, AEX-102..108, AEX-202, AEX-501..503, B01..B10.",
+      "scope_source_ids": [
+        "ARG-201",
+        "ARG-202",
+        "ARG-203",
+        "ARG-204",
+        "ARG-205",
+        "ARG-206",
+        "ARG-207",
+        "ARG-208",
+        "ARG-209",
+        "ARG-210",
+        "AEX-102",
+        "AEX-103",
+        "AEX-104",
+        "AEX-105",
+        "AEX-106",
+        "AEX-107",
+        "AEX-108",
+        "AEX-202",
+        "AEX-501",
+        "AEX-502",
+        "AEX-503",
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B07",
+        "B08",
+        "B09",
+        "B10"
+      ],
+      "notes": "Feature-level only. No module, use case, acceptance criterion, task or gate is drafted."
+    },
+    {
+      "id": "S4",
+      "row_type": "stage",
+      "stage": "S4",
+      "title": "S4 · Computational memory, agentic memory and NeuroStrata journal sync",
+      "links": [
+        "S2"
+      ],
+      "evidence": "SRC-V2-PROP §6 ARG-301..309, ARG-701..710; SRC-V2-SPEC:9; SRC-AEP-SKILLS neurostrata_memory",
+      "depends_on_ruling": [
+        "R-01",
+        "R-03"
+      ],
+      "status": "BLOCKED-ON-RULING",
+      "depth": "FEATURE",
+      "gate": null,
+      "scope": "ARG-301..309, ARG-701..710, plus the dedicated NeuroStrata Local Journal and Idempotent Sync capability and feature.",
+      "scope_source_ids": [
+        "ARG-301",
+        "ARG-302",
+        "ARG-303",
+        "ARG-304",
+        "ARG-305",
+        "ARG-306",
+        "ARG-307",
+        "ARG-308",
+        "ARG-309",
+        "ARG-701",
+        "ARG-702",
+        "ARG-703",
+        "ARG-704",
+        "ARG-705",
+        "ARG-706",
+        "ARG-707",
+        "ARG-708",
+        "ARG-709",
+        "ARG-710"
+      ],
+      "notes": "Feature-level only. NeuroStrata stays off the admission path; the local journal is authoritative for the current run."
+    },
+    {
+      "id": "S5",
+      "row_type": "stage",
+      "stage": "S5",
+      "title": "S5 · Orchestration, scheduling, worker fabric and cache fabric",
+      "links": [
+        "S2",
+        "S3"
+      ],
+      "evidence": "SRC-V2-PROP §4, §14, §15, §16; SRC-AEP-ORCH scripts/orch/*",
+      "depends_on_ruling": [
+        "R-01",
+        "R-05",
+        "R-06"
+      ],
+      "status": "BLOCKED-ON-RULING",
+      "depth": "FEATURE",
+      "gate": null,
+      "scope": "ARG-401..409, ARG-501..510, AEX-301..307, AEX-401..407, B11..B12.",
+      "scope_source_ids": [
+        "ARG-401",
+        "ARG-402",
+        "ARG-403",
+        "ARG-404",
+        "ARG-405",
+        "ARG-406",
+        "ARG-407",
+        "ARG-408",
+        "ARG-409",
+        "ARG-501",
+        "ARG-502",
+        "ARG-503",
+        "ARG-504",
+        "ARG-505",
+        "ARG-506",
+        "ARG-507",
+        "ARG-508",
+        "ARG-509",
+        "ARG-510",
+        "AEX-301",
+        "AEX-302",
+        "AEX-303",
+        "AEX-304",
+        "AEX-305",
+        "AEX-306",
+        "AEX-307",
+        "AEX-401",
+        "AEX-402",
+        "AEX-403",
+        "AEX-404",
+        "AEX-405",
+        "AEX-406",
+        "AEX-407",
+        "B11",
+        "B12"
+      ],
+      "notes": "Feature-level only. Concurrency remains one until R-05 is ruled and the two-agent proof has no containment regression."
+    },
+    {
+      "id": "S6",
+      "row_type": "stage",
+      "stage": "S6",
+      "title": "S6 · Retention, conformance, P2 pilots and release",
+      "links": [
+        "S5"
+      ],
+      "evidence": "SRC-V2-PROP §4 W10-16, §5, §13, §16, §19",
+      "depends_on_ruling": [
+        "R-04",
+        "R-05",
+        "R-06"
+      ],
+      "status": "BLOCKED-ON-RULING",
+      "depth": "FEATURE",
+      "gate": null,
+      "scope": "ARG-601..610, AEX-203..205, AEX-504..506, AEX-601..606, cross-platform conformance, dashboard, release and rollback.",
+      "scope_source_ids": [
+        "ARG-601",
+        "ARG-602",
+        "ARG-603",
+        "ARG-604",
+        "ARG-605",
+        "ARG-606",
+        "ARG-607",
+        "ARG-608",
+        "ARG-609",
+        "ARG-610",
+        "AEX-203",
+        "AEX-204",
+        "AEX-205",
+        "AEX-504",
+        "AEX-505",
+        "AEX-506",
+        "AEX-601",
+        "AEX-602",
+        "AEX-603",
+        "AEX-604",
+        "AEX-605",
+        "AEX-606"
+      ],
+      "notes": "Feature-level only. Dry-run retention remains the default until R-04 is ruled. Source-contract and release DoD material is moved to Informative Appendix A."
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "C-01",
+      "row_type": "capability",
+      "stage": "S0",
+      "title": "Host and process discovery",
+      "links": [],
+      "evidence": "SRC-AEP-RUNTIME cmd/aep/main.go:30-50 (host info and CLI dispatch only); SRC-AEP-OPS scripts/boot-gate.sh:65-74 (daemon status, not a process listing); SRC-V2-SPEC:85 (W1 host and process discovery design authority); no process-enumeration code exists in cmd/aep or internal/platform - probe_processes() is new S0 work",
+      "depends_on_ruling": [],
+      "status": "DEFINED",
+      "source_ids": [
+        "ARG-001",
+        "ARG-002"
+      ]
+    },
+    {
+      "id": "C-02",
+      "row_type": "capability",
+      "stage": "S0",
+      "title": "Storage inventory",
+      "links": [],
+      "evidence": "SRC-ENV-MAC P-11, P-12 (one-time storage probe only); SRC-AEP-OPS ops/bin/watchdog-backup.sh:308 (df inside crash capture, not inventory); SRC-V2-SPEC:85,92 (W1 storage inventory; physical, logical and free capacity distinct); no storage-inventory capability exists - probe_storage.py is new S0 work",
+      "depends_on_ruling": [],
+      "status": "DEFINED",
+      "source_ids": [
+        "ARG-003"
+      ]
+    },
+    {
+      "id": "C-03",
+      "row_type": "capability",
+      "stage": "S0",
+      "title": "Capability probe record",
+      "links": [],
+      "evidence": "SRC-V2-PROP §7; SRC-V2-SPEC:10",
+      "depends_on_ruling": [],
+      "status": "DEFINED",
+      "source_ids": [
+        "ARG-004"
+      ]
+    },
+    {
+      "id": "C-04",
+      "row_type": "capability",
+      "stage": "S0",
+      "title": "Declarative policy contract",
+      "links": [],
+      "evidence": "SRC-V2-PROP §7; SRC-V2-SPEC:10-11",
+      "depends_on_ruling": [],
+      "status": "DEFINED",
+      "source_ids": [
+        "ARG-005",
+        "RG-01",
+        "RG-02"
+      ]
+    },
+    {
+      "id": "C-05",
+      "row_type": "capability",
+      "stage": "S0",
+      "title": "Telemetry event contract",
+      "links": [],
+      "evidence": "SRC-V2-PROP §6, §8; SRC-AEP-ORCH scripts/orch/telemetry.py",
+      "depends_on_ruling": [],
+      "status": "DEFINED",
+      "source_ids": [
+        "ARG-006",
+        "RG-04"
+      ]
+    },
+    {
+      "id": "C-06",
+      "row_type": "capability",
+      "stage": "S0",
+      "title": "Read-only discovery CLI",
+      "links": [],
+      "evidence": "SRC-V2-PROP §9; SRC-AEP-RUNTIME cmd/aep/main.go",
+      "depends_on_ruling": [],
+      "status": "DEFINED",
+      "source_ids": [
+        "RG-03"
+      ]
+    },
+    {
+      "id": "C-07",
+      "row_type": "capability",
+      "stage": "S0",
+      "title": "Workload identity attestation",
+      "links": [],
+      "evidence": "SRC-V2-SPEC:11; SRC-V2-PROP §2",
+      "depends_on_ruling": [],
+      "status": "DEFINED",
+      "source_ids": [
+        "RG-07"
+      ]
+    },
+    {
+      "id": "C-08",
+      "row_type": "capability",
+      "stage": "S0",
+      "title": "Language-neutral schema set",
+      "links": [],
+      "evidence": "SRC-V2-SPEC:396; SRC-V2-PROP §7",
+      "depends_on_ruling": [],
+      "status": "DEFINED",
+      "source_ids": []
+    },
+    {
+      "id": "C-09",
+      "row_type": "capability",
+      "stage": "S0",
+      "title": "Workload manifest contract",
+      "links": [],
+      "evidence": "SRC-V2-SPEC:396",
+      "depends_on_ruling": [],
+      "status": "DEFINED",
+      "source_ids": []
+    },
+    {
+      "id": "C-10",
+      "row_type": "capability",
+      "stage": "S0",
+      "title": "cargo-safe v3.2 seed corpus",
+      "links": [],
+      "evidence": "SRC-CS-VAL-RPT 61-test inventory; SRC-CS-FINDINGS",
+      "depends_on_ruling": [],
+      "status": "VERIFIED",
+      "source_ids": [
+        "RG-08",
+        "REG-ENV-001",
+        "REG-ENV-002",
+        "FP-OS-001",
+        "SIG-OS-004",
+        "CACHE-OS-003",
+        "CACHE-SIM-003",
+        "CACHE-SIM-006",
+        "PERF-OS-002"
+      ]
+    },
+    {
+      "id": "C-11",
+      "row_type": "capability",
+      "stage": "S0",
+      "title": "Baseline integrity verifier",
+      "links": [],
+      "evidence": "SRC-CS-VAL-RPT audited subject; SRC-V2-SPEC:17 (required outputs)",
+      "depends_on_ruling": [],
+      "status": "DEFINED",
+      "source_ids": []
+    },
+    {
+      "id": "C-12",
+      "row_type": "capability",
+      "stage": "S0",
+      "title": "Symmetric language probe",
+      "links": [],
+      "evidence": "SRC-V2-PROP §9, §10; SRC-AEP-RUNTIME; SRC-AEP-ORCH",
+      "depends_on_ruling": [],
+      "status": "DEFINED",
+      "source_ids": []
+    },
+    {
+      "id": "C-13",
+      "row_type": "capability",
+      "stage": "S0",
+      "title": "Linux capability probe",
+      "links": [],
+      "evidence": "SRC-V2-PROP §7; SRC-AEP-OPS README.md",
+      "depends_on_ruling": [],
+      "status": "DEFINED",
+      "source_ids": []
+    },
+    {
+      "id": "C-14",
+      "row_type": "capability",
+      "stage": "S0",
+      "title": "Backpressure deferral contract",
+      "links": [],
+      "evidence": "SRC-V2-PROP §4; SRC-AEP-ORCH scripts/orch/engine.py",
+      "depends_on_ruling": [],
+      "status": "DEFINED",
+      "source_ids": [
+        "RG-10"
+      ]
+    },
+    {
+      "id": "C-15",
+      "row_type": "capability",
+      "stage": "S0",
+      "title": "Automation advisor baseline",
+      "links": [],
+      "evidence": "SRC-V2-PROP §12",
+      "depends_on_ruling": [],
+      "status": "DEFINED",
+      "source_ids": [
+        "AEX-101"
+      ]
+    },
+    {
+      "id": "C-16",
+      "row_type": "capability",
+      "stage": "S0",
+      "title": "Capability catalog and provenance",
+      "links": [],
+      "evidence": "SRC-V2-PROP §13",
+      "depends_on_ruling": [],
+      "status": "DEFINED",
+      "source_ids": [
+        "AEX-201"
+      ]
+    },
+    {
+      "id": "C-17",
+      "row_type": "capability",
+      "stage": "S0",
+      "title": "ADR and decision governance",
+      "links": [],
+      "evidence": "SRC-AEP-OPS docs/decisions/verifier-of-record.md; AGENTS.md:7-13",
+      "depends_on_ruling": [],
+      "status": "VERIFIED",
+      "source_ids": []
+    },
+    {
+      "id": "C-18",
+      "row_type": "capability",
+      "stage": "S0",
+      "title": "Defect remediation specification",
+      "links": [],
+      "evidence": "SRC-CS-VAL-RPT known_deficiencies; SRC-CS-FINDINGS",
+      "depends_on_ruling": [],
+      "status": "DEFINED",
+      "source_ids": [
+        "REG-ENV-001",
+        "REG-ENV-002",
+        "FP-OS-001",
+        "SIG-OS-004",
+        "CACHE-OS-003",
+        "CACHE-SIM-003",
+        "CACHE-SIM-006",
+        "PERF-OS-002"
+      ]
+    },
+    {
+      "id": "C-19",
+      "row_type": "capability",
+      "stage": "S0",
+      "title": "Gate evidence bundle",
+      "links": [],
+      "evidence": "SRC-V2-SPEC:17 (required outputs); SRC-AEP-OPS scripts/mechanical_verify.py",
+      "depends_on_ruling": [],
+      "status": "DEFINED",
+      "source_ids": []
+    },
+    {
+      "id": "C-20",
+      "row_type": "capability",
+      "stage": "S1",
+      "title": "Dry-run admission engine",
+      "links": [],
+      "evidence": "SRC-V2-PROP §3; SRC-V2-SPEC:11",
+      "depends_on_ruling": [
+        "R-01"
+      ],
+      "status": "DEFINED",
+      "source_ids": [
+        "RG-05"
+      ]
+    },
+    {
+      "id": "C-21",
+      "row_type": "capability",
+      "stage": "S1",
+      "title": "Dry-run lease manager",
+      "links": [],
+      "evidence": "SRC-V2-PROP §4; SRC-AEP-RUNTIME internal/platform/lock",
+      "depends_on_ruling": [
+        "R-01"
+      ],
+      "status": "DEFINED",
+      "source_ids": [
+        "RG-06"
+      ]
+    },
+    {
+      "id": "C-22",
+      "row_type": "capability",
+      "stage": "S1",
+      "title": "Two-stage protected artifact classifier",
+      "links": [],
+      "evidence": "SRC-V2-PROP §5; SRC-CS-VAL-RPT CACHE-SIM-006",
+      "depends_on_ruling": [
+        "R-01"
+      ],
+      "status": "DEFINED",
+      "source_ids": [
+        "RG-09"
+      ]
+    },
+    {
+      "id": "C-23",
+      "row_type": "capability",
+      "stage": "S1",
+      "title": "Dry-run CLI surface and seed-corpus runner",
+      "links": [],
+      "evidence": "SRC-V2-PROP §9",
+      "depends_on_ruling": [
+        "R-01"
+      ],
+      "status": "DEFINED",
+      "source_ids": [
+        "RG-08"
+      ]
+    },
+    {
+      "id": "C-24",
+      "row_type": "capability",
+      "stage": "S1",
+      "title": "Workload manifest validation",
+      "links": [],
+      "evidence": "SRC-V2-SPEC:396",
+      "depends_on_ruling": [
+        "R-01"
+      ],
+      "status": "DEFINED",
+      "source_ids": []
+    },
+    {
+      "id": "C-25",
+      "row_type": "capability",
+      "stage": "S1",
+      "title": "Admission decision taxonomy",
+      "links": [],
+      "evidence": "SRC-V2-SPEC:10-12; SRC-V2-PROP §4",
+      "depends_on_ruling": [
+        "R-01"
+      ],
+      "status": "DEFINED",
+      "source_ids": []
+    },
+    {
+      "id": "C-26",
+      "row_type": "capability",
+      "stage": "S1",
+      "title": "Lease state machine",
+      "links": [],
+      "evidence": "SRC-V2-PROP §4; SRC-V2-SPEC:11",
+      "depends_on_ruling": [
+        "R-01"
+      ],
+      "status": "DEFINED",
+      "source_ids": []
+    },
+    {
+      "id": "C-27",
+      "row_type": "capability",
+      "stage": "S1",
+      "title": "Live-state attestation",
+      "links": [],
+      "evidence": "SRC-V2-PROP §5; SRC-CS-VAL-RPT",
+      "depends_on_ruling": [
+        "R-01"
+      ],
+      "status": "DEFINED",
+      "source_ids": []
+    },
+    {
+      "id": "C-28",
+      "row_type": "capability",
+      "stage": "S2",
+      "title": "v3.2.1 candidate 61-test re-run harness",
+      "links": [],
+      "evidence": "SRC-CS-VAL-RPT; SRC-CS-FINDINGS",
+      "depends_on_ruling": [
+        "R-01",
+        "R-02",
+        "R-03"
+      ],
+      "status": "DEFINED",
+      "source_ids": []
+    },
+    {
+      "id": "C-29",
+      "row_type": "capability",
+      "stage": "S2",
+      "title": "Process containment enforcement",
+      "links": [],
+      "evidence": "SRC-AEP-RUNTIME internal/platform/process/process_posix.go:28,41-95",
+      "depends_on_ruling": [
+        "R-01",
+        "R-02",
+        "R-03"
+      ],
+      "status": "VERIFIED",
+      "source_ids": [
+        "ARG-101",
+        "ARG-102"
+      ]
+    },
+    {
+      "id": "C-30",
+      "row_type": "capability",
+      "stage": "S2",
+      "title": "Admission enforcement",
+      "links": [],
+      "evidence": "SRC-V2-PROP §3",
+      "depends_on_ruling": [
+        "R-01",
+        "R-02",
+        "R-03"
+      ],
+      "status": "DEFINED",
+      "source_ids": [
+        "ARG-103",
+        "ARG-104"
+      ]
+    },
+    {
+      "id": "C-31",
+      "row_type": "capability",
+      "stage": "S2",
+      "title": "Lease enforcement",
+      "links": [],
+      "evidence": "SRC-V2-PROP §4",
+      "depends_on_ruling": [
+        "R-01",
+        "R-02",
+        "R-03"
+      ],
+      "status": "DEFINED",
+      "source_ids": [
+        "ARG-105",
+        "ARG-106"
+      ]
+    },
+    {
+      "id": "C-32",
+      "row_type": "capability",
+      "stage": "S2",
+      "title": "Supervisor and parent-exit recovery",
+      "links": [],
+      "evidence": "SRC-V2-PROP §4; SRC-AEP-RUNTIME process_posix.go",
+      "depends_on_ruling": [
+        "R-01",
+        "R-02",
+        "R-03"
+      ],
+      "status": "DEFINED",
+      "source_ids": [
+        "ARG-107",
+        "ARG-108"
+      ]
+    },
+    {
+      "id": "C-33",
+      "row_type": "capability",
+      "stage": "S2",
+      "title": "Defect lesson controls",
+      "links": [],
+      "evidence": "SRC-CS-VAL-RPT eight confirmed defects",
+      "depends_on_ruling": [
+        "R-01",
+        "R-02",
+        "R-03"
+      ],
+      "status": "DEFINED",
+      "source_ids": [
+        "ARG-109",
+        "ARG-110",
+        "REG-ENV-001",
+        "REG-ENV-002",
+        "FP-OS-001",
+        "SIG-OS-004",
+        "CACHE-OS-003",
+        "CACHE-SIM-003",
+        "CACHE-SIM-006",
+        "PERF-OS-002"
+      ]
+    },
+    {
+      "id": "C-34",
+      "row_type": "capability",
+      "stage": "S2",
+      "title": "Execution receipts and audit",
+      "links": [],
+      "evidence": "SRC-AEP-RUNTIME internal/verifier/runner/runner.go (non-canonical primitive)",
+      "depends_on_ruling": [
+        "R-01",
+        "R-02",
+        "R-03"
+      ],
+      "status": "VERIFIED",
+      "source_ids": []
+    },
+    {
+      "id": "C-35",
+      "row_type": "capability",
+      "stage": "S2",
+      "title": "Crash reconciliation",
+      "links": [],
+      "evidence": "SRC-V2-PROP §4",
+      "depends_on_ruling": [
+        "R-01",
+        "R-02",
+        "R-03"
+      ],
+      "status": "DEFINED",
+      "source_ids": []
+    },
+    {
+      "id": "C-36",
+      "row_type": "capability",
+      "stage": "S2",
+      "title": "Enforcement telemetry",
+      "links": [],
+      "evidence": "SRC-V2-PROP §6",
+      "depends_on_ruling": [
+        "R-01",
+        "R-02",
+        "R-03"
+      ],
+      "status": "DEFINED",
+      "source_ids": []
+    },
+    {
+      "id": "C-77",
+      "row_type": "capability",
+      "stage": "S2",
+      "title": "Delegated cgroup v2 enforcement",
+      "links": [],
+      "evidence": "SRC-V2-PROP §7; SRC-ENV-MAC Linux status",
+      "depends_on_ruling": [
+        "R-01",
+        "R-02",
+        "R-03"
+      ],
+      "status": "UNVERIFIED",
+      "source_ids": []
+    },
+    {
+      "id": "C-37",
+      "row_type": "capability",
+      "stage": "S3",
+      "title": "Cargo adapter",
+      "links": [],
+      "evidence": "SRC-V2-PROP §3 W5-8",
+      "depends_on_ruling": [
+        "R-01",
+        "R-02"
+      ],
+      "status": "DEFINED",
+      "source_ids": [
+        "ARG-201",
+        "ARG-202",
+        "ARG-203"
+      ]
+    },
+    {
+      "id": "C-38",
+      "row_type": "capability",
+      "stage": "S3",
+      "title": "Node adapter",
+      "links": [],
+      "evidence": "SRC-V2-PROP §3 W5-8",
+      "depends_on_ruling": [
+        "R-01",
+        "R-02"
+      ],
+      "status": "DEFINED",
+      "source_ids": [
+        "ARG-204",
+        "ARG-205"
+      ]
+    },
+    {
+      "id": "C-39",
+      "row_type": "capability",
+      "stage": "S3",
+      "title": "Python adapter",
+      "links": [],
+      "evidence": "SRC-V2-PROP §3 W5-8",
+      "depends_on_ruling": [
+        "R-01",
+        "R-02"
+      ],
+      "status": "DEFINED",
+      "source_ids": [
+        "ARG-206",
+        "ARG-207"
+      ]
+    },
+    {
+      "id": "C-40",
+      "row_type": "capability",
+      "stage": "S3",
+      "title": "Generic adapter protocol",
+      "links": [],
+      "evidence": "SRC-V2-PROP §3 W5-8",
+      "depends_on_ruling": [
+        "R-01",
+        "R-02"
+      ],
+      "status": "DEFINED",
+      "source_ids": [
+        "ARG-208",
+        "ARG-209",
+        "ARG-210"
+      ]
+    },
+    {
+      "id": "C-41",
+      "row_type": "capability",
+      "stage": "S3",
+      "title": "Cargo timing ingestion",
+      "links": [],
+      "evidence": "SRC-V2-PROP §12",
+      "depends_on_ruling": [
+        "R-01",
+        "R-02"
+      ],
+      "status": "DEFINED",
+      "source_ids": [
+        "AEX-102"
+      ]
+    },
+    {
+      "id": "C-42",
+      "row_type": "capability",
+      "stage": "S3",
+      "title": "Hyperfine and dependency graph",
+      "links": [],
+      "evidence": "SRC-V2-PROP §12",
+      "depends_on_ruling": [
+        "R-01",
+        "R-02"
+      ],
+      "status": "DEFINED",
+      "source_ids": [
+        "AEX-103"
+      ]
+    },
+    {
+      "id": "C-43",
+      "row_type": "capability",
+      "stage": "S3",
+      "title": "Resource telemetry attribution",
+      "links": [],
+      "evidence": "SRC-V2-PROP §12",
+      "depends_on_ruling": [
+        "R-01",
+        "R-02"
+      ],
+      "status": "DEFINED",
+      "source_ids": [
+        "AEX-104"
+      ]
+    },
+    {
+      "id": "C-44",
+      "row_type": "capability",
+      "stage": "S3",
+      "title": "Critical-path classification",
+      "links": [],
+      "evidence": "SRC-V2-PROP §12",
+      "depends_on_ruling": [
+        "R-01",
+        "R-02"
+      ],
+      "status": "DEFINED",
+      "source_ids": [
+        "AEX-105"
+      ]
+    },
+    {
+      "id": "C-45",
+      "row_type": "capability",
+      "stage": "S3",
+      "title": "Recommendation engine",
+      "links": [],
+      "evidence": "SRC-V2-PROP §12",
+      "depends_on_ruling": [
+        "R-01",
+        "R-02"
+      ],
+      "status": "DEFINED",
+      "source_ids": [
+        "AEX-106"
+      ]
+    },
+    {
+      "id": "C-46",
+      "row_type": "capability",
+      "stage": "S3",
+      "title": "Benchmark harness",
+      "links": [],
+      "evidence": "SRC-V2-PROP §12, §16",
+      "depends_on_ruling": [
+        "R-01",
+        "R-02"
+      ],
+      "status": "DEFINED",
+      "source_ids": [
+        "AEX-107"
+      ]
+    },
+    {
+      "id": "C-47",
+      "row_type": "capability",
+      "stage": "S3",
+      "title": "Advisor ADR and confidence",
+      "links": [],
+      "evidence": "SRC-V2-PROP §12",
+      "depends_on_ruling": [
+        "R-01",
+        "R-02"
+      ],
+      "status": "DEFINED",
+      "source_ids": [
+        "AEX-108"
+      ]
+    },
+    {
+      "id": "C-48",
+      "row_type": "capability",
+      "stage": "S3",
+      "title": "Capability catalog versioning and provenance review",
+      "links": [],
+      "evidence": "SRC-V2-PROP §13",
+      "depends_on_ruling": [
+        "R-01",
+        "R-02"
+      ],
+      "status": "DEFINED",
+      "source_ids": [
+        "AEX-202"
+      ]
+    },
+    {
+      "id": "C-49",
+      "row_type": "capability",
+      "stage": "S3",
+      "title": "Benchmark lab fixtures",
+      "links": [],
+      "evidence": "SRC-V2-PROP §16",
+      "depends_on_ruling": [
+        "R-01",
+        "R-02"
+      ],
+      "status": "DEFINED",
+      "source_ids": [
+        "AEX-501",
+        "AEX-502",
+        "AEX-503"
+      ]
+    },
+    {
+      "id": "C-50",
+      "row_type": "capability",
+      "stage": "S3",
+      "title": "Cross-workload scenarios",
+      "links": [],
+      "evidence": "SRC-V2-PROP §16",
+      "depends_on_ruling": [
+        "R-01",
+        "R-02"
+      ],
+      "status": "DEFINED",
+      "source_ids": [
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B07",
+        "B08",
+        "B09",
+        "B10"
+      ]
+    },
+    {
+      "id": "C-51",
+      "row_type": "capability",
+      "stage": "S4",
+      "title": "Memory pressure telemetry",
+      "links": [],
+      "evidence": "SRC-V2-PROP §6",
+      "depends_on_ruling": [
+        "R-01",
+        "R-03"
+      ],
+      "status": "DEFINED",
+      "source_ids": [
+        "ARG-301",
+        "ARG-302",
+        "ARG-303"
+      ]
+    },
+    {
+      "id": "C-52",
+      "row_type": "capability",
+      "stage": "S4",
+      "title": "Memory reservations",
+      "links": [],
+      "evidence": "SRC-V2-PROP §6",
+      "depends_on_ruling": [
+        "R-01",
+        "R-03"
+      ],
+      "status": "DEFINED",
+      "source_ids": [
+        "ARG-304",
+        "ARG-305",
+        "ARG-306"
+      ]
+    },
+    {
+      "id": "C-53",
+      "row_type": "capability",
+      "stage": "S4",
+      "title": "OOM containment",
+      "links": [],
+      "evidence": "SRC-V2-PROP §6",
+      "depends_on_ruling": [
+        "R-01",
+        "R-03"
+      ],
+      "status": "DEFINED",
+      "source_ids": [
+        "ARG-307",
+        "ARG-308",
+        "ARG-309"
+      ]
+    },
+    {
+      "id": "C-54",
+      "row_type": "capability",
+      "stage": "S4",
+      "title": "Agent memory contract",
+      "links": [],
+      "evidence": "SRC-V2-PROP §6",
+      "depends_on_ruling": [
+        "R-01",
+        "R-03"
+      ],
+      "status": "DEFINED",
+      "source_ids": [
+        "ARG-701",
+        "ARG-702",
+        "ARG-703",
+        "ARG-704",
+        "ARG-705"
+      ]
+    },
+    {
+      "id": "C-55",
+      "row_type": "capability",
+      "stage": "S4",
+      "title": "Agent memory durability",
+      "links": [],
+      "evidence": "SRC-V2-PROP §6",
+      "depends_on_ruling": [
+        "R-01",
+        "R-03"
+      ],
+      "status": "DEFINED",
+      "source_ids": [
+        "ARG-706",
+        "ARG-707",
+        "ARG-708",
+        "ARG-709",
+        "ARG-710"
+      ]
+    },
+    {
+      "id": "C-ns-sync",
+      "row_type": "capability",
+      "stage": "S4",
+      "title": "NeuroStrata local journal and idempotent sync",
+      "links": [],
+      "evidence": "SRC-V2-PROP §6; SRC-AEP-SKILLS neurostrata_memory",
+      "depends_on_ruling": [
+        "R-01",
+        "R-03"
+      ],
+      "status": "DEFINED",
+      "source_ids": []
+    },
+    {
+      "id": "C-78",
+      "row_type": "capability",
+      "stage": "S4",
+      "title": "User systemd and D-Bus supervision",
+      "links": [],
+      "evidence": "SRC-AEP-OPS README.md:120",
+      "depends_on_ruling": [
+        "R-01",
+        "R-03"
+      ],
+      "status": "UNVERIFIED",
+      "source_ids": []
+    },
+    {
+      "id": "C-56",
+      "row_type": "capability",
+      "stage": "S5",
+      "title": "Ralph and backlog adapter",
+      "links": [],
+      "evidence": "SRC-V2-PROP §4; SRC-AEP-SKILLS ralph_loop",
+      "depends_on_ruling": [
+        "R-01",
+        "R-05",
+        "R-06"
+      ],
+      "status": "DEFINED",
+      "source_ids": [
+        "ARG-401",
+        "ARG-402",
+        "ARG-403",
+        "ARG-404",
+        "ARG-405"
+      ]
+    },
+    {
+      "id": "C-57",
+      "row_type": "capability",
+      "stage": "S5",
+      "title": "Work queue fairness",
+      "links": [],
+      "evidence": "SRC-V2-PROP §4",
+      "depends_on_ruling": [
+        "R-01",
+        "R-05",
+        "R-06"
+      ],
+      "status": "DEFINED",
+      "source_ids": [
+        "ARG-406",
+        "ARG-407",
+        "ARG-408",
+        "ARG-409"
+      ]
+    },
+    {
+      "id": "C-58",
+      "row_type": "capability",
+      "stage": "S5",
+      "title": "CPU tokens",
+      "links": [],
+      "evidence": "SRC-V2-PROP §4",
+      "depends_on_ruling": [
+        "R-01",
+        "R-05",
+        "R-06"
+      ],
+      "status": "DEFINED",
+      "source_ids": [
+        "ARG-501",
+        "ARG-502"
+      ]
+    },
+    {
+      "id": "C-59",
+      "row_type": "capability",
+      "stage": "S5",
+      "title": "Memory and disk reservations",
+      "links": [],
+      "evidence": "SRC-V2-PROP §4",
+      "depends_on_ruling": [
+        "R-01",
+        "R-05",
+        "R-06"
+      ],
+      "status": "DEFINED",
+      "source_ids": [
+        "ARG-503",
+        "ARG-504"
+      ]
+    },
+    {
+      "id": "C-60",
+      "row_type": "capability",
+      "stage": "S5",
+      "title": "I/O coordination",
+      "links": [],
+      "evidence": "SRC-V2-PROP §4",
+      "depends_on_ruling": [
+        "R-01",
+        "R-05",
+        "R-06"
+      ],
+      "status": "DEFINED",
+      "source_ids": [
+        "ARG-505",
+        "ARG-506",
+        "ARG-507"
+      ]
+    },
+    {
+      "id": "C-61",
+      "row_type": "capability",
+      "stage": "S5",
+      "title": "Priorities and aging",
+      "links": [],
+      "evidence": "SRC-V2-PROP §4",
+      "depends_on_ruling": [
+        "R-01",
+        "R-05",
+        "R-06"
+      ],
+      "status": "DEFINED",
+      "source_ids": [
+        "ARG-508",
+        "ARG-509",
+        "ARG-510"
+      ]
+    },
+    {
+      "id": "C-62",
+      "row_type": "capability",
+      "stage": "S5",
+      "title": "Remote worker registry",
+      "links": [],
+      "evidence": "SRC-V2-PROP §14",
+      "depends_on_ruling": [
+        "R-01",
+        "R-05",
+        "R-06"
+      ],
+      "status": "DEFINED",
+      "source_ids": [
+        "AEX-301",
+        "AEX-302",
+        "AEX-303"
+      ]
+    },
+    {
+      "id": "C-63",
+      "row_type": "capability",
+      "stage": "S5",
+      "title": "Remote dispatch and reconciliation",
+      "links": [],
+      "evidence": "SRC-V2-PROP §14",
+      "depends_on_ruling": [
+        "R-01",
+        "R-05",
+        "R-06"
+      ],
+      "status": "DEFINED",
+      "source_ids": [
+        "AEX-304",
+        "AEX-305",
+        "AEX-306",
+        "AEX-307"
+      ]
+    },
+    {
+      "id": "C-64",
+      "row_type": "capability",
+      "stage": "S5",
+      "title": "Cache namespace isolation",
+      "links": [],
+      "evidence": "SRC-V2-PROP §15",
+      "depends_on_ruling": [
+        "R-01",
+        "R-05",
+        "R-06"
+      ],
+      "status": "DEFINED",
+      "source_ids": [
+        "AEX-401",
+        "AEX-402",
+        "AEX-403"
+      ]
+    },
+    {
+      "id": "C-65",
+      "row_type": "capability",
+      "stage": "S5",
+      "title": "Shared cache trust domain",
+      "links": [],
+      "evidence": "SRC-V2-PROP §15; SRC-CS-VAL-RPT cache defects",
+      "depends_on_ruling": [
+        "R-01",
+        "R-05",
+        "R-06"
+      ],
+      "status": "DEFINED",
+      "source_ids": [
+        "AEX-404",
+        "AEX-405",
+        "AEX-406",
+        "AEX-407"
+      ]
+    },
+    {
+      "id": "C-66",
+      "row_type": "capability",
+      "stage": "S5",
+      "title": "Multi-agent concurrency proof",
+      "links": [],
+      "evidence": "SRC-V2-PROP §16",
+      "depends_on_ruling": [
+        "R-01",
+        "R-05",
+        "R-06"
+      ],
+      "status": "DEFINED",
+      "source_ids": [
+        "B11",
+        "B12"
+      ]
+    },
+    {
+      "id": "C-79",
+      "row_type": "capability",
+      "stage": "S5",
+      "title": "Rootless OCI runtime",
+      "links": [],
+      "evidence": "SRC-V2-PROP §7, §14",
+      "depends_on_ruling": [
+        "R-01",
+        "R-05",
+        "R-06"
+      ],
+      "status": "UNVERIFIED",
+      "source_ids": []
+    },
+    {
+      "id": "C-80",
+      "row_type": "capability",
+      "stage": "S5",
+      "title": "Remote worker fleet",
+      "links": [],
+      "evidence": "SRC-V2-PROP §14",
+      "depends_on_ruling": [
+        "R-01",
+        "R-05",
+        "R-06"
+      ],
+      "status": "UNVERIFIED",
+      "source_ids": []
+    },
+    {
+      "id": "C-67",
+      "row_type": "capability",
+      "stage": "S6",
+      "title": "Retention planner",
+      "links": [],
+      "evidence": "SRC-V2-PROP §5",
+      "depends_on_ruling": [
+        "R-04",
+        "R-05",
+        "R-06"
+      ],
+      "status": "DEFINED",
+      "source_ids": [
+        "ARG-601",
+        "ARG-602",
+        "ARG-603"
+      ]
+    },
+    {
+      "id": "C-68",
+      "row_type": "capability",
+      "stage": "S6",
+      "title": "Governed reclamation transaction",
+      "links": [],
+      "evidence": "SRC-V2-PROP §5; SRC-V2-SPEC:12",
+      "depends_on_ruling": [
+        "R-04",
+        "R-05",
+        "R-06"
+      ],
+      "status": "DEFINED",
+      "source_ids": [
+        "ARG-604",
+        "ARG-605",
+        "ARG-606",
+        "ARG-607"
+      ]
+    },
+    {
+      "id": "C-69",
+      "row_type": "capability",
+      "stage": "S6",
+      "title": "Byte verification and audit",
+      "links": [],
+      "evidence": "SRC-V2-PROP §5",
+      "depends_on_ruling": [
+        "R-04",
+        "R-05",
+        "R-06"
+      ],
+      "status": "DEFINED",
+      "source_ids": [
+        "ARG-608",
+        "ARG-609",
+        "ARG-610"
+      ]
+    },
+    {
+      "id": "C-70",
+      "row_type": "capability",
+      "stage": "S6",
+      "title": "P2 adoption evaluation",
+      "links": [],
+      "evidence": "SRC-V2-PROP §13",
+      "depends_on_ruling": [
+        "R-04",
+        "R-05",
+        "R-06"
+      ],
+      "status": "DEFINED",
+      "source_ids": [
+        "AEX-203",
+        "AEX-204",
+        "AEX-205"
+      ]
+    },
+    {
+      "id": "C-71",
+      "row_type": "capability",
+      "stage": "S6",
+      "title": "Benchmark evidence promotion",
+      "links": [],
+      "evidence": "SRC-V2-PROP §16",
+      "depends_on_ruling": [
+        "R-04",
+        "R-05",
+        "R-06"
+      ],
+      "status": "DEFINED",
+      "source_ids": [
+        "AEX-504",
+        "AEX-505",
+        "AEX-506"
+      ]
+    },
+    {
+      "id": "C-72",
+      "row_type": "capability",
+      "stage": "S6",
+      "title": "CLI experience and reporting",
+      "links": [],
+      "evidence": "SRC-V2-PROP §19",
+      "depends_on_ruling": [
+        "R-04",
+        "R-05",
+        "R-06"
+      ],
+      "status": "DEFINED",
+      "source_ids": [
+        "AEX-601",
+        "AEX-602",
+        "AEX-603"
+      ]
+    },
+    {
+      "id": "C-73",
+      "row_type": "capability",
+      "stage": "S6",
+      "title": "Cost and capacity reporting",
+      "links": [],
+      "evidence": "SRC-V2-PROP §19",
+      "depends_on_ruling": [
+        "R-04",
+        "R-05",
+        "R-06"
+      ],
+      "status": "DEFINED",
+      "source_ids": [
+        "AEX-604",
+        "AEX-605",
+        "AEX-606"
+      ]
+    },
+    {
+      "id": "C-74",
+      "row_type": "capability",
+      "stage": "S6",
+      "title": "Cross-platform conformance",
+      "links": [],
+      "evidence": "SRC-V2-PROP §4 W11-15",
+      "depends_on_ruling": [
+        "R-04",
+        "R-05",
+        "R-06"
+      ],
+      "status": "DEFINED",
+      "source_ids": []
+    },
+    {
+      "id": "C-75",
+      "row_type": "capability",
+      "stage": "S6",
+      "title": "Release and rollback",
+      "links": [],
+      "evidence": "SRC-V2-PROP §4 W14-16",
+      "depends_on_ruling": [
+        "R-04",
+        "R-05",
+        "R-06"
+      ],
+      "status": "DEFINED",
+      "source_ids": []
+    },
+    {
+      "id": "C-76",
+      "row_type": "capability",
+      "stage": "S6",
+      "title": "Dashboard",
+      "links": [],
+      "evidence": "SRC-V2-PROP §4 W14-16",
+      "depends_on_ruling": [
+        "R-04",
+        "R-05",
+        "R-06"
+      ],
+      "status": "DEFINED",
+      "source_ids": []
+    }
+  ],
+  "features": [
+    {
+      "id": "F-01",
+      "row_type": "feature",
+      "stage": "S0",
+      "title": "Read-only host and process discovery",
+      "links": [
+        "C-01"
+      ],
+      "evidence": "SRC-AEP-RUNTIME cmd/aep/main.go; SRC-ENV-MAC",
+      "depends_on_ruling": [],
+      "source_ids": [
+        "ARG-001",
+        "ARG-002"
+      ]
+    },
+    {
+      "id": "F-02",
+      "row_type": "feature",
+      "stage": "S0",
+      "title": "Storage inventory snapshot",
+      "links": [
+        "C-02"
+      ],
+      "evidence": "SRC-ENV-MAC storage profile; SRC-V2-PROP §3",
+      "depends_on_ruling": [],
+      "source_ids": [
+        "ARG-003"
+      ]
+    },
+    {
+      "id": "F-03",
+      "row_type": "feature",
+      "stage": "S0",
+      "title": "Capability manifest with fail-closed unknowns",
+      "links": [
+        "C-03"
+      ],
+      "evidence": "SRC-V2-PROP §7; SRC-V2-SPEC:10",
+      "depends_on_ruling": [],
+      "source_ids": [
+        "ARG-004"
+      ]
+    },
+    {
+      "id": "F-04",
+      "row_type": "feature",
+      "stage": "S0",
+      "title": "Policy and workload schema bundle",
+      "links": [
+        "C-04",
+        "C-08",
+        "C-09"
+      ],
+      "evidence": "SRC-V2-SPEC:396; SRC-V2-PROP §7",
+      "depends_on_ruling": [],
+      "source_ids": [
+        "ARG-005",
+        "RG-01",
+        "RG-02"
+      ]
+    },
+    {
+      "id": "F-05",
+      "row_type": "feature",
+      "stage": "S0",
+      "title": "Telemetry event envelope",
+      "links": [
+        "C-05"
+      ],
+      "evidence": "SRC-V2-PROP §6, §8",
+      "depends_on_ruling": [],
+      "source_ids": [
+        "ARG-006",
+        "RG-04"
+      ]
+    },
+    {
+      "id": "F-06",
+      "row_type": "feature",
+      "stage": "S0",
+      "title": "Read-only doctor, inventory and capabilities CLI",
+      "links": [
+        "C-06"
+      ],
+      "evidence": "SRC-V2-PROP §9",
+      "depends_on_ruling": [],
+      "source_ids": [
+        "RG-03"
+      ]
+    },
+    {
+      "id": "F-07",
+      "row_type": "feature",
+      "stage": "S0",
+      "title": "Workload identity attestation",
+      "links": [
+        "C-07"
+      ],
+      "evidence": "SRC-V2-SPEC:11",
+      "depends_on_ruling": [],
+      "source_ids": [
+        "RG-07"
+      ]
+    },
+    {
+      "id": "F-08",
+      "row_type": "feature",
+      "stage": "S0",
+      "title": "Seed regression corpus export",
+      "links": [
+        "C-10"
+      ],
+      "evidence": "SRC-CS-VAL-RPT",
+      "depends_on_ruling": [],
+      "source_ids": [
+        "RG-08",
+        "REG-ENV-001",
+        "REG-ENV-002",
+        "FP-OS-001",
+        "SIG-OS-004",
+        "CACHE-OS-003",
+        "CACHE-SIM-003",
+        "CACHE-SIM-006",
+        "PERF-OS-002"
+      ]
+    },
+    {
+      "id": "F-09",
+      "row_type": "feature",
+      "stage": "S0",
+      "title": "Workload manifest validation",
+      "links": [
+        "C-09"
+      ],
+      "evidence": "SRC-V2-SPEC:396",
+      "depends_on_ruling": [],
+      "source_ids": []
+    },
+    {
+      "id": "F-10",
+      "row_type": "feature",
+      "stage": "S0",
+      "title": "Baseline integrity verifier",
+      "links": [
+        "C-11"
+      ],
+      "evidence": "SRC-CS-VAL-RPT",
+      "depends_on_ruling": [],
+      "source_ids": []
+    },
+    {
+      "id": "F-11",
+      "row_type": "feature",
+      "stage": "S0",
+      "title": "Backpressure deferral",
+      "links": [
+        "C-14"
+      ],
+      "evidence": "SRC-V2-PROP §4; SRC-AEP-ORCH scripts/orch/engine.py",
+      "depends_on_ruling": [],
+      "source_ids": [
+        "RG-10"
+      ]
+    },
+    {
+      "id": "F-12",
+      "row_type": "feature",
+      "stage": "S0",
+      "title": "Gate evidence bundle and ADR",
+      "links": [
+        "C-17",
+        "C-18",
+        "C-19"
+      ],
+      "evidence": "SRC-V2-SPEC:17; SRC-AEP-OPS docs/decisions",
+      "depends_on_ruling": [],
+      "source_ids": []
+    },
+    {
+      "id": "F-13",
+      "row_type": "feature",
+      "stage": "S0",
+      "title": "Symmetric R-01 spike",
+      "links": [
+        "C-12"
+      ],
+      "evidence": "SRC-V2-PROP §9, §10; SRC-AEP-RUNTIME; SRC-AEP-ORCH",
+      "depends_on_ruling": [],
+      "source_ids": []
+    },
+    {
+      "id": "F-14",
+      "row_type": "feature",
+      "stage": "S0",
+      "title": "Honest R-03 Linux probe",
+      "links": [
+        "C-13"
+      ],
+      "evidence": "SRC-V2-PROP §7; SRC-ENV-MAC",
+      "depends_on_ruling": [],
+      "source_ids": []
+    },
+    {
+      "id": "F-15",
+      "row_type": "feature",
+      "stage": "S0",
+      "title": "Advisor baseline and capability catalog",
+      "links": [
+        "C-15",
+        "C-16"
+      ],
+      "evidence": "SRC-V2-PROP §12, §13",
+      "depends_on_ruling": [],
+      "source_ids": [
+        "AEX-101",
+        "AEX-201"
+      ]
+    },
+    {
+      "id": "F-16",
+      "row_type": "feature",
+      "stage": "S1",
+      "title": "Admission policy evaluation contract",
+      "links": [
+        "C-20"
+      ],
+      "evidence": "SRC-V2-PROP §3; SRC-V2-SPEC:11",
+      "depends_on_ruling": [
+        "R-01"
+      ],
+      "source_ids": [
+        "RG-05"
+      ]
+    },
+    {
+      "id": "F-17",
+      "row_type": "feature",
+      "stage": "S1",
+      "title": "Reservation model contract",
+      "links": [
+        "C-25"
+      ],
+      "evidence": "SRC-V2-SPEC:11",
+      "depends_on_ruling": [
+        "R-01"
+      ],
+      "source_ids": []
+    },
+    {
+      "id": "F-18",
+      "row_type": "feature",
+      "stage": "S1",
+      "title": "Dry-run admission engine",
+      "links": [
+        "C-20",
+        "C-25"
+      ],
+      "evidence": "SRC-V2-PROP §3",
+      "depends_on_ruling": [
+        "R-01"
+      ],
+      "source_ids": [
+        "RG-05"
+      ]
+    },
+    {
+      "id": "F-19",
+      "row_type": "feature",
+      "stage": "S1",
+      "title": "Lease manager state machine",
+      "links": [
+        "C-21",
+        "C-26"
+      ],
+      "evidence": "SRC-V2-PROP §4",
+      "depends_on_ruling": [
+        "R-01"
+      ],
+      "source_ids": [
+        "RG-06"
+      ]
+    },
+    {
+      "id": "F-20",
+      "row_type": "feature",
+      "stage": "S1",
+      "title": "Two-stage protected artifact classifier",
+      "links": [
+        "C-22",
+        "C-27"
+      ],
+      "evidence": "SRC-V2-PROP §5",
+      "depends_on_ruling": [
+        "R-01"
+      ],
+      "source_ids": [
+        "RG-09"
+      ]
+    },
+    {
+      "id": "F-21",
+      "row_type": "feature",
+      "stage": "S1",
+      "title": "Dry-run CLI surface and seed-corpus runner",
+      "links": [
+        "C-23"
+      ],
+      "evidence": "SRC-V2-PROP §9",
+      "depends_on_ruling": [
+        "R-01"
+      ],
+      "source_ids": [
+        "RG-08"
+      ]
+    },
+    {
+      "id": "F-22",
+      "row_type": "feature",
+      "stage": "S1",
+      "title": "Workload manifest validation",
+      "links": [
+        "C-24"
+      ],
+      "evidence": "SRC-V2-SPEC:396",
+      "depends_on_ruling": [
+        "R-01"
+      ],
+      "source_ids": []
+    },
+    {
+      "id": "F-23",
+      "row_type": "feature",
+      "stage": "S1",
+      "title": "Admission decision taxonomy",
+      "links": [
+        "C-25"
+      ],
+      "evidence": "ADR-0001:184-200 (unified decision taxonomy and exit codes); SRC-V2-SPEC:10 (fail-closed constraint)",
+      "depends_on_ruling": [
+        "R-01"
+      ],
+      "source_ids": []
+    },
+    {
+      "id": "F-24",
+      "row_type": "feature",
+      "stage": "S1",
+      "title": "Live-state attestation",
+      "links": [
+        "C-27"
+      ],
+      "evidence": "SRC-V2-PROP §5",
+      "depends_on_ruling": [
+        "R-01"
+      ],
+      "source_ids": []
+    },
+    {
+      "id": "F-25",
+      "row_type": "feature",
+      "stage": "S1",
+      "title": "Lease crash reconciliation",
+      "links": [
+        "C-26"
+      ],
+      "evidence": "SRC-V2-PROP §4",
+      "depends_on_ruling": [
+        "R-01"
+      ],
+      "source_ids": []
+    },
+    {
+      "id": "F-26",
+      "row_type": "feature",
+      "stage": "S2",
+      "title": "Admission enforcement",
+      "links": [
+        "C-30"
+      ],
+      "evidence": "SRC-V2-PROP §3",
+      "depends_on_ruling": [
+        "R-01",
+        "R-02",
+        "R-03"
+      ],
+      "source_ids": [
+        "ARG-103",
+        "ARG-104"
+      ]
+    },
+    {
+      "id": "F-27",
+      "row_type": "feature",
+      "stage": "S2",
+      "title": "v3.2.1 61-test re-run harness",
+      "links": [
+        "C-28"
+      ],
+      "evidence": "SRC-CS-VAL-RPT; SRC-CS-FINDINGS",
+      "depends_on_ruling": [
+        "R-01",
+        "R-02",
+        "R-03"
+      ],
+      "source_ids": []
+    },
+    {
+      "id": "F-28",
+      "row_type": "feature",
+      "stage": "S2",
+      "title": "Lease enforcement",
+      "links": [
+        "C-31"
+      ],
+      "evidence": "SRC-V2-PROP §4",
+      "depends_on_ruling": [
+        "R-01",
+        "R-02",
+        "R-03"
+      ],
+      "source_ids": [
+        "ARG-105",
+        "ARG-106"
+      ]
+    },
+    {
+      "id": "F-29",
+      "row_type": "feature",
+      "stage": "S2",
+      "title": "Process containment enforcement",
+      "links": [
+        "C-29"
+      ],
+      "evidence": "SRC-AEP-RUNTIME internal/platform/process",
+      "depends_on_ruling": [
+        "R-01",
+        "R-02",
+        "R-03"
+      ],
+      "source_ids": [
+        "ARG-101",
+        "ARG-102"
+      ]
+    },
+    {
+      "id": "F-30",
+      "row_type": "feature",
+      "stage": "S2",
+      "title": "Supervisor and parent-exit handling",
+      "links": [
+        "C-32"
+      ],
+      "evidence": "SRC-V2-PROP §4",
+      "depends_on_ruling": [
+        "R-01",
+        "R-02",
+        "R-03"
+      ],
+      "source_ids": [
+        "ARG-107",
+        "ARG-108"
+      ]
+    },
+    {
+      "id": "F-31",
+      "row_type": "feature",
+      "stage": "S2",
+      "title": "Crash reconciliation enforcement",
+      "links": [
+        "C-35"
+      ],
+      "evidence": "SRC-V2-PROP §4",
+      "depends_on_ruling": [
+        "R-01",
+        "R-02",
+        "R-03"
+      ],
+      "source_ids": []
+    },
+    {
+      "id": "F-32",
+      "row_type": "feature",
+      "stage": "S2",
+      "title": "Defect lessons encoded as controls",
+      "links": [
+        "C-33"
+      ],
+      "evidence": "SRC-CS-VAL-RPT",
+      "depends_on_ruling": [
+        "R-01",
+        "R-02",
+        "R-03"
+      ],
+      "source_ids": [
+        "REG-ENV-001",
+        "REG-ENV-002",
+        "FP-OS-001",
+        "SIG-OS-004",
+        "CACHE-OS-003",
+        "CACHE-SIM-003",
+        "CACHE-SIM-006",
+        "PERF-OS-002"
+      ]
+    },
+    {
+      "id": "F-33",
+      "row_type": "feature",
+      "stage": "S2",
+      "title": "Unset-versus-empty environment control",
+      "links": [
+        "C-33"
+      ],
+      "evidence": "SRC-CS-VAL-RPT",
+      "depends_on_ruling": [
+        "R-01",
+        "R-02",
+        "R-03"
+      ],
+      "source_ids": [
+        "REG-ENV-001",
+        "REG-ENV-002",
+        "FP-OS-001"
+      ]
+    },
+    {
+      "id": "F-34",
+      "row_type": "feature",
+      "stage": "S2",
+      "title": "Byte-identity receipts",
+      "links": [
+        "C-34"
+      ],
+      "evidence": "SRC-CS-VAL-RPT; SRC-AEP-RUNTIME runner",
+      "depends_on_ruling": [
+        "R-01",
+        "R-02",
+        "R-03"
+      ],
+      "source_ids": [
+        "FP-OS-001"
+      ]
+    },
+    {
+      "id": "F-35",
+      "row_type": "feature",
+      "stage": "S2",
+      "title": "Wakeup-pipe cancellation",
+      "links": [
+        "C-32"
+      ],
+      "evidence": "SRC-CS-VAL-RPT SIG-OS-004",
+      "depends_on_ruling": [
+        "R-01",
+        "R-02",
+        "R-03"
+      ],
+      "source_ids": [
+        "SIG-OS-004"
+      ]
+    },
+    {
+      "id": "F-36",
+      "row_type": "feature",
+      "stage": "S2",
+      "title": "Epoch provenance and preflight budget",
+      "links": [
+        "C-36"
+      ],
+      "evidence": "SRC-CS-VAL-RPT",
+      "depends_on_ruling": [
+        "R-01",
+        "R-02",
+        "R-03"
+      ],
+      "source_ids": [
+        "CACHE-OS-003",
+        "PERF-OS-002"
+      ]
+    },
+    {
+      "id": "F-37",
+      "row_type": "feature",
+      "stage": "S2",
+      "title": "Fail-closed inspection and exact-path ownership",
+      "links": [
+        "C-33"
+      ],
+      "evidence": "SRC-CS-VAL-RPT",
+      "depends_on_ruling": [
+        "R-01",
+        "R-02",
+        "R-03"
+      ],
+      "source_ids": [
+        "CACHE-SIM-003",
+        "CACHE-SIM-006"
+      ]
+    },
+    {
+      "id": "F-38",
+      "row_type": "feature",
+      "stage": "S3",
+      "title": "Cargo adapter",
+      "links": [
+        "C-37"
+      ],
+      "evidence": "SRC-V2-PROP §3",
+      "depends_on_ruling": [
+        "R-01",
+        "R-02"
+      ],
+      "source_ids": [
+        "ARG-201",
+        "ARG-202",
+        "ARG-203"
+      ]
+    },
+    {
+      "id": "F-39",
+      "row_type": "feature",
+      "stage": "S3",
+      "title": "Node adapter",
+      "links": [
+        "C-38"
+      ],
+      "evidence": "SRC-V2-PROP §3",
+      "depends_on_ruling": [
+        "R-01",
+        "R-02"
+      ],
+      "source_ids": [
+        "ARG-204",
+        "ARG-205"
+      ]
+    },
+    {
+      "id": "F-40",
+      "row_type": "feature",
+      "stage": "S3",
+      "title": "Python adapter",
+      "links": [
+        "C-39"
+      ],
+      "evidence": "SRC-V2-PROP §3",
+      "depends_on_ruling": [
+        "R-01",
+        "R-02"
+      ],
+      "source_ids": [
+        "ARG-206",
+        "ARG-207"
+      ]
+    },
+    {
+      "id": "F-41",
+      "row_type": "feature",
+      "stage": "S3",
+      "title": "Generic adapter protocol",
+      "links": [
+        "C-40"
+      ],
+      "evidence": "SRC-V2-PROP §3",
+      "depends_on_ruling": [
+        "R-01",
+        "R-02"
+      ],
+      "source_ids": [
+        "ARG-208",
+        "ARG-209",
+        "ARG-210"
+      ]
+    },
+    {
+      "id": "F-42",
+      "row_type": "feature",
+      "stage": "S3",
+      "title": "Build timing ingestion",
+      "links": [
+        "C-41"
+      ],
+      "evidence": "SRC-V2-PROP §12",
+      "depends_on_ruling": [
+        "R-01",
+        "R-02"
+      ],
+      "source_ids": [
+        "AEX-102"
+      ]
+    },
+    {
+      "id": "F-43",
+      "row_type": "feature",
+      "stage": "S3",
+      "title": "Hyperfine and dependency graph",
+      "links": [
+        "C-42"
+      ],
+      "evidence": "SRC-V2-PROP §12",
+      "depends_on_ruling": [
+        "R-01",
+        "R-02"
+      ],
+      "source_ids": [
+        "AEX-103"
+      ]
+    },
+    {
+      "id": "F-44",
+      "row_type": "feature",
+      "stage": "S3",
+      "title": "Attribution telemetry",
+      "links": [
+        "C-43"
+      ],
+      "evidence": "SRC-V2-PROP §12",
+      "depends_on_ruling": [
+        "R-01",
+        "R-02"
+      ],
+      "source_ids": [
+        "AEX-104"
+      ]
+    },
+    {
+      "id": "F-45",
+      "row_type": "feature",
+      "stage": "S3",
+      "title": "Critical-path classification",
+      "links": [
+        "C-44"
+      ],
+      "evidence": "SRC-V2-PROP §12",
+      "depends_on_ruling": [
+        "R-01",
+        "R-02"
+      ],
+      "source_ids": [
+        "AEX-105"
+      ]
+    },
+    {
+      "id": "F-46",
+      "row_type": "feature",
+      "stage": "S3",
+      "title": "Recommendation engine",
+      "links": [
+        "C-45"
+      ],
+      "evidence": "SRC-V2-PROP §12",
+      "depends_on_ruling": [
+        "R-01",
+        "R-02"
+      ],
+      "source_ids": [
+        "AEX-106"
+      ]
+    },
+    {
+      "id": "F-47",
+      "row_type": "feature",
+      "stage": "S3",
+      "title": "Benchmark harness",
+      "links": [
+        "C-46"
+      ],
+      "evidence": "SRC-V2-PROP §12, §16",
+      "depends_on_ruling": [
+        "R-01",
+        "R-02"
+      ],
+      "source_ids": [
+        "AEX-107"
+      ]
+    },
+    {
+      "id": "F-48",
+      "row_type": "feature",
+      "stage": "S3",
+      "title": "Advisor ADR",
+      "links": [
+        "C-47"
+      ],
+      "evidence": "SRC-V2-PROP §12",
+      "depends_on_ruling": [
+        "R-01",
+        "R-02"
+      ],
+      "source_ids": [
+        "AEX-108"
+      ]
+    },
+    {
+      "id": "F-49",
+      "row_type": "feature",
+      "stage": "S3",
+      "title": "Capability catalog versioning",
+      "links": [
+        "C-48"
+      ],
+      "evidence": "SRC-V2-PROP §13",
+      "depends_on_ruling": [
+        "R-01",
+        "R-02"
+      ],
+      "source_ids": [
+        "AEX-202"
+      ]
+    },
+    {
+      "id": "F-50",
+      "row_type": "feature",
+      "stage": "S3",
+      "title": "Benchmark lab fixtures",
+      "links": [
+        "C-49"
+      ],
+      "evidence": "SRC-V2-PROP §16",
+      "depends_on_ruling": [
+        "R-01",
+        "R-02"
+      ],
+      "source_ids": [
+        "AEX-501",
+        "AEX-502",
+        "AEX-503"
+      ]
+    },
+    {
+      "id": "F-51",
+      "row_type": "feature",
+      "stage": "S3",
+      "title": "Cross-workload scenarios",
+      "links": [
+        "C-50"
+      ],
+      "evidence": "SRC-V2-PROP §16",
+      "depends_on_ruling": [
+        "R-01",
+        "R-02"
+      ],
+      "source_ids": [
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B07",
+        "B08",
+        "B09",
+        "B10"
+      ]
+    },
+    {
+      "id": "F-52",
+      "row_type": "feature",
+      "stage": "S4",
+      "title": "Memory pressure telemetry",
+      "links": [
+        "C-51"
+      ],
+      "evidence": "SRC-V2-PROP §6",
+      "depends_on_ruling": [
+        "R-01",
+        "R-03"
+      ],
+      "source_ids": [
+        "ARG-301",
+        "ARG-302",
+        "ARG-303"
+      ]
+    },
+    {
+      "id": "F-53",
+      "row_type": "feature",
+      "stage": "S4",
+      "title": "Memory reservations",
+      "links": [
+        "C-52"
+      ],
+      "evidence": "SRC-V2-PROP §6",
+      "depends_on_ruling": [
+        "R-01",
+        "R-03"
+      ],
+      "source_ids": [
+        "ARG-304",
+        "ARG-305",
+        "ARG-306"
+      ]
+    },
+    {
+      "id": "F-54",
+      "row_type": "feature",
+      "stage": "S4",
+      "title": "OOM containment",
+      "links": [
+        "C-53"
+      ],
+      "evidence": "SRC-V2-PROP §6",
+      "depends_on_ruling": [
+        "R-01",
+        "R-03"
+      ],
+      "source_ids": [
+        "ARG-307",
+        "ARG-308",
+        "ARG-309"
+      ]
+    },
+    {
+      "id": "F-55",
+      "row_type": "feature",
+      "stage": "S4",
+      "title": "Agent memory contract",
+      "links": [
+        "C-54"
+      ],
+      "evidence": "SRC-V2-PROP §6",
+      "depends_on_ruling": [
+        "R-01",
+        "R-03"
+      ],
+      "source_ids": [
+        "ARG-701",
+        "ARG-702",
+        "ARG-703",
+        "ARG-704",
+        "ARG-705"
+      ]
+    },
+    {
+      "id": "F-56",
+      "row_type": "feature",
+      "stage": "S4",
+      "title": "Agent memory durability",
+      "links": [
+        "C-55"
+      ],
+      "evidence": "SRC-V2-PROP §6",
+      "depends_on_ruling": [
+        "R-01",
+        "R-03"
+      ],
+      "source_ids": [
+        "ARG-706",
+        "ARG-707",
+        "ARG-708",
+        "ARG-709",
+        "ARG-710"
+      ]
+    },
+    {
+      "id": "F-ns-sync",
+      "row_type": "feature",
+      "stage": "S4",
+      "title": "NeuroStrata local journal and idempotent sync",
+      "links": [
+        "C-ns-sync"
+      ],
+      "evidence": "SRC-V2-PROP §6; SRC-AEP-SKILLS neurostrata_memory",
+      "depends_on_ruling": [
+        "R-01",
+        "R-03"
+      ],
+      "source_ids": []
+    },
+    {
+      "id": "F-57",
+      "row_type": "feature",
+      "stage": "S5",
+      "title": "Ralph and backlog adapter",
+      "links": [
+        "C-56"
+      ],
+      "evidence": "SRC-V2-PROP §4",
+      "depends_on_ruling": [
+        "R-01",
+        "R-05",
+        "R-06"
+      ],
+      "source_ids": [
+        "ARG-401",
+        "ARG-402",
+        "ARG-403",
+        "ARG-404",
+        "ARG-405"
+      ]
+    },
+    {
+      "id": "F-58",
+      "row_type": "feature",
+      "stage": "S5",
+      "title": "Work queue fairness",
+      "links": [
+        "C-57"
+      ],
+      "evidence": "SRC-V2-PROP §4",
+      "depends_on_ruling": [
+        "R-01",
+        "R-05",
+        "R-06"
+      ],
+      "source_ids": [
+        "ARG-406",
+        "ARG-407",
+        "ARG-408",
+        "ARG-409"
+      ]
+    },
+    {
+      "id": "F-59",
+      "row_type": "feature",
+      "stage": "S5",
+      "title": "CPU tokens",
+      "links": [
+        "C-58"
+      ],
+      "evidence": "SRC-V2-PROP §4",
+      "depends_on_ruling": [
+        "R-01",
+        "R-05",
+        "R-06"
+      ],
+      "source_ids": [
+        "ARG-501",
+        "ARG-502"
+      ]
+    },
+    {
+      "id": "F-60",
+      "row_type": "feature",
+      "stage": "S5",
+      "title": "Memory and disk reservations",
+      "links": [
+        "C-59"
+      ],
+      "evidence": "SRC-V2-PROP §4",
+      "depends_on_ruling": [
+        "R-01",
+        "R-05",
+        "R-06"
+      ],
+      "source_ids": [
+        "ARG-503",
+        "ARG-504"
+      ]
+    },
+    {
+      "id": "F-61",
+      "row_type": "feature",
+      "stage": "S5",
+      "title": "I/O coordination",
+      "links": [
+        "C-60"
+      ],
+      "evidence": "SRC-V2-PROP §4",
+      "depends_on_ruling": [
+        "R-01",
+        "R-05",
+        "R-06"
+      ],
+      "source_ids": [
+        "ARG-505",
+        "ARG-506",
+        "ARG-507"
+      ]
+    },
+    {
+      "id": "F-62",
+      "row_type": "feature",
+      "stage": "S5",
+      "title": "Priorities and aging",
+      "links": [
+        "C-61"
+      ],
+      "evidence": "SRC-V2-PROP §4",
+      "depends_on_ruling": [
+        "R-01",
+        "R-05",
+        "R-06"
+      ],
+      "source_ids": [
+        "ARG-508",
+        "ARG-509",
+        "ARG-510"
+      ]
+    },
+    {
+      "id": "F-63",
+      "row_type": "feature",
+      "stage": "S5",
+      "title": "Remote worker registry",
+      "links": [
+        "C-62"
+      ],
+      "evidence": "SRC-V2-PROP §14",
+      "depends_on_ruling": [
+        "R-01",
+        "R-05",
+        "R-06"
+      ],
+      "source_ids": [
+        "AEX-301",
+        "AEX-302",
+        "AEX-303"
+      ]
+    },
+    {
+      "id": "F-64",
+      "row_type": "feature",
+      "stage": "S5",
+      "title": "Remote dispatch and reconciliation",
+      "links": [
+        "C-63"
+      ],
+      "evidence": "SRC-V2-PROP §14",
+      "depends_on_ruling": [
+        "R-01",
+        "R-05",
+        "R-06"
+      ],
+      "source_ids": [
+        "AEX-304",
+        "AEX-305",
+        "AEX-306",
+        "AEX-307"
+      ]
+    },
+    {
+      "id": "F-65",
+      "row_type": "feature",
+      "stage": "S5",
+      "title": "Cache namespace isolation",
+      "links": [
+        "C-64"
+      ],
+      "evidence": "SRC-V2-PROP §15",
+      "depends_on_ruling": [
+        "R-01",
+        "R-05",
+        "R-06"
+      ],
+      "source_ids": [
+        "AEX-401",
+        "AEX-402",
+        "AEX-403"
+      ]
+    },
+    {
+      "id": "F-66",
+      "row_type": "feature",
+      "stage": "S5",
+      "title": "Shared cache trust domain",
+      "links": [
+        "C-65"
+      ],
+      "evidence": "SRC-V2-PROP §15",
+      "depends_on_ruling": [
+        "R-01",
+        "R-05",
+        "R-06"
+      ],
+      "source_ids": [
+        "AEX-404",
+        "AEX-405",
+        "AEX-406",
+        "AEX-407"
+      ]
+    },
+    {
+      "id": "F-67",
+      "row_type": "feature",
+      "stage": "S5",
+      "title": "Multi-agent concurrency proof",
+      "links": [
+        "C-66"
+      ],
+      "evidence": "SRC-V2-PROP §16",
+      "depends_on_ruling": [
+        "R-01",
+        "R-05",
+        "R-06"
+      ],
+      "source_ids": [
+        "B11",
+        "B12"
+      ]
+    },
+    {
+      "id": "F-68",
+      "row_type": "feature",
+      "stage": "S6",
+      "title": "Retention planner",
+      "links": [
+        "C-67"
+      ],
+      "evidence": "SRC-V2-PROP §5",
+      "depends_on_ruling": [
+        "R-04",
+        "R-05",
+        "R-06"
+      ],
+      "source_ids": [
+        "ARG-601",
+        "ARG-602",
+        "ARG-603"
+      ]
+    },
+    {
+      "id": "F-69",
+      "row_type": "feature",
+      "stage": "S6",
+      "title": "Governed reclamation transaction",
+      "links": [
+        "C-68"
+      ],
+      "evidence": "SRC-V2-PROP §5; SRC-V2-SPEC:12",
+      "depends_on_ruling": [
+        "R-04",
+        "R-05",
+        "R-06"
+      ],
+      "source_ids": [
+        "ARG-604",
+        "ARG-605",
+        "ARG-606",
+        "ARG-607"
+      ]
+    },
+    {
+      "id": "F-70",
+      "row_type": "feature",
+      "stage": "S6",
+      "title": "Byte verification and audit",
+      "links": [
+        "C-69"
+      ],
+      "evidence": "SRC-V2-PROP §5",
+      "depends_on_ruling": [
+        "R-04",
+        "R-05",
+        "R-06"
+      ],
+      "source_ids": [
+        "ARG-608",
+        "ARG-609",
+        "ARG-610"
+      ]
+    },
+    {
+      "id": "F-71",
+      "row_type": "feature",
+      "stage": "S6",
+      "title": "P2 adoption evaluation",
+      "links": [
+        "C-70"
+      ],
+      "evidence": "SRC-V2-PROP §13",
+      "depends_on_ruling": [
+        "R-04",
+        "R-05",
+        "R-06"
+      ],
+      "source_ids": [
+        "AEX-203",
+        "AEX-204",
+        "AEX-205"
+      ]
+    },
+    {
+      "id": "F-72",
+      "row_type": "feature",
+      "stage": "S6",
+      "title": "Benchmark evidence promotion",
+      "links": [
+        "C-71"
+      ],
+      "evidence": "SRC-V2-PROP §16",
+      "depends_on_ruling": [
+        "R-04",
+        "R-05",
+        "R-06"
+      ],
+      "source_ids": [
+        "AEX-504",
+        "AEX-505",
+        "AEX-506"
+      ]
+    },
+    {
+      "id": "F-73",
+      "row_type": "feature",
+      "stage": "S6",
+      "title": "CLI experience and reporting",
+      "links": [
+        "C-72"
+      ],
+      "evidence": "SRC-V2-PROP §19",
+      "depends_on_ruling": [
+        "R-04",
+        "R-05",
+        "R-06"
+      ],
+      "source_ids": [
+        "AEX-601",
+        "AEX-602",
+        "AEX-603"
+      ]
+    },
+    {
+      "id": "F-74",
+      "row_type": "feature",
+      "stage": "S6",
+      "title": "Dashboard",
+      "links": [
+        "C-76"
+      ],
+      "evidence": "SRC-V2-PROP §4 W14-16",
+      "depends_on_ruling": [
+        "R-04",
+        "R-05",
+        "R-06"
+      ],
+      "source_ids": []
+    },
+    {
+      "id": "F-75",
+      "row_type": "feature",
+      "stage": "S6",
+      "title": "Cost and capacity reporting",
+      "links": [
+        "C-73"
+      ],
+      "evidence": "SRC-V2-PROP §19",
+      "depends_on_ruling": [
+        "R-04",
+        "R-05",
+        "R-06"
+      ],
+      "source_ids": [
+        "AEX-604",
+        "AEX-605",
+        "AEX-606"
+      ]
+    },
+    {
+      "id": "F-76",
+      "row_type": "feature",
+      "stage": "S6",
+      "title": "Cross-platform conformance",
+      "links": [
+        "C-74"
+      ],
+      "evidence": "SRC-V2-PROP §4 W11-15",
+      "depends_on_ruling": [
+        "R-04",
+        "R-05",
+        "R-06"
+      ],
+      "source_ids": []
+    },
+    {
+      "id": "F-77",
+      "row_type": "feature",
+      "stage": "S6",
+      "title": "Release and rollback",
+      "links": [
+        "C-75"
+      ],
+      "evidence": "SRC-V2-PROP §4 W14-16",
+      "depends_on_ruling": [
+        "R-04",
+        "R-05",
+        "R-06"
+      ],
+      "source_ids": []
+    }
+  ],
+  "modules": [
+    {
+      "id": "MOD-01",
+      "row_type": "module",
+      "stage": "S1",
+      "title": "Admission engine interface",
+      "links": [
+        "F-18"
+      ],
+      "evidence": "SRC-V2-PROP §9; SRC-V2-SPEC:10-12",
+      "depends_on_ruling": [
+        "R-01"
+      ]
+    },
+    {
+      "id": "MOD-02",
+      "row_type": "module",
+      "stage": "S1",
+      "title": "Lease manager interface",
+      "links": [
+        "F-19"
+      ],
+      "evidence": "SRC-V2-PROP §9; SRC-V2-SPEC:10-12",
+      "depends_on_ruling": [
+        "R-01"
+      ]
+    },
+    {
+      "id": "MOD-03",
+      "row_type": "module",
+      "stage": "S1",
+      "title": "Protected artifact classifier interface",
+      "links": [
+        "F-20"
+      ],
+      "evidence": "SRC-V2-PROP §9; SRC-V2-SPEC:10-12",
+      "depends_on_ruling": [
+        "R-01"
+      ]
+    },
+    {
+      "id": "MOD-04",
+      "row_type": "module",
+      "stage": "S1",
+      "title": "Dry-run CLI command interface",
+      "links": [
+        "F-21"
+      ],
+      "evidence": "SRC-V2-PROP §9; SRC-V2-SPEC:10-12",
+      "depends_on_ruling": [
+        "R-01"
+      ]
+    },
+    {
+      "id": "MOD-05",
+      "row_type": "module",
+      "stage": "S1",
+      "title": "Manifest validation interface",
+      "links": [
+        "F-22"
+      ],
+      "evidence": "SRC-V2-PROP §9; SRC-V2-SPEC:10-12",
+      "depends_on_ruling": [
+        "R-01"
+      ]
+    },
+    {
+      "id": "MOD-06",
+      "row_type": "module",
+      "stage": "S1",
+      "title": "Decision taxonomy interface",
+      "links": [
+        "F-23"
+      ],
+      "evidence": "SRC-V2-PROP §9; SRC-V2-SPEC:10-12",
+      "depends_on_ruling": [
+        "R-01"
+      ]
+    },
+    {
+      "id": "MOD-07",
+      "row_type": "module",
+      "stage": "S1",
+      "title": "Live-state attestation interface",
+      "links": [
+        "F-24"
+      ],
+      "evidence": "SRC-V2-PROP §9; SRC-V2-SPEC:10-12",
+      "depends_on_ruling": [
+        "R-01"
+      ]
+    },
+    {
+      "id": "MOD-08",
+      "row_type": "module",
+      "stage": "S1",
+      "title": "Crash reconciliation interface",
+      "links": [
+        "F-25"
+      ],
+      "evidence": "SRC-V2-PROP §9; SRC-V2-SPEC:10-12",
+      "depends_on_ruling": [
+        "R-01"
+      ]
+    }
+  ],
+  "use_cases": [
+    {
+      "id": "UC-01",
+      "row_type": "use_case",
+      "stage": "S0",
+      "title": "Discover the host and live processes without mutating the repository",
+      "links": [
+        "F-01"
+      ],
+      "evidence": "SRC-V2-SPEC:6,85 (preserve worktrees; read-only doctor and inventory); SRC-V2-PROP §3",
+      "depends_on_ruling": [],
+      "actor": "Platform engineer",
+      "goal": "Discover the host and live processes without mutating the repository"
+    },
+    {
+      "id": "UC-02",
+      "row_type": "use_case",
+      "stage": "S0",
+      "title": "Inventory storage with physical, logical and free bytes kept distinct",
+      "links": [
+        "F-02"
+      ],
+      "evidence": "SRC-V2-SPEC:85,92 (inventory; physical bytes, logical size and free capacity are different metrics); SRC-V2-PROP §3",
+      "depends_on_ruling": [],
+      "actor": "Platform engineer",
+      "goal": "Inventory storage with physical, logical and free bytes kept distinct"
+    },
+    {
+      "id": "UC-03",
+      "row_type": "use_case",
+      "stage": "S0",
+      "title": "Read a capability manifest where unreadable controls remain UNKNOWN",
+      "links": [
+        "F-03"
+      ],
+      "evidence": "SRC-V2-SPEC:10,178 (fail closed on unknown capabilities; report unavailable controls); SRC-V2-PROP §7",
+      "depends_on_ruling": [],
+      "actor": "Platform engineer",
+      "goal": "Read a capability manifest where unreadable controls remain UNKNOWN"
+    },
+    {
+      "id": "UC-04",
+      "row_type": "use_case",
+      "stage": "S0",
+      "title": "Validate a policy and workload manifest against fail-closed schemas",
+      "links": [
+        "F-04"
+      ],
+      "evidence": "SRC-V2-SPEC:10,396 (fail closed; reject unknown manifest fields); SRC-V2-PROP §7",
+      "depends_on_ruling": [],
+      "actor": "Policy author",
+      "goal": "Validate a policy and workload manifest against fail-closed schemas"
+    },
+    {
+      "id": "UC-05",
+      "row_type": "use_case",
+      "stage": "S0",
+      "title": "Emit a versioned telemetry envelope with no network dependency",
+      "links": [
+        "F-05"
+      ],
+      "evidence": "SRC-V2-SPEC:9,152 (deterministic without network; persist locally first); SRC-V2-PROP §6, §8",
+      "depends_on_ruling": [],
+      "actor": "Evidence reviewer",
+      "goal": "Emit a versioned telemetry envelope with no network dependency"
+    },
+    {
+      "id": "UC-06",
+      "row_type": "use_case",
+      "stage": "S0",
+      "title": "Run doctor, inventory and capabilities and receive stable JSON",
+      "links": [
+        "F-06"
+      ],
+      "evidence": "SRC-V2-SPEC:198,203 (language-neutral CLI with JSON output; doctor/inventory/status verbs); SRC-V2-PROP §9",
+      "depends_on_ruling": [],
+      "actor": "Operator",
+      "goal": "Run doctor, inventory and capabilities and receive stable JSON"
+    },
+    {
+      "id": "UC-07",
+      "row_type": "use_case",
+      "stage": "S0",
+      "title": "Attest workload identity and deny on unknown identity",
+      "links": [
+        "F-07"
+      ],
+      "evidence": "SRC-V2-SPEC:10,115 (fail closed on unknown capabilities; verify identity); SRC-V2-PROP §5",
+      "depends_on_ruling": [],
+      "actor": "Security reviewer",
+      "goal": "Attest workload identity and deny on unknown identity"
+    },
+    {
+      "id": "UC-08",
+      "row_type": "use_case",
+      "stage": "S0",
+      "title": "Export the cargo-safe v3.2 seed corpus without renaming cases or modes",
+      "links": [
+        "F-08"
+      ],
+      "evidence": "SRC-V2-SPEC:180 (reuse cargo-safe tests as seed fixtures); SRC-CS-VAL-RPT counts",
+      "depends_on_ruling": [],
+      "actor": "Validation engineer",
+      "goal": "Export the cargo-safe v3.2 seed corpus without renaming cases or modes"
+    },
+    {
+      "id": "UC-09",
+      "row_type": "use_case",
+      "stage": "S0",
+      "title": "Submit a nine-field workload manifest and receive a field-specific rejection",
+      "links": [
+        "F-09"
+      ],
+      "evidence": "SRC-V2-SPEC:396 (nine-field workload manifest; reject unknown safety-critical fields)",
+      "depends_on_ruling": [],
+      "actor": "Workload author",
+      "goal": "Submit a nine-field workload manifest and receive a field-specific rejection"
+    },
+    {
+      "id": "UC-10",
+      "row_type": "use_case",
+      "stage": "S0",
+      "title": "Verify the audited binary hash and the v3.1 rollback path",
+      "links": [
+        "F-10"
+      ],
+      "evidence": "SRC-V2-SPEC:196 (preserve v3.1 rollback); SRC-CS-VAL-RPT audited subject SHA-256",
+      "depends_on_ruling": [],
+      "actor": "Release engineer",
+      "goal": "Verify the audited binary hash and the v3.1 rollback path"
+    },
+    {
+      "id": "UC-11",
+      "row_type": "use_case",
+      "stage": "S0",
+      "title": "Defer a resource-denied candidate and escalate after the attempt bound",
+      "links": [
+        "F-11"
+      ],
+      "evidence": "SRC-V2-PROP §4 (deferral and bounded retries); SRC-V2-SPEC:70,101,109,113 (defer or escalate; backpressure; bounded retries)",
+      "depends_on_ruling": [],
+      "actor": "Orchestrator",
+      "goal": "Defer a resource-denied candidate and escalate after the attempt bound"
+    },
+    {
+      "id": "UC-12",
+      "row_type": "use_case",
+      "stage": "S0",
+      "title": "Collect every G-01 artifact and the ADR into one evidence bundle",
+      "links": [
+        "F-12"
+      ],
+      "evidence": "SRC-V2-SPEC:17,401 (evidence bundle and ADR); SRC-AEP-OPS scripts/mechanical_verify.py",
+      "depends_on_ruling": [],
+      "actor": "Gate owner",
+      "goal": "Collect every G-01 artifact and the ADR into one evidence bundle"
+    },
+    {
+      "id": "UC-13",
+      "row_type": "use_case",
+      "stage": "S0",
+      "title": "Measure the Go and Python paths symmetrically without recording a decision",
+      "links": [
+        "F-13"
+      ],
+      "evidence": "SRC-V2-SPEC:238 (profile both substrates before a rewrite); SRC-V2-PROP §9, §10",
+      "depends_on_ruling": [],
+      "actor": "Architecture owner",
+      "goal": "Measure the Go and Python paths symmetrically without recording a decision"
+    },
+    {
+      "id": "UC-14",
+      "row_type": "use_case",
+      "stage": "S0",
+      "title": "Probe Linux controls and receive UNKNOWN rather than a fabricated SUPPORTED",
+      "links": [
+        "F-14"
+      ],
+      "evidence": "SRC-AEP-OPS README.md:120 (no user D-Bus); SRC-ENV-MAC §3.1 (Linux controls UNVERIFIED); SRC-V2-SPEC:178",
+      "depends_on_ruling": [],
+      "actor": "Architecture owner",
+      "goal": "Probe Linux controls and receive UNKNOWN rather than a fabricated SUPPORTED"
+    },
+    {
+      "id": "UC-15",
+      "row_type": "use_case",
+      "stage": "S0",
+      "title": "Read the advisor baseline and capability catalog with provenance",
+      "links": [
+        "F-15"
+      ],
+      "evidence": "SRC-V2-SPEC:279 (capability catalog with provenance); SRC-V2-PROP §12, §13",
+      "depends_on_ruling": [],
+      "actor": "Advisor engineer",
+      "goal": "Read the advisor baseline and capability catalog with provenance"
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-01",
+      "row_type": "acceptance_criterion",
+      "stage": "S0",
+      "title": "Repository and worktree non-mutation",
+      "links": [
+        "UC-01"
+      ],
+      "evidence": "SRC-V2-SPEC:6,11 (isolated worktree, preserve dirty worktrees and durable data); SRC-AEP-OPS AGENTS.md:7-13 (commit, branch and identity discipline)",
+      "depends_on_ruling": [],
+      "check": "python3 -m unittest discover -s scripts/tests -p 'test_rg_s0_nonmutation.py' -v; git -C \"$AEP\" status --porcelain must equal the pre-task snapshot",
+      "failure_witness": "git -C \"$AEP\" status --porcelain shows any new, modified or deleted path after the S0 suite, or the pre-task snapshot differs byte-for-byte",
+      "eval_level": "L2",
+      "safety_bearing": true
+    },
+    {
+      "id": "AC-02",
+      "row_type": "acceptance_criterion",
+      "stage": "S0",
+      "title": "Writes confined to the declared output directory",
+      "links": [
+        "UC-02"
+      ],
+      "evidence": "SRC-V2-SPEC:6,13 (isolated worktree; disposable fixtures for failure tests); SRC-AEP-OPS ci.yml:65 (unit discovery)",
+      "depends_on_ruling": [],
+      "check": "python3 -m unittest discover -s scripts/tests -p 'test_rg_s0_writetrap.py' -v; the test attempts a write outside --out and requires a raised guard, then asserts the Cargo.toml canary SHA-256 is unchanged",
+      "failure_witness": "the write-trap test observes a created, modified or truncated file outside the --out directory, the guard does not raise, or the Cargo.toml SHA-256 differs",
+      "eval_level": "L2",
+      "safety_bearing": true
+    },
+    {
+      "id": "AC-03",
+      "row_type": "acceptance_criterion",
+      "stage": "S0",
+      "title": "Read-only discovery preserves mtimes",
+      "links": [
+        "UC-03"
+      ],
+      "evidence": "SRC-V2-SPEC:85,248 (read-only doctor and inventory; start with read-only discovery)",
+      "depends_on_ruling": [],
+      "check": "python3 -m unittest discover -s scripts/tests -p 'test_rg_s0_readonly.py' -v; record st_mtime_ns before and after doctor and inventory",
+      "failure_witness": "any recorded st_mtime_ns differs after the probe, or the probe opens a target file for writing",
+      "eval_level": "L2",
+      "safety_bearing": true
+    },
+    {
+      "id": "AC-04",
+      "row_type": "acceptance_criterion",
+      "stage": "S0",
+      "title": "Schemas reject unknown properties",
+      "links": [
+        "UC-04"
+      ],
+      "evidence": "SRC-V2-SPEC:10,396 (fail closed on unknown safety-critical fields; reject unknown manifest fields)",
+      "depends_on_ruling": [],
+      "check": "python3 -m unittest discover -s scripts/tests -p 'test_rg_s0_schema.py' -v; validate policy, manifest, lease, classification and telemetry with additionalProperties false",
+      "failure_witness": "a document with an undeclared property validates with exit code 0 instead of a schema error naming the property",
+      "eval_level": "L2",
+      "safety_bearing": true
+    },
+    {
+      "id": "AC-05",
+      "row_type": "acceptance_criterion",
+      "stage": "S0",
+      "title": "Workload manifest requires nine fields and rejects unknown safety-critical fields",
+      "links": [
+        "UC-09"
+      ],
+      "evidence": "SRC-V2-SPEC:396 (nine-field workload manifest and unknown-field rejection)",
+      "depends_on_ruling": [],
+      "check": "python3 -m unittest discover -s scripts/tests -p 'test_rg_s0_manifest.py' -v; assert commit, argv, profile, target_triple, trust_domain, resource_estimates, timeout, required_capabilities and evidence_destination",
+      "failure_witness": "a manifest missing any of the nine fields, or carrying an undeclared safety-critical field, validates instead of exiting nonzero with a field-specific error",
+      "eval_level": "L2",
+      "safety_bearing": true
+    },
+    {
+      "id": "AC-06",
+      "row_type": "acceptance_criterion",
+      "stage": "S0",
+      "title": "policy_version is required in every schema",
+      "links": [
+        "UC-04"
+      ],
+      "evidence": "SRC-V2-SPEC:17,397 (JSON evidence carries policy version; plan output carries policy version)",
+      "depends_on_ruling": [],
+      "check": "python3 -m unittest discover -s scripts/tests -p 'test_rg_s0_schema.py' -v -k policy_version; remove policy_version from each canonical example",
+      "failure_witness": "a schema or example without policy_version validates, or the validator reports a different missing field first",
+      "eval_level": "L2",
+      "safety_bearing": true
+    },
+    {
+      "id": "AC-07",
+      "row_type": "acceptance_criterion",
+      "stage": "S0",
+      "title": "Offline execution opens no socket",
+      "links": [
+        "UC-05"
+      ],
+      "evidence": "SRC-V2-SPEC:9,78,152 (deterministic without NeuroStrata or an LLM; no memory backend needed; persist locally first)",
+      "depends_on_ruling": [],
+      "check": "python3 -m unittest discover -s scripts/tests -p 'test_rg_s0_offline.py' -v; patch socket.socket and socket.create_connection to raise",
+      "failure_witness": "any probe, schema validator or backpressure call reaches socket.socket or socket.create_connection, proving network access was attempted",
+      "eval_level": "L2",
+      "safety_bearing": true
+    },
+    {
+      "id": "AC-08",
+      "row_type": "acceptance_criterion",
+      "stage": "S0",
+      "title": "Identity attestation fails closed",
+      "links": [
+        "UC-07"
+      ],
+      "evidence": "SRC-V2-SPEC:10,115 (fail closed on unknown safety-critical capabilities; verify identity before reclamation)",
+      "depends_on_ruling": [],
+      "check": "python3 -m unittest discover -s scripts/tests -p 'test_rg_s0_identity.py' -v; an unreadable or absent identity source must return UNKNOWN and deny",
+      "failure_witness": "an absent or unreadable identity returns a positive identity or an ADMIT decision instead of UNKNOWN with a denial",
+      "eval_level": "L2",
+      "safety_bearing": true
+    },
+    {
+      "id": "AC-09",
+      "row_type": "acceptance_criterion",
+      "stage": "S0",
+      "title": "Seed corpus preserves 61 cases and eight confirmed failures",
+      "links": [
+        "UC-08"
+      ],
+      "evidence": "SRC-V2-SPEC:180 (reuse the cargo-safe tests as seed fixtures; keep execution modes separate); SRC-CS-VAL-RPT counts 44/8/5/4/0",
+      "depends_on_ruling": [],
+      "check": "python3 -m unittest discover -s scripts/tests -p 'test_rg_s0_seed.py' -v; load policies/resource-governor/fixtures/cargo_safe_v32_seed_corpus.json and assert subject_version cargo-safe-v3.2",
+      "failure_witness": "the corpus has fewer than 61 cases, drops any of the eight CONFIRMED_FAIL ids, or merges actual_os with simulated execution modes",
+      "eval_level": "L2",
+      "safety_bearing": true
+    },
+    {
+      "id": "AC-10",
+      "row_type": "acceptance_criterion",
+      "stage": "S0",
+      "title": "R-01 spike is symmetric and decision-free",
+      "links": [
+        "UC-13"
+      ],
+      "evidence": "SRC-V2-SPEC:238 (Python initially if compatible; profile before rewriting in Rust); ADR-0001:56 (language and CLI binding is R-01)",
+      "depends_on_ruling": [],
+      "check": "python3 -m unittest discover -s scripts/tests -p 'test_rg_s0_r01.py' -v; assert both go and python options have at least five samples and decision is null",
+      "failure_witness": "either language path is stubbed, has fewer than five samples, or the report records a selected option instead of decision null",
+      "eval_level": "L2",
+      "safety_bearing": true
+    },
+    {
+      "id": "AC-11",
+      "row_type": "acceptance_criterion",
+      "stage": "S0",
+      "title": "R-03 probe records UNKNOWN and rejects mutation to SUPPORTED",
+      "links": [
+        "UC-14"
+      ],
+      "evidence": "SRC-V2-SPEC:178 (report unavailable controls explicitly, never imply hard enforcement); SRC-AEP-OPS README.md:120 (no user D-Bus)",
+      "depends_on_ruling": [],
+      "check": "python3 -m unittest discover -s scripts/tests -p 'test_rg_s0_r03.py' -v; on a non-Linux host cgroup_v2 must equal UNKNOWN and requires_linux_vm_execution must be true",
+      "failure_witness": "cgroup_v2 reads SUPPORTED on a non-Linux host, or a mutated report with SUPPORTED is accepted instead of failing the assertion",
+      "eval_level": "L2",
+      "safety_bearing": true
+    },
+    {
+      "id": "AC-12",
+      "row_type": "acceptance_criterion",
+      "stage": "S0",
+      "title": "Baseline integrity checks the audited hash and v3.1 rollback",
+      "links": [
+        "UC-10"
+      ],
+      "evidence": "SRC-V2-SPEC:196 (preserve the v3.1 rollback and existing caches); SRC-CS-VAL-RPT audited subject SHA-256",
+      "depends_on_ruling": [],
+      "check": "python3 -m unittest discover -s scripts/tests -p 'test_rg_s0_baseline.py' -v; resolve Path.home() / \".local\" / \"bin\" / \"cargo-safe-v3.2\" or CARGO_SAFE_V32_PATH and assert SHA-256 c94f117c3890c6c85323be3b3500d628452bc729d7ff7336fd2c3d5ca17f709e plus v3.1 presence",
+      "failure_witness": "the verifier accepts a temp file with a different SHA-256, or reports v3.1 present when the rollback path is absent",
+      "eval_level": "L2",
+      "safety_bearing": true
+    },
+    {
+      "id": "AC-13",
+      "row_type": "acceptance_criterion",
+      "stage": "S0",
+      "title": "Backpressure boundaries and max_attempts escalation",
+      "links": [
+        "UC-11"
+      ],
+      "evidence": "SRC-V2-SPEC:70,101,109,113 (defer or escalate; backpressure and escalation; defer rather than overcommit; bounded retries)",
+      "depends_on_ruling": [],
+      "check": "python3 -m unittest discover -s scripts/tests -p 'test_orch_backpressure.py' -v; call defer_decision four times with attempt 1..4 and max_attempts 3",
+      "failure_witness": "the fourth call returns DEFER instead of ESCALATE, or ADMIT, DENY and ESCALATE boundaries collapse into one decision",
+      "eval_level": "L2",
+      "safety_bearing": true
+    },
+    {
+      "id": "AC-14",
+      "row_type": "acceptance_criterion",
+      "stage": "S0",
+      "title": "Gate evidence aggregator produces every G-01 artifact",
+      "links": [
+        "UC-12"
+      ],
+      "evidence": "SRC-V2-SPEC:17 (required outputs include JSON evidence with source commit and policy version); SRC-AEP-OPS scripts/mechanical_verify.py",
+      "depends_on_ruling": [],
+      "check": "python3 -m unittest discover -s scripts/tests -p 'test_rg_s0_gate_bundle.py' -v; compare reports/s0-gate-bundle.json keys with the G-01 evidence_artifacts list",
+      "failure_witness": "any G-01 artifact path is missing from reports/s0-gate-bundle.json, or the bundle cites a file with no producing task",
+      "eval_level": "L2",
+      "safety_bearing": true
+    },
+    {
+      "id": "AC-15",
+      "row_type": "acceptance_criterion",
+      "stage": "S0",
+      "title": "ADR passes the real check_adr.py",
+      "links": [
+        "UC-06"
+      ],
+      "evidence": "SRC-V2-SPEC:17,401 (ADR and implementation plan; submit ADR with raw evidence); SRC-AEP-SKILLS product-roadmapping",
+      "depends_on_ruling": [],
+      "check": "python3 scripts/rg_s0/check_adr.py docs/decisions/ADR-0001-resource-governor-v2-architecture.md",
+      "failure_witness": "check_adr.py exits nonzero for the real ADR because Context, Decision, Alternatives, Evidence, Rollback or Next Gate is absent",
+      "eval_level": "L2",
+      "safety_bearing": true
+    },
+    {
+      "id": "AC-16",
+      "row_type": "acceptance_criterion",
+      "stage": "S0",
+      "title": "Catalog provenance is required on every valid row",
+      "links": [
+        "UC-15"
+      ],
+      "evidence": "SRC-V2-SPEC:279 (versioned capability catalog with license and provenance review)",
+      "depends_on_ruling": [],
+      "check": "python3 -m unittest discover -s scripts/tests -p 'test_rg_s0_catalog.py' -v; a row without provenance must fail while a complete row validates",
+      "failure_witness": "a catalog row with an empty provenance field validates, or a complete row is rejected for a missing unrelated field",
+      "eval_level": "L2",
+      "safety_bearing": true
+    },
+    {
+      "id": "AC-17",
+      "row_type": "acceptance_criterion",
+      "stage": "S0",
+      "title": "Defect remediation specification covers all eight ids",
+      "links": [
+        "UC-12"
+      ],
+      "evidence": "SRC-V2-SPEC:17,192 (open risks; preserve gaps as open tests, not artificial passes); SRC-CS-VAL-RPT known_deficiencies (eight ids)",
+      "depends_on_ruling": [],
+      "check": "python3 scripts/rg_s0/check_defect_spec.py docs/resource-governor/v32-defect-remediation.md",
+      "failure_witness": "check_defect_spec.py exits nonzero because any of the eight ids lacks reproduction, root cause, fix or test",
+      "eval_level": "L2",
+      "safety_bearing": true
+    }
+  ],
+  "functions": [
+    {
+      "id": "FN-01",
+      "row_type": "function",
+      "stage": "S0",
+      "title": "Create the isolated worktree and lane-coord note",
+      "links": [
+        "AC-01"
+      ],
+      "evidence": "SRC-V2-SPEC:17; SRC-AEP-OPS AGENTS.md:7-13; SRC-AEP-ORCH scripts/orch/claims.py:61-86",
+      "depends_on_ruling": [],
+      "target_path": "worktree feat/resource-governor-s0-foundation from origin/develop f76892cb",
+      "produces_artifacts": [
+        "reports/s0-worktree-attestation.json"
+      ]
+    },
+    {
+      "id": "FN-02",
+      "row_type": "function",
+      "stage": "S0",
+      "title": "Implement read-only doctor and inventory probes",
+      "links": [
+        "AC-01",
+        "AC-03"
+      ],
+      "evidence": "SRC-V2-PROP §3, §9; SRC-ENV-MAC §3",
+      "depends_on_ruling": [],
+      "target_path": "scripts/rg_s0/probe_host.py",
+      "produces_artifacts": [
+        "reports/s0-host-probe.json",
+        "reports/s0-storage-inventory.json"
+      ]
+    },
+    {
+      "id": "FN-03",
+      "row_type": "function",
+      "stage": "S0",
+      "title": "Build the language-neutral schema bundle",
+      "links": [
+        "AC-04",
+        "AC-06"
+      ],
+      "evidence": "SRC-V2-SPEC:396; SRC-V2-PROP §7",
+      "depends_on_ruling": [],
+      "target_path": "policies/resource-governor/schemas/policy.schema.json",
+      "produces_artifacts": [
+        "policies/resource-governor/schemas/policy.schema.json",
+        "policies/resource-governor/schemas/lease.schema.json",
+        "policies/resource-governor/schemas/artifact_classification.schema.json",
+        "policies/resource-governor/schemas/telemetry_event.schema.json"
+      ]
+    },
+    {
+      "id": "FN-04",
+      "row_type": "function",
+      "stage": "S0",
+      "title": "Add workload_manifest schema with nine fields",
+      "links": [
+        "AC-05"
+      ],
+      "evidence": "SRC-V2-SPEC:396",
+      "depends_on_ruling": [],
+      "target_path": "policies/resource-governor/schemas/workload_manifest.schema.json",
+      "produces_artifacts": [
+        "policies/resource-governor/schemas/workload_manifest.schema.json",
+        "reports/s0-manifest-negative-tests.log"
+      ]
+    },
+    {
+      "id": "FN-05",
+      "row_type": "function",
+      "stage": "S0",
+      "title": "Export the cargo-safe v3.2 seed corpus",
+      "links": [
+        "AC-09"
+      ],
+      "evidence": "SRC-CS-VAL-RPT §Gate Evaluation; SRC-CS-FINDINGS §2A",
+      "depends_on_ruling": [],
+      "target_path": "policies/resource-governor/fixtures/cargo_safe_v32_seed_corpus.json",
+      "produces_artifacts": [
+        "policies/resource-governor/fixtures/cargo_safe_v32_seed_corpus.json",
+        "reports/s0-seed-corpus-check.json"
+      ]
+    },
+    {
+      "id": "FN-06",
+      "row_type": "function",
+      "stage": "S0",
+      "title": "Implement the baseline integrity verifier",
+      "links": [
+        "AC-12"
+      ],
+      "evidence": "SRC-CS-VAL-RPT §Gate Evaluation",
+      "depends_on_ruling": [],
+      "target_path": "scripts/rg_s0/verify_baseline.py",
+      "produces_artifacts": [
+        "reports/s0-baseline-integrity.json"
+      ]
+    },
+    {
+      "id": "FN-07",
+      "row_type": "function",
+      "stage": "S0",
+      "title": "Build the symmetric R-01 spike",
+      "links": [
+        "AC-10"
+      ],
+      "evidence": "SRC-V2-PROP §9, §10; SRC-AEP-RUNTIME; SRC-AEP-ORCH",
+      "depends_on_ruling": [],
+      "target_path": "scripts/rg_s0/spike_r01.py",
+      "produces_artifacts": [
+        "reports/s0-r01-probe.json"
+      ]
+    },
+    {
+      "id": "FN-08",
+      "row_type": "function",
+      "stage": "S0",
+      "title": "Build the honest R-03 Linux probe",
+      "links": [
+        "AC-11"
+      ],
+      "evidence": "SRC-V2-PROP §7; SRC-AEP-OPS README.md:120",
+      "depends_on_ruling": [],
+      "target_path": "scripts/rg_s0/probe_linux.py",
+      "produces_artifacts": [
+        "reports/s0-r03-probe.json"
+      ]
+    },
+    {
+      "id": "FN-09",
+      "row_type": "function",
+      "stage": "S0",
+      "title": "Add scripts/orch/backpressure.py and tests",
+      "links": [
+        "AC-13"
+      ],
+      "evidence": "SRC-V2-PROP §4; SRC-AEP-ORCH scripts/orch/engine.py:1-60",
+      "depends_on_ruling": [],
+      "target_path": "scripts/orch/backpressure.py",
+      "produces_artifacts": [
+        "reports/s0-orch-backpressure.log"
+      ]
+    },
+    {
+      "id": "FN-10",
+      "row_type": "function",
+      "stage": "S0",
+      "title": "Place and validate ADR-0001",
+      "links": [
+        "AC-15"
+      ],
+      "evidence": "SRC-V2-SPEC:17; SRC-AEP-OPS docs/decisions/verifier-of-record.md:9",
+      "depends_on_ruling": [],
+      "target_path": "docs/decisions/ADR-0001-resource-governor-v2-architecture.md",
+      "produces_artifacts": [
+        "docs/decisions/ADR-0001-resource-governor-v2-architecture.md",
+        "reports/s0-adr-check.json"
+      ]
+    },
+    {
+      "id": "FN-11",
+      "row_type": "function",
+      "stage": "S0",
+      "title": "Write the v3.2 defect remediation specification",
+      "links": [
+        "AC-17"
+      ],
+      "evidence": "SRC-CS-VAL-RPT §known_deficiencies; SRC-CS-FINDINGS §2A",
+      "depends_on_ruling": [],
+      "target_path": "docs/resource-governor/v32-defect-remediation.md",
+      "produces_artifacts": [
+        "docs/resource-governor/v32-defect-remediation.md",
+        "reports/s0-defect-spec-check.json"
+      ]
+    },
+    {
+      "id": "FN-12",
+      "row_type": "function",
+      "stage": "S0",
+      "title": "Build the G-01 gate evidence aggregator",
+      "links": [
+        "AC-14"
+      ],
+      "evidence": "SRC-V2-SPEC:17; SRC-AEP-OPS scripts/mechanical_verify.py",
+      "depends_on_ruling": [],
+      "target_path": "scripts/rg_s0/gate_bundle.py",
+      "produces_artifacts": [
+        "reports/s0-gate-bundle.json"
+      ]
+    },
+    {
+      "id": "FN-13",
+      "row_type": "function",
+      "stage": "S0",
+      "title": "Add the capability catalog with provenance",
+      "links": [
+        "AC-16"
+      ],
+      "evidence": "SRC-V2-PROP §13",
+      "depends_on_ruling": [],
+      "target_path": "policies/resource-governor/fixtures/capability_catalog.json",
+      "produces_artifacts": [
+        "policies/resource-governor/fixtures/capability_catalog.json",
+        "reports/s0-catalog-provenance.json"
+      ]
+    },
+    {
+      "id": "FN-14",
+      "row_type": "function",
+      "stage": "S0",
+      "title": "Add offline and identity negative tests",
+      "links": [
+        "AC-07",
+        "AC-08"
+      ],
+      "evidence": "SRC-V2-SPEC:9-10",
+      "depends_on_ruling": [],
+      "target_path": "scripts/tests/test_rg_s0_offline.py",
+      "produces_artifacts": [
+        "reports/s0-offline-identity.log"
+      ]
+    },
+    {
+      "id": "FN-15",
+      "row_type": "function",
+      "stage": "S0",
+      "title": "Add the write-trap and schema negative tests",
+      "links": [
+        "AC-02",
+        "AC-04"
+      ],
+      "evidence": "SRC-V2-SPEC:13-14",
+      "depends_on_ruling": [],
+      "target_path": "scripts/tests/test_rg_s0_writetrap.py",
+      "produces_artifacts": [
+        "reports/s0-write-trap.log"
+      ]
+    },
+    {
+      "id": "FN-16",
+      "row_type": "function",
+      "stage": "S0",
+      "title": "Wire CI discovery, markdownlint and lint evidence",
+      "links": [
+        "AC-01",
+        "AC-14"
+      ],
+      "evidence": "SRC-AEP-OPS ci.yml:25,65",
+      "depends_on_ruling": [],
+      "target_path": "scripts/tests/test_rg_s0_ci_contract.py",
+      "produces_artifacts": [
+        "reports/s0-ci-lint.log"
+      ]
+    }
+  ],
+  "gates": [
+    {
+      "id": "G-01",
+      "row_type": "gate",
+      "stage": "S0",
+      "title": "S0 gate: neutral evidence, honest probes and green unit discovery",
+      "links": [
+        "S0",
+        "FN-12",
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-05",
+        "AC-06",
+        "AC-07",
+        "AC-08",
+        "AC-09",
+        "AC-10",
+        "AC-11",
+        "AC-12",
+        "AC-13",
+        "AC-14",
+        "AC-15",
+        "AC-16",
+        "AC-17"
+      ],
+      "evidence": "SRC-V2-SPEC:17; SRC-AEP-OPS ci.yml:65; SRC-CS-VAL-RPT",
+      "depends_on_ruling": [],
+      "evidence_artifacts": [
+        "reports/s0-gate-bundle.json",
+        "reports/s0-worktree-attestation.json",
+        "reports/s0-host-probe.json",
+        "reports/s0-storage-inventory.json",
+        "reports/s0-r01-probe.json",
+        "reports/s0-r03-probe.json",
+        "reports/s0-orch-backpressure.log",
+        "reports/s0-baseline-integrity.json",
+        "reports/s0-seed-corpus-check.json",
+        "reports/s0-adr-check.json",
+        "reports/s0-defect-spec-check.json",
+        "reports/s0-catalog-provenance.json",
+        "reports/s0-offline-identity.log",
+        "reports/s0-write-trap.log",
+        "reports/s0-manifest-negative-tests.log",
+        "reports/s0-ci-lint.log"
+      ],
+      "eval_floor": "L2 for every safety-bearing criterion",
+      "owner": "Human owner",
+      "pass_condition": "Every artifact exists and is cited, python3 -m unittest discover -s scripts/tests -v is green, and the R-03 report still records UNKNOWN until a Linux VM executes the probe."
+    }
+  ],
+  "killed_candidates": [
+    {
+      "id": "KILLED-01",
+      "row_type": "killed_candidate",
+      "stage": "GLOBAL",
+      "title": "Warm rebuild cited as clean-build speedup proof",
+      "links": [],
+      "evidence": "SRC-CS-FINDINGS experiments 9A-10C3A; SRC-V2-PROP §1, §17",
+      "depends_on_ruling": [],
+      "candidate": "Cite the warm managed rebuild as clean-build acceleration.",
+      "consumer": "Performance narrative and promotion gate.",
+      "reason": "Warm no-op and warm rebuilds measure cache and target reuse, not cold compile time.",
+      "kill_criterion": "Reject any warm-versus-cold comparison or multiplicative combination of incompatible workloads.",
+      "reopen_condition": "A pre-registered cold-build experiment with pinned commit, lockfile, toolchain, flags, host and cache state."
+    },
+    {
+      "id": "KILLED-02",
+      "row_type": "killed_candidate",
+      "stage": "GLOBAL",
+      "title": "Auto-enabling cargo-safe v3.2 as default before remediation",
+      "links": [],
+      "evidence": "SRC-CS-VAL-RPT verdict BLOCKED and eight confirmed failures",
+      "depends_on_ruling": [],
+      "candidate": "Make v3.2 the default supervisor in S0 or S1.",
+      "consumer": "S2 supervisor and cache containment.",
+      "reason": "Environment fingerprint and rebuild instability are blocker-class; signal, provenance, path and preflight defects are major-class.",
+      "kill_criterion": "Reject any change that makes v3.2 default while any confirmed failure remains open.",
+      "reopen_condition": "All eight pass at L2 or better, the audited hash is unchanged and the report is not BLOCKED."
+    },
+    {
+      "id": "KILLED-03",
+      "row_type": "killed_candidate",
+      "stage": "GLOBAL",
+      "title": "P3/P4 speculative tools or a cmd/aep Rust rewrite in the initial horizon",
+      "links": [],
+      "evidence": "SRC-V2-PROP §13, §18; SRC-V2-SPEC mandatory constraints",
+      "depends_on_ruling": [],
+      "candidate": "Adopt P3/P4 tools or rewrite cmd/aep in Rust before a measured need.",
+      "consumer": "None with a validated workload in this horizon.",
+      "reason": "No named consumer, measured benefit or provenance; the initial horizon needs containment, not a speculative portfolio.",
+      "kill_criterion": "Reject any S0-S6 feature that depends on a P3/P4 tool or a full CLI rewrite without a separate ruling.",
+      "reopen_condition": "A scale trigger, named workload and reversible pilot with a kill criterion approved by the owner."
+    },
+    {
+      "id": "KILLED-04",
+      "row_type": "killed_candidate",
+      "stage": "GLOBAL",
+      "title": "NeuroStrata or LLM queries on the admission path, or generic WAL/index GC",
+      "links": [],
+      "evidence": "SRC-V2-PROP §6; SRC-V2-SPEC:9, :12",
+      "depends_on_ruling": [],
+      "candidate": "Consult the memory service or an LLM before admitting work; reclaim database, WAL or index files through generic cleanup.",
+      "consumer": "Admission and retention.",
+      "reason": "Enforcement must stay deterministic when the memory backend is absent; generic GC risks irreversible loss.",
+      "kill_criterion": "Reject any admission decision that requires NeuroStrata availability, or any cleanup outside supported database APIs.",
+      "reopen_condition": "The lookup becomes advisory and asynchronous, and a supported maintenance API with verified restore exists."
+    },
+    {
+      "id": "KILLED-05",
+      "row_type": "killed_candidate",
+      "stage": "GLOBAL",
+      "title": "Promoting internal/verifier/runner as the verifier of record",
+      "links": [],
+      "evidence": "SRC-AEP-OPS docs/decisions/verifier-of-record.md:9,17",
+      "depends_on_ruling": [],
+      "candidate": "Cite the Go verifier runner as canonical because it lives in the repository.",
+      "consumer": "Every gate and evidence bundle.",
+      "reason": "The repository decision names scripts/mechanical_verify.py canonical and the Go runner explicitly non-canonical.",
+      "kill_criterion": "Reject any gate or workflow that cites the Go runner as the verifier of record.",
+      "reopen_condition": "A superseding ADR changes the decision and updates the repository."
+    },
+    {
+      "id": "KILLED-06",
+      "row_type": "killed_candidate",
+      "stage": "GLOBAL",
+      "title": "Re-implementing process containment or keeping unguarded ps lstart provenance",
+      "links": [],
+      "evidence": "SRC-AEP-RUNTIME internal/platform/process; SRC-CS-VAL-RPT CACHE-OS-003",
+      "depends_on_ruling": [],
+      "candidate": "Write a second POSIX process-group or Windows Job Object implementation, or keep locale-dependent start time identity.",
+      "consumer": "Supervisor, watchdog and cache provenance.",
+      "reason": "AEP already owns cross-platform containment; duplicate implementations diverge on descendant termination, and ps lstart changes with TZ.",
+      "kill_criterion": "Reject any design that duplicates containment in a second language or derives identity from unnormalised ps lstart output.",
+      "reopen_condition": "R-01 selects a non-Go runtime and a parity test proves the primitive cannot be called across the boundary, with an ADR."
+    }
+  ]
+}

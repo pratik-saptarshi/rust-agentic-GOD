@@ -1,0 +1,533 @@
+{
+  "evals": [
+    {
+      "acceptance_criterion": "AC-01",
+      "check": "python3 -m unittest discover -s scripts/tests -p 'test_rg_s0_nonmutation.py' -v; git -C \"$AEP\" status --porcelain must equal the pre-task snapshot",
+      "eval_level": "L2",
+      "evidence_class": "not_run",
+      "failure_witness": "git -C \"$AEP\" status --porcelain shows any new, modified or deleted path after the S0 suite, or the pre-task snapshot differs byte-for-byte",
+      "function_id": "FUN-FN-01",
+      "id": "EVAL-AC-01",
+      "intended_evidence_class": "actual_os",
+      "primary_test_case_id": "TC-S0-00",
+      "safety_bearing": true,
+      "status": "READY",
+      "task_id": "TASK-S0-00"
+    },
+    {
+      "acceptance_criterion": "AC-02",
+      "check": "python3 -m unittest discover -s scripts/tests -p 'test_rg_s0_writetrap.py' -v; the test attempts a write outside --out and requires a raised guard, then asserts the Cargo.toml canary SHA-256 is unchanged",
+      "eval_level": "L2",
+      "evidence_class": "not_run",
+      "failure_witness": "the write-trap test observes a created, modified or truncated file outside the --out directory, the guard does not raise, or the Cargo.toml SHA-256 differs",
+      "function_id": "FUN-FN-15",
+      "id": "EVAL-AC-02",
+      "intended_evidence_class": "actual_os",
+      "primary_test_case_id": "TC-S0-14",
+      "safety_bearing": true,
+      "status": "READY",
+      "task_id": "TASK-S0-14"
+    },
+    {
+      "acceptance_criterion": "AC-03",
+      "check": "python3 -m unittest discover -s scripts/tests -p 'test_rg_s0_readonly.py' -v; record st_mtime_ns before and after doctor and inventory",
+      "eval_level": "L2",
+      "evidence_class": "not_run",
+      "failure_witness": "any recorded st_mtime_ns differs after the probe, or the probe opens a target file for writing",
+      "function_id": "FUN-FN-02",
+      "id": "EVAL-AC-03",
+      "intended_evidence_class": "actual_os",
+      "primary_test_case_id": "TC-S0-01",
+      "safety_bearing": true,
+      "status": "READY",
+      "task_id": "TASK-S0-01"
+    },
+    {
+      "acceptance_criterion": "AC-04",
+      "check": "python3 -m unittest discover -s scripts/tests -p 'test_rg_s0_schema.py' -v; validate policy, manifest, lease, classification and telemetry with additionalProperties false",
+      "eval_level": "L2",
+      "evidence_class": "not_run",
+      "failure_witness": "a document with an undeclared property validates with exit code 0 instead of a schema error naming the property",
+      "function_id": "FUN-FN-03",
+      "id": "EVAL-AC-04",
+      "intended_evidence_class": "simulated",
+      "primary_test_case_id": "TC-S0-02",
+      "safety_bearing": true,
+      "status": "READY",
+      "task_id": "TASK-S0-02"
+    },
+    {
+      "acceptance_criterion": "AC-05",
+      "check": "python3 -m unittest discover -s scripts/tests -p 'test_rg_s0_manifest.py' -v; assert commit, argv, profile, target_triple, trust_domain, resource_estimates, timeout, required_capabilities and evidence_destination",
+      "eval_level": "L2",
+      "evidence_class": "not_run",
+      "failure_witness": "a manifest missing any of the nine fields, or carrying an undeclared safety-critical field, validates instead of exiting nonzero with a field-specific error",
+      "function_id": "FUN-FN-04",
+      "id": "EVAL-AC-05",
+      "intended_evidence_class": "simulated",
+      "primary_test_case_id": "TC-S0-03",
+      "safety_bearing": true,
+      "status": "READY",
+      "task_id": "TASK-S0-03"
+    },
+    {
+      "acceptance_criterion": "AC-06",
+      "check": "python3 -m unittest discover -s scripts/tests -p 'test_rg_s0_schema.py' -v -k policy_version; remove policy_version from each canonical example",
+      "eval_level": "L2",
+      "evidence_class": "not_run",
+      "failure_witness": "a schema or example without policy_version validates, or the validator reports a different missing field first",
+      "function_id": "FUN-FN-03",
+      "id": "EVAL-AC-06",
+      "intended_evidence_class": "simulated",
+      "primary_test_case_id": "TC-S0-02",
+      "safety_bearing": true,
+      "status": "READY",
+      "task_id": "TASK-S0-02"
+    },
+    {
+      "acceptance_criterion": "AC-07",
+      "check": "python3 -m unittest discover -s scripts/tests -p 'test_rg_s0_offline.py' -v; patch socket.socket and socket.create_connection to raise",
+      "eval_level": "L2",
+      "evidence_class": "not_run",
+      "failure_witness": "any probe, schema validator or backpressure call reaches socket.socket or socket.create_connection, proving network access was attempted",
+      "function_id": "FUN-FN-14",
+      "id": "EVAL-AC-07",
+      "intended_evidence_class": "simulated",
+      "primary_test_case_id": "TC-S0-13",
+      "safety_bearing": true,
+      "status": "READY",
+      "task_id": "TASK-S0-13"
+    },
+    {
+      "acceptance_criterion": "AC-08",
+      "check": "python3 -m unittest discover -s scripts/tests -p 'test_rg_s0_identity.py' -v; an unreadable or absent identity source must return UNKNOWN and deny",
+      "eval_level": "L2",
+      "evidence_class": "not_run",
+      "failure_witness": "an absent or unreadable identity returns a positive identity or an ADMIT decision instead of UNKNOWN with a denial",
+      "function_id": "FUN-FN-14",
+      "id": "EVAL-AC-08",
+      "intended_evidence_class": "simulated",
+      "primary_test_case_id": "TC-S0-13",
+      "safety_bearing": true,
+      "status": "READY",
+      "task_id": "TASK-S0-13"
+    },
+    {
+      "acceptance_criterion": "AC-09",
+      "check": "python3 -m unittest discover -s scripts/tests -p 'test_rg_s0_seed.py' -v; load policies/resource-governor/fixtures/cargo_safe_v32_seed_corpus.json and assert subject_version cargo-safe-v3.2",
+      "eval_level": "L2",
+      "evidence_class": "not_run",
+      "failure_witness": "the corpus has fewer than 61 cases, drops any of the eight CONFIRMED_FAIL ids, or merges actual_os with simulated execution modes",
+      "function_id": "FUN-FN-05",
+      "id": "EVAL-AC-09",
+      "intended_evidence_class": "simulated",
+      "primary_test_case_id": "TC-S0-04",
+      "safety_bearing": true,
+      "status": "READY",
+      "task_id": "TASK-S0-04"
+    },
+    {
+      "acceptance_criterion": "AC-10",
+      "check": "python3 -m unittest discover -s scripts/tests -p 'test_rg_s0_r01.py' -v; assert both go and python options have at least five samples and decision is null",
+      "eval_level": "L2",
+      "evidence_class": "not_run",
+      "failure_witness": "either language path is stubbed, has fewer than five samples, or the report records a selected option instead of decision null",
+      "function_id": "FUN-FN-07",
+      "id": "EVAL-AC-10",
+      "intended_evidence_class": "actual_os",
+      "primary_test_case_id": "TC-S0-06",
+      "safety_bearing": true,
+      "status": "READY",
+      "task_id": "TASK-S0-06"
+    },
+    {
+      "acceptance_criterion": "AC-11",
+      "check": "python3 -m unittest discover -s scripts/tests -p 'test_rg_s0_r03.py' -v; on a non-Linux host cgroup_v2 must equal UNKNOWN and requires_linux_vm_execution must be true",
+      "eval_level": "L2",
+      "evidence_class": "not_run",
+      "failure_witness": "cgroup_v2 reads SUPPORTED on a non-Linux host, or a mutated report with SUPPORTED is accepted instead of failing the assertion",
+      "function_id": "FUN-FN-08",
+      "id": "EVAL-AC-11",
+      "intended_evidence_class": "simulated",
+      "primary_test_case_id": "TC-S0-07",
+      "safety_bearing": true,
+      "status": "READY",
+      "task_id": "TASK-S0-07"
+    },
+    {
+      "acceptance_criterion": "AC-12",
+      "check": "python3 -m unittest discover -s scripts/tests -p 'test_rg_s0_baseline.py' -v; resolve Path.home() / \".local\" / \"bin\" / \"cargo-safe-v3.2\" or CARGO_SAFE_V32_PATH and assert SHA-256 c94f117c3890c6c85323be3b3500d628452bc729d7ff7336fd2c3d5ca17f709e plus v3.1 presence",
+      "eval_level": "L2",
+      "evidence_class": "not_run",
+      "failure_witness": "the verifier accepts a temp file with a different SHA-256, or reports v3.1 present when the rollback path is absent",
+      "function_id": "FUN-FN-06",
+      "id": "EVAL-AC-12",
+      "intended_evidence_class": "actual_os",
+      "primary_test_case_id": "TC-S0-05",
+      "safety_bearing": true,
+      "status": "READY",
+      "task_id": "TASK-S0-05"
+    },
+    {
+      "acceptance_criterion": "AC-13",
+      "check": "python3 -m unittest discover -s scripts/tests -p 'test_orch_backpressure.py' -v; call defer_decision four times with attempt 1..4 and max_attempts 3",
+      "eval_level": "L2",
+      "evidence_class": "not_run",
+      "failure_witness": "the fourth call returns DEFER instead of ESCALATE, or ADMIT, DENY and ESCALATE boundaries collapse into one decision",
+      "function_id": "FUN-FN-09",
+      "id": "EVAL-AC-13",
+      "intended_evidence_class": "simulated",
+      "primary_test_case_id": "TC-S0-08",
+      "safety_bearing": true,
+      "status": "READY",
+      "task_id": "TASK-S0-08"
+    },
+    {
+      "acceptance_criterion": "AC-14",
+      "check": "python3 -m unittest discover -s scripts/tests -p 'test_rg_s0_gate_bundle.py' -v; compare reports/s0-gate-bundle.json keys with the G-01 evidence_artifacts list",
+      "eval_level": "L2",
+      "evidence_class": "not_run",
+      "failure_witness": "any G-01 artifact path is missing from reports/s0-gate-bundle.json, or the bundle cites a file with no producing task",
+      "function_id": "FUN-FN-12",
+      "id": "EVAL-AC-14",
+      "intended_evidence_class": "actual_os",
+      "primary_test_case_id": "TC-S0-11",
+      "safety_bearing": true,
+      "status": "READY",
+      "task_id": "TASK-S0-11"
+    },
+    {
+      "acceptance_criterion": "AC-15",
+      "check": "python3 scripts/rg_s0/check_adr.py docs/decisions/ADR-0001-resource-governor-v2-architecture.md",
+      "eval_level": "L2",
+      "evidence_class": "not_run",
+      "failure_witness": "check_adr.py exits nonzero for the real ADR because Context, Decision, Alternatives, Evidence, Rollback or Next Gate is absent",
+      "function_id": "FUN-FN-10",
+      "id": "EVAL-AC-15",
+      "intended_evidence_class": "actual_os",
+      "primary_test_case_id": "TC-S0-09",
+      "safety_bearing": true,
+      "status": "READY",
+      "task_id": "TASK-S0-09"
+    },
+    {
+      "acceptance_criterion": "AC-16",
+      "check": "python3 -m unittest discover -s scripts/tests -p 'test_rg_s0_catalog.py' -v; a row without provenance must fail while a complete row validates",
+      "eval_level": "L2",
+      "evidence_class": "not_run",
+      "failure_witness": "a catalog row with an empty provenance field validates, or a complete row is rejected for a missing unrelated field",
+      "function_id": "FUN-FN-13",
+      "id": "EVAL-AC-16",
+      "intended_evidence_class": "simulated",
+      "primary_test_case_id": "TC-S0-12",
+      "safety_bearing": true,
+      "status": "READY",
+      "task_id": "TASK-S0-12"
+    },
+    {
+      "acceptance_criterion": "AC-17",
+      "check": "python3 scripts/rg_s0/check_defect_spec.py docs/resource-governor/v32-defect-remediation.md",
+      "eval_level": "L2",
+      "evidence_class": "not_run",
+      "failure_witness": "check_defect_spec.py exits nonzero because any of the eight ids lacks reproduction, root cause, fix or test",
+      "function_id": "FUN-FN-11",
+      "id": "EVAL-AC-17",
+      "intended_evidence_class": "actual_os",
+      "primary_test_case_id": "TC-S0-10",
+      "safety_bearing": true,
+      "status": "READY",
+      "task_id": "TASK-S0-10"
+    }
+  ],
+  "generated_at": "2026-11-27",
+  "matrix_version": "2026-11-27.3",
+  "schema_version": "1.0.0",
+  "source_sha256": "62d84bbda4b5794fada4b270fc516a9858bf3d69d842fc6670be57e5148ac42e",
+  "tasks": [
+    {
+      "acceptance_criteria": [
+        "AC-01"
+      ],
+      "eval_ids": [
+        "EVAL-AC-01"
+      ],
+      "evidence_class": "not_run",
+      "function_id": "FUN-FN-01",
+      "id": "TC-S0-00",
+      "status": "READY",
+      "task_id": "TASK-S0-00",
+      "test_command": "python3 -m unittest discover -s scripts/tests -p 'test_rg_s0_nonmutation.py' -v",
+      "test_commands": [
+        "python3 -m unittest discover -s scripts/tests -p 'test_rg_s0_nonmutation.py' -v"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "AC-01",
+        "AC-03"
+      ],
+      "eval_ids": [
+        "EVAL-AC-01",
+        "EVAL-AC-03"
+      ],
+      "evidence_class": "not_run",
+      "function_id": "FUN-FN-02",
+      "id": "TC-S0-01",
+      "status": "READY",
+      "task_id": "TASK-S0-01",
+      "test_command": "python3 -m unittest discover -s scripts/tests -p 'test_rg_s0_readonly.py' -v",
+      "test_commands": [
+        "python3 -m unittest discover -s scripts/tests -p 'test_rg_s0_readonly.py' -v"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "AC-04",
+        "AC-06"
+      ],
+      "eval_ids": [
+        "EVAL-AC-04",
+        "EVAL-AC-06"
+      ],
+      "evidence_class": "not_run",
+      "function_id": "FUN-FN-03",
+      "id": "TC-S0-02",
+      "status": "READY",
+      "task_id": "TASK-S0-02",
+      "test_command": "python3 -m unittest discover -s scripts/tests -p 'test_rg_s0_schema.py' -v",
+      "test_commands": [
+        "python3 -m unittest discover -s scripts/tests -p 'test_rg_s0_schema.py' -v"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "AC-05"
+      ],
+      "eval_ids": [
+        "EVAL-AC-05"
+      ],
+      "evidence_class": "not_run",
+      "function_id": "FUN-FN-04",
+      "id": "TC-S0-03",
+      "status": "READY",
+      "task_id": "TASK-S0-03",
+      "test_command": "python3 -m unittest discover -s scripts/tests -p 'test_rg_s0_manifest.py' -v",
+      "test_commands": [
+        "python3 -m unittest discover -s scripts/tests -p 'test_rg_s0_manifest.py' -v"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "AC-09"
+      ],
+      "eval_ids": [
+        "EVAL-AC-09"
+      ],
+      "evidence_class": "not_run",
+      "function_id": "FUN-FN-05",
+      "id": "TC-S0-04",
+      "status": "READY",
+      "task_id": "TASK-S0-04",
+      "test_command": "python3 -m unittest discover -s scripts/tests -p 'test_rg_s0_seed.py' -v",
+      "test_commands": [
+        "python3 -m unittest discover -s scripts/tests -p 'test_rg_s0_seed.py' -v"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "AC-12"
+      ],
+      "eval_ids": [
+        "EVAL-AC-12"
+      ],
+      "evidence_class": "not_run",
+      "function_id": "FUN-FN-06",
+      "id": "TC-S0-05",
+      "status": "READY",
+      "task_id": "TASK-S0-05",
+      "test_command": "python3 -m unittest discover -s scripts/tests -p 'test_rg_s0_baseline.py' -v",
+      "test_commands": [
+        "python3 -m unittest discover -s scripts/tests -p 'test_rg_s0_baseline.py' -v"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "AC-10"
+      ],
+      "eval_ids": [
+        "EVAL-AC-10"
+      ],
+      "evidence_class": "not_run",
+      "function_id": "FUN-FN-07",
+      "id": "TC-S0-06",
+      "status": "READY",
+      "task_id": "TASK-S0-06",
+      "test_command": "python3 -m unittest discover -s scripts/tests -p 'test_rg_s0_r01.py' -v",
+      "test_commands": [
+        "python3 -m unittest discover -s scripts/tests -p 'test_rg_s0_r01.py' -v"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "AC-11"
+      ],
+      "eval_ids": [
+        "EVAL-AC-11"
+      ],
+      "evidence_class": "not_run",
+      "function_id": "FUN-FN-08",
+      "id": "TC-S0-07",
+      "status": "READY",
+      "task_id": "TASK-S0-07",
+      "test_command": "python3 -m unittest discover -s scripts/tests -p 'test_rg_s0_r03.py' -v",
+      "test_commands": [
+        "python3 -m unittest discover -s scripts/tests -p 'test_rg_s0_r03.py' -v"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "AC-13"
+      ],
+      "eval_ids": [
+        "EVAL-AC-13"
+      ],
+      "evidence_class": "not_run",
+      "function_id": "FUN-FN-09",
+      "id": "TC-S0-08",
+      "status": "READY",
+      "task_id": "TASK-S0-08",
+      "test_command": "python3 -m unittest discover -s scripts/tests -p 'test_orch_backpressure.py' -v",
+      "test_commands": [
+        "python3 -m unittest discover -s scripts/tests -p 'test_orch_backpressure.py' -v"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "AC-15"
+      ],
+      "eval_ids": [
+        "EVAL-AC-15"
+      ],
+      "evidence_class": "not_run",
+      "function_id": "FUN-FN-10",
+      "id": "TC-S0-09",
+      "status": "READY",
+      "task_id": "TASK-S0-09",
+      "test_command": "python3 -m unittest discover -s scripts/tests -p 'test_rg_s0_adr.py' -v",
+      "test_commands": [
+        "python3 -m unittest discover -s scripts/tests -p 'test_rg_s0_adr.py' -v",
+        "python3 scripts/rg_s0/check_adr.py docs/decisions/ADR-0001-resource-governor-v2-architecture.md"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "AC-17"
+      ],
+      "eval_ids": [
+        "EVAL-AC-17"
+      ],
+      "evidence_class": "not_run",
+      "function_id": "FUN-FN-11",
+      "id": "TC-S0-10",
+      "status": "READY",
+      "task_id": "TASK-S0-10",
+      "test_command": "python3 -m unittest discover -s scripts/tests -p 'test_rg_s0_defect.py' -v",
+      "test_commands": [
+        "python3 -m unittest discover -s scripts/tests -p 'test_rg_s0_defect.py' -v",
+        "python3 scripts/rg_s0/check_defect_spec.py docs/resource-governor/v32-defect-remediation.md"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "AC-14"
+      ],
+      "eval_ids": [
+        "EVAL-AC-14"
+      ],
+      "evidence_class": "not_run",
+      "function_id": "FUN-FN-12",
+      "id": "TC-S0-11",
+      "status": "READY",
+      "task_id": "TASK-S0-11",
+      "test_command": "python3 -m unittest discover -s scripts/tests -p 'test_rg_s0_gate_bundle.py' -v",
+      "test_commands": [
+        "python3 -m unittest discover -s scripts/tests -p 'test_rg_s0_gate_bundle.py' -v"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "AC-16"
+      ],
+      "eval_ids": [
+        "EVAL-AC-16"
+      ],
+      "evidence_class": "not_run",
+      "function_id": "FUN-FN-13",
+      "id": "TC-S0-12",
+      "status": "READY",
+      "task_id": "TASK-S0-12",
+      "test_command": "python3 -m unittest discover -s scripts/tests -p 'test_rg_s0_catalog.py' -v",
+      "test_commands": [
+        "python3 -m unittest discover -s scripts/tests -p 'test_rg_s0_catalog.py' -v"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "AC-07",
+        "AC-08"
+      ],
+      "eval_ids": [
+        "EVAL-AC-07",
+        "EVAL-AC-08"
+      ],
+      "evidence_class": "not_run",
+      "function_id": "FUN-FN-14",
+      "id": "TC-S0-13",
+      "status": "READY",
+      "task_id": "TASK-S0-13",
+      "test_command": "python3 -m unittest discover -s scripts/tests -p 'test_rg_s0_offline.py' -v",
+      "test_commands": [
+        "python3 -m unittest discover -s scripts/tests -p 'test_rg_s0_offline.py' -v",
+        "python3 -m unittest discover -s scripts/tests -p 'test_rg_s0_identity.py' -v"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "AC-02",
+        "AC-04"
+      ],
+      "eval_ids": [
+        "EVAL-AC-02",
+        "EVAL-AC-04"
+      ],
+      "evidence_class": "not_run",
+      "function_id": "FUN-FN-15",
+      "id": "TC-S0-14",
+      "status": "READY",
+      "task_id": "TASK-S0-14",
+      "test_command": "python3 -m unittest discover -s scripts/tests -p 'test_rg_s0_writetrap.py' -v",
+      "test_commands": [
+        "python3 -m unittest discover -s scripts/tests -p 'test_rg_s0_writetrap.py' -v"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "AC-01",
+        "AC-14"
+      ],
+      "eval_ids": [
+        "EVAL-AC-01",
+        "EVAL-AC-14"
+      ],
+      "evidence_class": "not_run",
+      "function_id": "FUN-FN-16",
+      "id": "TC-S0-15",
+      "status": "READY",
+      "task_id": "TASK-S0-15",
+      "test_command": "python3 -m unittest discover -s scripts/tests -v",
+      "test_commands": [
+        "python3 -m unittest discover -s scripts/tests -v"
+      ]
+    }
+  ]
+}
