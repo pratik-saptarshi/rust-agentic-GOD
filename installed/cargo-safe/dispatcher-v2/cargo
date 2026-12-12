@@ -1,0 +1,505 @@
+#!/opt/homebrew/bin/python3
+
+"""Cargo policy dispatcher v2.0 — runtime integration candidate.
+
+Advisory execution policy, not a security sandbox.
+"""
+
+import os
+import sys
+import re
+import json
+import stat
+import shutil
+import hashlib
+import plistlib
+import subprocess
+from pathlib import Path
+
+VERSION = "2.0.0-candidate"
+
+HOME = Path.home()
+BUILD = Path("/Volumes/Build")
+DATA = Path("/System/Volumes/Data")
+
+REAL = Path("/opt/homebrew/bin/cargo")
+EXPECTED_REAL = Path(
+    "/opt/homebrew/Cellar/rust/1.100.1/bin/cargo"
+)
+
+V2 = HOME / ".local/bin/cargo-safe"
+V3 = BUILD / "rust/tools/cargo-supervisor-v3.4.1-runtime-candidate"
+
+UUID = "0FB9B00A-AC74-4304-AB74-D85403A36DFE"
+
+HASHES = {
+    V2:
+        "a44ad8105b64be62a9a0c91cf81c0aa3731fa6a8931c1180633bf89d8af75f8e",
+    V3:
+        "7fe2f680ea6d964974849a12df1963d9400d23c6ea30dacf1d92a2c9ce587536",
+}
+
+MAX_JOBS = 4
+GIB = 1024 ** 3
+
+MARKER = "CARGO_POLICY_DISPATCH_ACTIVE"
+SUPERVISOR_MARKER = "CARGO_POLICY_SUPERVISOR_ACTIVE"
+STATE = HOME / ".local/state/cargo-safe"
+CARGO_SHA256 = "452a9a4f0510448dd1abf6cee09a1a7559e81b923d05003f818f8cea497ed4b9"
+PROTECTED = tuple(HOME / p for p in (
+    "Git-SCM/ladybug-rust-pr47", "Build/kani-rerun", "Build/ns-panel",
+    ".cargo", ".kani", ".rustup", ".rustup-localkani",
+))
+
+def check_boundary(path):
+    path = path.resolve(strict=True)
+    require(not any(path.is_relative_to(p.resolve()) for p in PROTECTED),
+            "Protected workspace requires separate workflow")
+
+def check_recovery():
+    for name in ("active-execution.json", "lifecycle-hold.json"):
+        require(not os.path.lexists(STATE / name),
+                "Unresolved recovery state: " + name)
+
+def check_environment(env):
+    for key in sorted(env):
+        if (key in BLOCKED_ENV or key.startswith(("CARGO_ALIAS_", "CARGO_TARGET_"))
+            or (key.startswith("CARGO_BUILD_") and key != "CARGO_BUILD_JOBS")):
+            require(not env[key], "Conflicting environment override: " + key)
+    # Empty alternate-home settings are ambiguous; reject their presence.
+    for key in ("CARGO_HOME", "RUSTUP_HOME"):
+        require(key not in env, "Alternate home override: " + key)
+
+
+ALIASES = {
+    "b": "build",
+    "c": "check",
+    "t": "test",
+}
+
+MANAGED = {
+    "build",
+    "check",
+    "test",
+    "metadata",
+    "fetch",
+}
+
+ROUTING_FLAGS = {
+    "--target-dir",
+    "--manifest-path",
+    "--config",
+    "--build-dir",
+    "--root",
+    "--out-dir",
+    "--artifact-dir",
+    "--build-plan",
+    "--unit-graph",
+}
+
+BLOCKED_ENV = {
+    "CARGO_TARGET_DIR",
+    "CARGO_BUILD_TARGET_DIR",
+    "CARGO_BUILD_BUILD_DIR",
+    "CARGO_HOME",
+    "RUSTUP_HOME",
+    "RUSTC",
+    "RUSTDOC",
+    "CARGO_BUILD_RUSTC",
+    "CARGO_BUILD_RUSTDOC",
+    "CARGO_BUILD_RUSTC_WRAPPER",
+    "CARGO_BUILD_RUSTC_WORKSPACE_WRAPPER",
+    "RUSTC_WRAPPER",
+    "RUSTC_WORKSPACE_WRAPPER",
+    "CARGO_SAFE_CATEGORY",
+    "CARGO_ENCODED_RUSTFLAGS",
+    "RUSTFLAGS",
+    "RUSTDOCFLAGS",
+    "CARGO_ENCODED_RUSTDOCFLAGS",
+    "CARGO",
+}
+
+LOCATE_OPTIONS = {
+    "--workspace",
+    "--message-format",
+    "plain",
+    "json",
+}
+
+
+def require(ok, message):
+    if not ok:
+        raise RuntimeError(message)
+
+
+def verify_real():
+    require(
+        REAL.resolve(strict=True) == EXPECTED_REAL,
+        "Homebrew Cargo identity changed; "
+        "review toolchain upgrade explicitly",
+    )
+
+    require(
+        os.access(REAL, os.X_OK),
+        "Real Cargo unavailable",
+    )
+    require(hashlib.sha256(EXPECTED_REAL.read_bytes()).hexdigest() == CARGO_SHA256,
+            "Cargo binary fingerprint mismatch")
+
+
+def verify_supervisors():
+    for path, expected in HASHES.items():
+
+        require(
+            path.is_file()
+            and not path.is_symlink(),
+            f"Invalid supervisor path: {path}",
+        )
+
+        actual = hashlib.sha256(
+            path.read_bytes()
+        ).hexdigest()
+
+        require(
+            actual == expected,
+            f"Supervisor integrity mismatch: {path}",
+        )
+
+
+def verify_volume():
+    result = subprocess.check_output(
+        [
+            "/usr/sbin/diskutil",
+            "info", "-plist", str(BUILD),
+        ],
+        timeout=10,
+    )
+
+    info = plistlib.loads(result)
+
+    require(
+        info.get("VolumeUUID", "").upper() == UUID,
+        "Build volume UUID mismatch",
+    )
+
+    require(
+        info.get("MountPoint") == str(BUILD)
+        and os.path.ismount(BUILD)
+        and BUILD.resolve(strict=True) == BUILD,
+        "Dedicated Build volume unavailable",
+    )
+
+    require(
+        BUILD.stat().st_dev != DATA.stat().st_dev,
+        "Build and Data device collision",
+    )
+
+
+def workspace():
+    result = subprocess.check_output(
+        [
+            str(REAL),
+            "locate-project",
+            "--workspace",
+            "--message-format",
+            "plain",
+        ],
+        text=True,
+        timeout=20,
+    )
+
+    manifest = Path(result.strip()).resolve(
+        strict=True
+    )
+
+    require(
+        manifest.name == "Cargo.toml",
+        "Unexpected Cargo manifest",
+    )
+
+    return manifest.parent
+
+
+def classify(root):
+    check_boundary(root)
+    verification_roots = (
+        HOME / "Build/kani-rerun",
+        HOME / "Build/ns-panel",
+    )
+
+    require(
+        not any(
+            root.is_relative_to(p)
+            for p in verification_roots
+        ),
+        "Protected verification workspace: "
+        "use dedicated workflow",
+    )
+
+    ns_wt = HOME / "Git-SCM/ns-wt"
+
+    if root.is_relative_to(ns_wt):
+        parts = root.relative_to(ns_wt).parts
+
+        if parts and parts[0].startswith(
+            ("kani-", "verify-")
+        ):
+            raise RuntimeError(
+                "Dedicated verification workflow required"
+            )
+
+        return "agents"
+
+    if (
+        root.is_relative_to(
+            HOME / "Git-SCM/.remediation"
+        )
+        or root.is_relative_to(HOME / "Build")
+    ):
+        return "agents"
+
+    return "main"
+
+
+def validate_arguments(args):
+    jobs = []
+    require("--" not in args or args[0] == "test", "Argument separator unsupported")
+
+    # Restrict policy parsing to Cargo arguments.
+    # The suffix after -- is forwarded to test binaries.
+    cargo_args = args[:args.index("--")] \
+        if "--" in args else args
+
+    index = 0
+
+    while index < len(cargo_args):
+
+        arg = cargo_args[index]
+        key = arg.split("=", 1)[0]
+
+        require(
+            key not in ROUTING_FLAGS and key != "--target",
+            f"Unsupported routing override: {arg}",
+        )
+
+        require(
+            not arg.startswith("+"),
+            "Alternate toolchain selector unsupported",
+        )
+
+        # Fail closed on unstable switches.
+        require(
+            not arg.startswith("-Z"),
+            "Unstable Cargo option unsupported",
+        )
+
+        # Reject combined/attached short options except
+        # the explicitly recognized -jN form.
+        if arg.startswith("-") \
+                and not arg.startswith("--") \
+                and len(arg) > 2:
+
+            require(
+                re.fullmatch(r"-j[0-9]+", arg)
+                is not None,
+                f"Unsupported combined short option: {arg}",
+            )
+
+        if arg in ("-j", "--jobs"):
+
+            index += 1
+
+            require(
+                index < len(cargo_args),
+                "Missing job count",
+            )
+
+            jobs.append(cargo_args[index])
+
+        elif arg.startswith("--jobs="):
+
+            jobs.append(arg.split("=", 1)[1])
+
+        elif re.fullmatch(r"-j[0-9]+", arg):
+
+            jobs.append(arg[2:])
+
+        index += 1
+
+    require(
+        len(jobs) <= 1,
+        "Multiple job-count arguments unsupported",
+    )
+
+    for value in jobs:
+        require(
+            value.isdigit()
+            and 1 <= int(value) <= MAX_JOBS,
+            f"Compiler jobs must be 1–{MAX_JOBS}",
+        )
+
+
+def managed_environment(root):
+    env = os.environ.copy()
+
+    for key in BLOCKED_ENV:
+        require(
+            not env.get(key),
+            f"Conflicting environment override: {key}",
+        )
+
+    requested_jobs = env.get(
+        "CARGO_BUILD_JOBS", str(MAX_JOBS)
+    )
+
+    require(
+        requested_jobs.isdigit()
+        and 1 <= int(requested_jobs) <= MAX_JOBS,
+        "Environment compiler job limit exceeded",
+    )
+
+    env["CARGO_BUILD_JOBS"] = requested_jobs
+    env["CARGO_SAFE_CATEGORY"] = classify(root)
+
+    env.setdefault("CARGO_SAFE_MODE", "standard")
+    env.setdefault("CARGO_SAFE_CACHE", "0")
+
+    require(
+        env["CARGO_SAFE_MODE"] in (
+            "standard", "optimized"
+        ),
+        "Invalid managed build mode",
+    )
+
+    require(
+        env["CARGO_SAFE_CACHE"] in ("0", "1"),
+        "Invalid cache setting",
+    )
+
+    env[MARKER] = "1"
+
+    return env
+
+
+def emit(command, **fields):
+    print(
+        "CARGO_POLICY " + json.dumps({
+            "version": VERSION,
+            "command": command,
+            **fields,
+        }),
+        file=sys.stderr,
+        flush=True,
+    )
+
+
+def passthrough(args):
+    verify_real()
+    os.execv(str(REAL), [str(REAL), *args])
+
+
+def main(args):
+
+    require(
+        HOME == Path("/Users/neo"),
+        "Unexpected user home",
+    )
+
+    require(
+        os.geteuid() != 0,
+        "Do not execute as root",
+    )
+
+    if args == ["--dispatcher-version"]:
+        print(VERSION)
+        return
+
+    if args in (
+        ["--version"],
+        ["-V"],
+        ["--list"],
+        ["--help"],
+        ["-h"],
+        [],
+        ["help"],
+    ):
+        passthrough(args)
+
+    if len(args) == 2 \
+            and args[0] == "help" \
+            and args[1] in MANAGED:
+        passthrough(args)
+
+    if args and args[0] == "locate-project":
+        require(
+            all(a in LOCATE_OPTIONS for a in args[1:]),
+            "Unsupported locate-project argument",
+        )
+        passthrough(args)
+
+    require(
+        not os.environ.get(MARKER) and not os.environ.get(SUPERVISOR_MARKER),
+        "Nested managed Cargo invocation rejected",
+    )
+
+    inspect_only = args == ["--policy-inspect"]
+
+    if not inspect_only:
+        args = list(args)
+        args[0] = ALIASES.get(args[0], args[0])
+
+        require(
+            args[0] in MANAGED,
+            f"Unsupported managed command: {args[0]}",
+        )
+
+        validate_arguments(args)
+
+    verify_real()
+    verify_supervisors()
+    verify_volume()
+
+    # Reject conflicting routing variables before
+    # resolving workspace identity.
+
+    for key in BLOCKED_ENV:
+        require(
+            not os.environ.get(key),
+            f"Conflicting environment override: {key}",
+        )
+
+    check_environment(os.environ)
+    check_recovery()
+    check_boundary(Path.cwd())
+    root = workspace()
+    env = managed_environment(root)
+
+    emit(
+        "--inspect" if inspect_only else args[0],
+        workspace=str(root),
+        category=env["CARGO_SAFE_CATEGORY"],
+        jobs=env["CARGO_BUILD_JOBS"],
+        mode=env["CARGO_SAFE_MODE"],
+        cache=env["CARGO_SAFE_CACHE"],
+        supervisor=str(V3),
+    )
+
+    if inspect_only:
+        args = ["--inspect"]
+
+    check_recovery()
+    verify_supervisors()
+    interpreter = "/opt/homebrew/bin/python3"
+    os.execve(interpreter, [interpreter, str(V3), *args], env)
+
+
+if __name__ == "__main__":
+    try:
+        main(sys.argv[1:])
+    except Exception as exc:
+        print(
+            "CARGO POLICY REJECTED:",
+            exc,
+            file=sys.stderr,
+        )
+        sys.exit(1)

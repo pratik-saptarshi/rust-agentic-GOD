@@ -1,0 +1,3 @@
+[tool.ruff]
+# installed/ holds verbatim copies of host tooling, not code maintained here.
+extend-exclude = ["installed"]

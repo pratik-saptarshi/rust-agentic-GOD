@@ -1,0 +1,8 @@
+e02edeb33e141590232bbe758dc4e129833d65e850beca0b24323ce351de654e  installed/agent-safe/agent-safe
+a44ad8105b64be62a9a0c91cf81c0aa3731fa6a8931c1180633bf89d8af75f8e  installed/cargo-safe/cargo-safe
+8979eab056ae39c584f5410c0cb7fa9ff2671eb83a98b8e0c65b71f68c9bcda2  installed/cargo-safe/dispatcher-v2/cargo
+7fe2f680ea6d964974849a12df1963d9400d23c6ea30dacf1d92a2c9ce587536  installed/cargo-safe/supervisor-v3.4.1/cargo-supervisor-v3.4.1-runtime-candidate
+db620ed87f9f3b56ad65a4adfc37c46789cb3232f661831c4b4f52dca9286dcb  installed/cargo-watchdog/watchdog-v1.1.1.py
+5fa9187b8e260a2ccbaef190f19e140b4f79d3c673a51e8ea135203f5e08c956  installed/cargo-watchdog/service-runner.py
+4bf1532823b987f7c712834dfe6fde63f2ab19128ae8716e85a6f6cc8ed0710a  installed/cargo-watchdog/launchd/com.local.cargo-watchdog.plist
+bb2e6ab7fd0a3b55a5a4f33128152375a7fae164fb5bec7dd5c0aa2afcfb5cd9  installed/cargo-watchdog/launchd/com.local.cargo-watchdog-heartbeat.plist

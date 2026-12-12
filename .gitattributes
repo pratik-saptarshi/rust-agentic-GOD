@@ -1,0 +1,4 @@
+# Verbatim snapshots keep the bytes of the installed files, including a trailing
+# blank line at EOF in the watchdog. Disable whitespace-error checking for this
+# directory only; the rest of the repository keeps the default checks.
+installed/** -whitespace
