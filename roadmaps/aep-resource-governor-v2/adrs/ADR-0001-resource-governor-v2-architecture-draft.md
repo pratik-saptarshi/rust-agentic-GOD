@@ -1,6 +1,6 @@
 # ADR-0001 — Resource Governor V2 Architecture
 
-**Status:** `Proposed (Pending Owner Rulings R-01..R-06)`
+**Status:** `Partially Decided (RG-R-01 Option A & RG-R-02 Updated Option A Ruled 2026-12-12; RG-R-03..RG-R-06 Open)`
 **Date:** 2026-11-27
 **Target location in AEP:** `docs/decisions/ADR-0001-resource-governor-v2-architecture.md`
 **Milestone:** `RG-01` (architecture ADR)
@@ -8,6 +8,25 @@
 **Related briefs:** `working-papers/03-decision-briefs.md` — `R-01`..`R-06`
 **Supersedes:** none. This is the first architecture record for the V2 governor.
 **Hygiene:** public-safe. `SRC-*` aliases only. Zero raw private paths, zero host identifiers.
+
+---
+
+## Owner Rulings & Amendment Changelog (2026-12-12)
+
+| ID | Legacy | Topic | Status | Decision | Citation |
+| --- | --- | --- | --- | --- | --- |
+| `RG-R-01` | `R-01` | Control-plane language and CLI integration | **Decided** | Option A: hybrid. Go enforcement reusing `internal/platform/{process,lock,memory}` plus Python evidence; Python is not on the admission path; advisor output is `advisor: unavailable` when Python is absent; `S1` stays gated on `S0` gate `G-01` and a future versioned matrix amendment | Owner ruling 2026-12-12; `working-papers/07-baseline-update-2026-12-11.md` §4 |
+| `RG-R-02` | `R-02` | `cargo-safe v3.2` historical evidence versus `v3.4.1` baseline | **Decided** | Updated Option A: freeze `cargo-safe v3.2` as historical evidence-only; anchor V2 on the deployed, pin-reconciled supervisor `v3.4.1` matching `7fe2f680…` | Owner ruling 2026-12-12; `working-papers/07-baseline-update-2026-12-11.md` §4 |
+| `RG-R-03` | `R-03` | Linux host capabilities and cgroups v2 delegation | **Deferred/Open** | Not ruled | `working-papers/03-decision-briefs.md` §3 |
+| `RG-R-04` | `R-04` | Destructive storage reclamation and `disk-triage` | **Deferred/Open** | Not ruled | `working-papers/03-decision-briefs.md` §4 |
+| `RG-R-05` | `R-05` | Concurrency above one and shared writable cache | **Deferred/Open** | Not ruled | `working-papers/03-decision-briefs.md` §5 |
+| `RG-R-06` | `R-06` | Remote worker fleet and P2 experimental toolchain | **Deferred/Open** | Not ruled | `working-papers/03-decision-briefs.md` §6 |
+
+A decided row records an owner ruling; it does not by itself authorize code,
+change a matrix or tracking register, or move a stage. `S1` remains gated on
+`G-01` and a future versioned matrix amendment. Where earlier text in this ADR
+still calls `RG-R-01` or `RG-R-02` open, this changelog supersedes that status
+only; the surrounding analysis is unchanged.
 
 ---
 

@@ -4,7 +4,8 @@
 **Paper:** 07 — live baseline verification and owner-decision addendum
 **Prepared:** 2026-12-11
 **Baseline delta:** 2026-11-27 → 2026-12-11
-**Status:** `OPEN` owner rulings; addendum only; no ruling is made here
+**Status:** `PARTIALLY RULED` (2026-12-12): `RG-R-01` and `RG-R-02` RULED;
+`RG-R-03`..`RG-R-06` OPEN; addendum only; no implementation authorized
 **Hygiene:** public-safe. `SRC-*` aliases and placeholders only; no raw private
 paths, host identifiers, live endpoints, credentials, personal data or generated
 secrets. No protected matrix or tracking record is changed by this paper.
@@ -143,7 +144,8 @@ Rules:
 
 ## 2. Updated Owner Decision Briefs — `RG-R-01` and `RG-R-02`
 
-**Ruling status:** `OPEN`. **Code status:** no implementation authorized.
+**Ruling status:** `RG-R-01` and `RG-R-02` RULED (2026-12-12, §4);
+`RG-R-03`..`RG-R-06` `OPEN`. **Code status:** no implementation authorized.
 **Recommendation status:** recommendations below, if any, are recommendations
 **for owner ruling**, not owner approval, not a ruling, and not permission to
 edit code. No original option is silently rescinded except where this addendum
@@ -421,10 +423,50 @@ against explicitly chosen V2 acceptance criteria; do not substitute historical
 
 ## 3. No-code / no-ruling boundary
 
-This paper records baseline facts and owner-decision briefs only. It makes no
-architecture selection, no language selection, no `v3.2.1` remediation, no
+This paper records baseline facts and owner-decision briefs only, and §4
+records owner rulings without making them. Independent of those rulings, it
+makes no architecture selection, no language selection, no `v3.2.1` remediation, no
 `v3.4.1` re-pin, no `v3.4.1` promotion, no process-supervision claim, no lease
 claim, no Windows Job Objects claim, no MSRV claim, no production-readiness
 claim, no roadmap renumbering, no tracking rewrite, no matrix rewrite, no
-implementation, no test weakening, no push, and no pull request. `RG-R-01` and
-`RG-R-02` remain open for owner ruling before code.
+implementation, no test weakening, no push, and no pull request. Recording the
+owner rulings in §4 is a decision record, not implementation authorization:
+`RG-R-01` and `RG-R-02` are ruled, but no code, matrix register, tracking record,
+pin, or roadmap file is changed or authorized merely by that record.
+`RG-R-03`..`RG-R-06` remain open for owner ruling before code.
+
+---
+
+## 4. Owner Rulings Recorded (2026-12-12)
+
+**Recording status:** the owner ruled `RG-R-01` and `RG-R-02` on 2026-12-12;
+`RG-R-03`..`RG-R-06` remain open. **Code status:** no implementation authorized
+by this record. §2 remains the pre-ruling brief; only this owner ruling record
+supersedes its recommendation status, and it rewrites no source brief.
+
+### 4.1 `RG-R-01` (legacy `R-01`) — RULED: Option A
+
+**Ruling:** Option A, hybrid. Go owns enforcement and reuses
+`internal/platform/{process,lock,memory}`; Python supplies evidence only.
+Python is not on the admission path. When Python is absent, Go still enforces
+policy and advisor output is `advisor: unavailable`, never `allow`.
+`S1` remains gated on the `S0` exit gate `G-01` and a future versioned matrix
+amendment; the ruling does not itself start `S1`, change
+`matrix/roadmap-matrix.json`, or authorize code.
+
+### 4.2 `RG-R-02` (legacy `R-02`) — RULED: Updated Option A
+
+**Ruling:** Updated Option A. Freeze `cargo-safe v3.2` as historical
+evidence-only. Anchor the V2 baseline on the deployed, pin-reconciled
+supervisor `v3.4.1` matching `7fe2f680…`. The ruling does not re-pin, promote,
+or modify any artifact; it records which baseline the owner selected.
+
+### 4.3 Still open
+
+`RG-R-03`, `RG-R-04`, `RG-R-05` and `RG-R-06` remain `OPEN` for owner ruling.
+
+### 4.4 What these rulings do not authorize
+
+No code, matrix register, tracking record, pin, ADR decision beyond the
+recorded rows, or roadmap file is changed, and none is authorized merely by
+this record. See §3.
