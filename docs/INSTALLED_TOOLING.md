@@ -38,8 +38,12 @@ Full hashes are in [`installed/SHA256SUMS`](../installed/SHA256SUMS). Verify a
 copy with:
 
 ```sh
-shasum -a 256 -c installed/SHA256SUMS
+shasum -a 256 -c installed/SHA256SUMS   # macOS
+sha256sum -c installed/SHA256SUMS       # Linux, also used by CI
 ```
+
+The CI `hygiene` job runs the Linux form, so a changed byte in any snapshot
+file fails the build.
 
 ## 3. How the chain fits together
 
@@ -164,7 +168,7 @@ edit the installed scripts or their pins from this repository.
 | Trailing whitespace in every snapshot file | none |
 | `python3 -B -m unittest discover -s tests` | repo suite passes |
 | Byte-compile of every Python file | passes |
-| `ruff check .` | `installed/` is excluded by `pyproject.toml`; see section 8 |
+| `hygiene` | CI runs `sha256sum -c installed/SHA256SUMS`, so any edit to a snapshot file fails the job |
 
 ## 8. Lint scope
 

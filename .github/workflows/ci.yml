@@ -74,6 +74,8 @@ jobs:
           PY
       - name: Whitespace errors
         run: git diff --check "$(git hash-object -t tree /dev/null)" HEAD
+      - name: Installed snapshot hashes
+        run: sha256sum -c installed/SHA256SUMS
 
   rust:
     name: rust

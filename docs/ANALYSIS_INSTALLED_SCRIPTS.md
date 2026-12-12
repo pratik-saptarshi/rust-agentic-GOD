@@ -39,6 +39,11 @@ Properties that hold for all of it:
 | `install-`, `test-`, `benchmark-cargo-safe-v3.2.*`, bundle zip | `~/Git-SCM` | 14, 43, 30 lines | v3.2 install set | **Not adapted.** The installer writes to `~/.local/bin`; superseded |
 | `muse`, `uv`, `uvx`, `claude`, `codex`, `hc`, `herdr-*` | `~/.local/bin` | various | unrelated tools | **Out of scope** |
 
+Verbatim copies of the live scripts listed above are tracked under
+[`installed/`](../installed/), with provenance and pin verification in
+[`INSTALLED_TOOLING.md`](INSTALLED_TOOLING.md). The reference ports remain the
+only code in this repository that is adapted from them.
+
 ## 3. Findings
 
 Each was established by reading source and then checking against live behaviour or a recorded receipt.
