@@ -30,6 +30,8 @@ jobs:
           python-version: ${{ matrix.python }}
       - name: Unit tests (offline, standard library only)
         run: python -B -m unittest discover -s tests -v
+      - name: github-activity-viz tests
+        run: python -B -m unittest discover -s tools/github-activity-viz/tests -v
 
   lint:
     name: lint
