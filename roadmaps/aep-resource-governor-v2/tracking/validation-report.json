@@ -1,0 +1,618 @@
+{
+  "checks": [
+    {
+      "detail": "521 unique IDs",
+      "failure_count": 0,
+      "id": "L-01",
+      "name": "Unique bead IDs",
+      "status": "PASS"
+    },
+    {
+      "detail": "521 nodes shaped",
+      "failure_count": 0,
+      "id": "L-02",
+      "name": "Required bead fields and levels",
+      "status": "PASS"
+    },
+    {
+      "detail": "378 valid refs",
+      "failure_count": 0,
+      "id": "L-03",
+      "name": "Source refs resolve to matrix rows or source IDs",
+      "status": "PASS"
+    },
+    {
+      "detail": "1852 edges",
+      "failure_count": 0,
+      "id": "L-04",
+      "name": "Edges resolve, are typed and unique",
+      "status": "PASS"
+    },
+    {
+      "detail": "485 parent edges",
+      "failure_count": 0,
+      "id": "L-05",
+      "name": "Hierarchy level order and parent typing",
+      "status": "PASS"
+    },
+    {
+      "detail": "no cycles",
+      "failure_count": 0,
+      "id": "L-06",
+      "name": "Graph is acyclic",
+      "status": "PASS"
+    },
+    {
+      "detail": "235 rows",
+      "failure_count": 0,
+      "id": "L-07",
+      "name": "Every matrix row represented exactly once",
+      "status": "PASS"
+    },
+    {
+      "detail": "84 S0 rows",
+      "failure_count": 0,
+      "id": "L-08",
+      "name": "Every S0 source row represented exactly once",
+      "status": "PASS"
+    },
+    {
+      "detail": "16 tasks",
+      "failure_count": 0,
+      "id": "L-09",
+      "name": "Every S0 plan task has one test case",
+      "status": "PASS"
+    },
+    {
+      "detail": "17 criteria",
+      "failure_count": 0,
+      "id": "L-10",
+      "name": "Every acceptance criterion has one eval",
+      "status": "PASS"
+    },
+    {
+      "detail": "16 task chains",
+      "failure_count": 0,
+      "id": "L-11",
+      "name": "Full test-first, contract-first and verification chain",
+      "status": "PASS"
+    },
+    {
+      "detail": "all blocked nodes checked",
+      "failure_count": 0,
+      "id": "L-12",
+      "name": "Blocked nodes inherit every stage ruling",
+      "status": "PASS"
+    },
+    {
+      "detail": "S1-S6 definition-only",
+      "failure_count": 0,
+      "id": "L-13",
+      "name": "No implementation nodes in blocked stages",
+      "status": "PASS"
+    },
+    {
+      "detail": "16 matrix artifacts",
+      "failure_count": 0,
+      "id": "L-14",
+      "name": "G-01 artifacts and producers match matrix ground truth",
+      "status": "PASS"
+    },
+    {
+      "detail": "62d84bbda4b5...",
+      "failure_count": 0,
+      "id": "L-16",
+      "name": "Matrix version and source SHA-256 recorded",
+      "status": "PASS"
+    },
+    {
+      "detail": "10 registered aliases",
+      "failure_count": 0,
+      "id": "L-17",
+      "name": "No invented evidence aliases",
+      "status": "PASS"
+    },
+    {
+      "detail": "{\"BLOCKED\": 265, \"DECISION-REQUIRED\": 6, \"DONE\": 0, \"DRAFT\": 104, \"READY\": 146}",
+      "failure_count": 0,
+      "id": "L-19",
+      "name": "Statuses are valid and no bead claims DONE",
+      "status": "PASS"
+    },
+    {
+      "detail": "7 stages",
+      "failure_count": 0,
+      "id": "L-20",
+      "name": "S0 READY, S1-S6 BLOCKED, rulings inherited",
+      "status": "PASS"
+    },
+    {
+      "detail": "6 rulings",
+      "failure_count": 0,
+      "id": "L-21",
+      "name": "Six rulings remain OPEN decision nodes",
+      "status": "PASS"
+    },
+    {
+      "detail": "8 modules, 10/10 definitions",
+      "failure_count": 0,
+      "id": "L-22",
+      "name": "S1 has modules and definition-only subfeatures",
+      "status": "PASS"
+    },
+    {
+      "detail": "no implementation nodes",
+      "failure_count": 0,
+      "id": "L-23",
+      "name": "S2-S6 are definition-only and blocked",
+      "status": "PASS"
+    },
+    {
+      "detail": "16 plan tasks",
+      "failure_count": 0,
+      "id": "L-24",
+      "name": "Every test case carries the exact plan commands",
+      "status": "PASS"
+    },
+    {
+      "detail": "17 evals",
+      "failure_count": 0,
+      "id": "L-25",
+      "name": "Every eval has exact check, witness, level and evidence class",
+      "status": "PASS"
+    },
+    {
+      "detail": "16 paths",
+      "failure_count": 0,
+      "id": "L-26",
+      "name": "Artifact paths equal the matrix G-01 list",
+      "status": "PASS"
+    },
+    {
+      "detail": "16 tasks",
+      "failure_count": 0,
+      "id": "L-33",
+      "name": "Step titles and checkboxes match the implementation plan",
+      "status": "PASS"
+    },
+    {
+      "detail": "16 implementation steps",
+      "failure_count": 0,
+      "id": "L-38",
+      "name": "No cross-task implementation inversions",
+      "status": "PASS"
+    },
+    {
+      "detail": "16 artifacts, 16 commits",
+      "failure_count": 0,
+      "id": "L-39",
+      "name": "Artifacts, evals and gate reach implementation, verification and all commits",
+      "status": "PASS"
+    },
+    {
+      "detail": "{\"acceptance_criterion\": 17, \"artifact\": 16, \"behavior\": 78, \"capability\": 81, \"eval\": 17, \"feature\": 78, \"function\": 16, \"gate\": 1, \"killed_candidate\": 6, \"module\": 8, \"ruling\": 6, \"stage\": 7, \"subfeature\": 78, \"task\": 16, \"task_step\": 80, \"test_case\": 16}",
+      "failure_count": 0,
+      "id": "L-31",
+      "name": "Declared hierarchy counts match",
+      "status": "PASS"
+    },
+    {
+      "detail": "235 primary rows",
+      "failure_count": 0,
+      "id": "L-34",
+      "name": "Source rows are unique",
+      "status": "PASS"
+    },
+    {
+      "detail": "zero completion claims",
+      "failure_count": 0,
+      "id": "L-35",
+      "name": "No bead claims implementation completion",
+      "status": "PASS"
+    },
+    {
+      "detail": "521 rows in all three formats",
+      "failure_count": 0,
+      "id": "L-15",
+      "name": "JSON, CSV and JSONL parity",
+      "status": "PASS"
+    },
+    {
+      "detail": "25 files scanned",
+      "failure_count": 0,
+      "id": "L-18",
+      "name": "No banned tokens in package files",
+      "status": "PASS"
+    },
+    {
+      "detail": "16 tasks and 17 evals",
+      "failure_count": 0,
+      "id": "L-27",
+      "name": "Test matrix JSON/CSV and plan/model parity",
+      "status": "PASS"
+    },
+    {
+      "detail": "505 items",
+      "failure_count": 0,
+      "id": "L-28",
+      "name": "GitHub payload is offline, field-complete and body-complete",
+      "status": "PASS"
+    },
+    {
+      "detail": "521 nodes, 1852 edges",
+      "failure_count": 0,
+      "id": "L-37",
+      "name": "Beads import plan covers 521 nodes and remains UNPROBED",
+      "status": "PASS"
+    },
+    {
+      "detail": "recursive schema subset",
+      "failure_count": 0,
+      "id": "L-29",
+      "name": "Beads document validates recursively against bead.schema.json",
+      "status": "PASS"
+    },
+    {
+      "detail": "12 public surfaces",
+      "failure_count": 0,
+      "id": "L-30",
+      "name": "Public artifacts contain no private path, host, PID, UUID or endpoint",
+      "status": "PASS"
+    },
+    {
+      "detail": "no bytecode or cache artifacts",
+      "failure_count": 0,
+      "id": "L-36",
+      "name": "No package bytecode or cache artifacts",
+      "status": "PASS"
+    },
+    {
+      "detail": "5 documents",
+      "failure_count": 0,
+      "id": "L-32",
+      "name": "Required documentation is present and explicit",
+      "status": "PASS"
+    }
+  ],
+  "counts": {
+    "acceptance_criterion": 17,
+    "artifact": 16,
+    "behavior": 78,
+    "capability": 81,
+    "eval": 17,
+    "feature": 78,
+    "function": 16,
+    "gate": 1,
+    "killed_candidate": 6,
+    "module": 8,
+    "ruling": 6,
+    "stage": 7,
+    "subfeature": 78,
+    "task": 16,
+    "task_step": 80,
+    "test_case": 16
+  },
+  "edge_count": 1852,
+  "generated_at": "2026-11-27",
+  "matrix_rows": 235,
+  "matrix_version": "2026-11-27.3",
+  "node_count": 521,
+  "package_acceptance": [
+    {
+      "check": "L-31",
+      "id": "PAC-01",
+      "result": "PASS",
+      "statement": "Canonical hierarchy counts match the declared bead contract."
+    },
+    {
+      "check": "L-07, L-34",
+      "id": "PAC-02",
+      "result": "PASS",
+      "statement": "Every one of the 235 matrix rows is represented exactly once."
+    },
+    {
+      "check": "L-20, L-21",
+      "id": "PAC-03",
+      "result": "PASS",
+      "statement": "Seven stages and six OPEN rulings exist as first-class nodes."
+    },
+    {
+      "check": "L-08, L-09, L-24, L-31, L-33",
+      "id": "PAC-04",
+      "result": "PASS",
+      "statement": "S0 decomposes 15 features, 15 use cases, 16 functions, 16 tasks, 80 steps, 16 tests, 17 evals and 17 ACs, with exact plan commands and step titles."
+    },
+    {
+      "check": "L-11, L-38",
+      "id": "PAC-05",
+      "result": "PASS",
+      "statement": "Every implementation step depends on its own test case and every linked acceptance-criterion contract, never on shared eval execution nodes."
+    },
+    {
+      "check": "L-10, L-25",
+      "id": "PAC-06",
+      "result": "PASS",
+      "statement": "Every AC has exactly one eval with the matrix check, failure witness, L2 level and a valid evidence class."
+    },
+    {
+      "check": "L-12, L-13, L-23",
+      "id": "PAC-07",
+      "result": "PASS",
+      "statement": "Blocked stages inherit every ruling blocker and contain no implementation nodes."
+    },
+    {
+      "check": "L-14, L-26",
+      "id": "PAC-08",
+      "result": "PASS",
+      "statement": "G-01 carries all 16 artifacts and every artifact has its declared producer."
+    },
+    {
+      "check": "L-15",
+      "id": "PAC-09",
+      "result": "PASS",
+      "statement": "JSON, CSV and JSONL are in field parity."
+    },
+    {
+      "check": "L-16, L-17",
+      "id": "PAC-10",
+      "result": "PASS",
+      "statement": "Matrix version and source SHA-256 are recorded; evidence aliases are not invented."
+    },
+    {
+      "check": "L-18, L-30, L-36",
+      "id": "PAC-11",
+      "result": "PASS",
+      "statement": "No private path, host name, PID, volume UUID, live endpoint or package cache artifact appears in a public artifact."
+    },
+    {
+      "check": "SELF-TEST",
+      "id": "PAC-12",
+      "result": "PASS",
+      "statement": "The linter rejects every one of its deliberate mutations."
+    },
+    {
+      "check": "L-37",
+      "id": "PAC-13",
+      "result": "PASS",
+      "statement": "The portable Beads import plan covers all 521 nodes, including artifacts, and is explicitly marked unprobed."
+    },
+    {
+      "check": "L-39",
+      "id": "PAC-14",
+      "result": "PASS",
+      "statement": "Artifacts, evals and the gate have a transitive dependency closure through implementation, verification and commit."
+    }
+  ],
+  "schema_version": "1.0.0",
+  "self_test": {
+    "detail": "26/26 mutations rejected",
+    "expected": 26,
+    "mutations": [
+      {
+        "checks": [
+          "L-01",
+          "L-07",
+          "L-08",
+          "L-20",
+          "L-31",
+          "L-34"
+        ],
+        "mutation": "duplicate_id",
+        "rejected": true
+      },
+      {
+        "checks": [
+          "L-03"
+        ],
+        "mutation": "dangling_source_ref",
+        "rejected": true
+      },
+      {
+        "checks": [
+          "L-04"
+        ],
+        "mutation": "dangling_edge",
+        "rejected": true
+      },
+      {
+        "checks": [
+          "L-05"
+        ],
+        "mutation": "hierarchy_inversion",
+        "rejected": true
+      },
+      {
+        "checks": [
+          "L-06"
+        ],
+        "mutation": "cycle",
+        "rejected": true
+      },
+      {
+        "checks": [
+          "L-05",
+          "L-07",
+          "L-08",
+          "L-31"
+        ],
+        "mutation": "missing_source_row",
+        "rejected": true
+      },
+      {
+        "checks": [
+          "L-09",
+          "L-11",
+          "L-24",
+          "L-39",
+          "L-31"
+        ],
+        "mutation": "task_without_test",
+        "rejected": true
+      },
+      {
+        "checks": [
+          "L-10",
+          "L-25",
+          "L-31"
+        ],
+        "mutation": "ac_without_eval",
+        "rejected": true
+      },
+      {
+        "checks": [
+          "L-11"
+        ],
+        "mutation": "test_first_violation",
+        "rejected": true
+      },
+      {
+        "checks": [
+          "L-12"
+        ],
+        "mutation": "blocked_inheritance",
+        "rejected": true
+      },
+      {
+        "checks": [
+          "L-07",
+          "L-08",
+          "L-12",
+          "L-13",
+          "L-31",
+          "L-34"
+        ],
+        "mutation": "blocked_impl",
+        "rejected": true
+      },
+      {
+        "checks": [
+          "L-14",
+          "L-26",
+          "L-31"
+        ],
+        "mutation": "g01_missing_artifact",
+        "rejected": true
+      },
+      {
+        "checks": [
+          "L-16"
+        ],
+        "mutation": "missing_source_sha",
+        "rejected": true
+      },
+      {
+        "checks": [
+          "L-17"
+        ],
+        "mutation": "invented_alias",
+        "rejected": true
+      },
+      {
+        "checks": [
+          "L-19"
+        ],
+        "mutation": "invalid_status",
+        "rejected": true
+      },
+      {
+        "checks": [
+          "L-19",
+          "L-35"
+        ],
+        "mutation": "done_claim",
+        "rejected": true
+      },
+      {
+        "checks": [
+          "L-25"
+        ],
+        "mutation": "eval_wrong_witness",
+        "rejected": true
+      },
+      {
+        "checks": [
+          "L-15",
+          "L-28",
+          "L-37"
+        ],
+        "mutation": "csv_jsonl_parity",
+        "rejected": true
+      },
+      {
+        "checks": [
+          "L-18",
+          "L-30"
+        ],
+        "mutation": "l18_banned_token",
+        "rejected": true
+      },
+      {
+        "checks": [
+          "L-27"
+        ],
+        "mutation": "l27_test_matrix_csv",
+        "rejected": true
+      },
+      {
+        "checks": [
+          "L-28"
+        ],
+        "mutation": "l28_github_item",
+        "rejected": true
+      },
+      {
+        "checks": [
+          "L-29"
+        ],
+        "mutation": "l29_schema_required",
+        "rejected": true
+      },
+      {
+        "checks": [
+          "L-30"
+        ],
+        "mutation": "l30_absolute_target",
+        "rejected": true
+      },
+      {
+        "checks": [
+          "L-32"
+        ],
+        "mutation": "l32_doc_needle",
+        "rejected": true
+      },
+      {
+        "checks": [
+          "L-36"
+        ],
+        "mutation": "l36_bytecode_cache",
+        "rejected": true
+      },
+      {
+        "checks": [
+          "L-37"
+        ],
+        "mutation": "l37_import_field",
+        "rejected": true
+      }
+    ],
+    "rejected": 26,
+    "result": "PASS"
+  },
+  "source_sha256": "62d84bbda4b5794fada4b270fc516a9858bf3d69d842fc6670be57e5148ac42e",
+  "status_counts": {
+    "BLOCKED": 265,
+    "DECISION-REQUIRED": 6,
+    "DONE": 0,
+    "DRAFT": 104,
+    "READY": 146
+  },
+  "summary": {
+    "checks": 39,
+    "failed": 0,
+    "mutations_expected": 26,
+    "mutations_rejected": 26,
+    "passed": 39
+  },
+  "verdict": "PASS"
+}

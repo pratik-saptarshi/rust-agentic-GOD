@@ -1,0 +1,222 @@
+{
+  "schema_version": "1.1.0",
+  "generated_at": "2026-12-12T06:10:51+00:00",
+  "matrix": "roadmap-matrix.json",
+  "matrix_version": "2026-11-27.3",
+  "verdict": "PASS",
+  "summary": {
+    "checks": 34,
+    "passed": 34,
+    "failed": 0,
+    "rows": 235,
+    "banned_token_hits": 0
+  },
+  "checks": [
+    {
+      "id": "SCHEMA-SECTIONS",
+      "description": "all matrix sections are present",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "SCHEMA-ROWS",
+      "description": "row schema, ids, links, evidence and titles are valid",
+      "status": "PASS",
+      "detail": "235 rows"
+    },
+    {
+      "id": "SRC-COUNT",
+      "description": "canonical source catalog declares exactly 143 ids",
+      "status": "PASS",
+      "detail": "expected=143"
+    },
+    {
+      "id": "SRC-CATALOG-ALL",
+      "description": "source_catalog.all_source_ids equals the canonical set",
+      "status": "PASS",
+      "detail": "catalog=143 canonical=143"
+    },
+    {
+      "id": "SRC-CATALOG-COUNT",
+      "description": "source_catalog.count equals the canonical set length",
+      "status": "PASS",
+      "detail": "count=143 catalog=143 canonical=143"
+    },
+    {
+      "id": "SRC-MATRIX-VERSION",
+      "description": "matrix_version is present and non-empty",
+      "status": "PASS",
+      "detail": "matrix_version='2026-11-27.3'"
+    },
+    {
+      "id": "L-08",
+      "description": "source catalog count and matrix_version are enforced",
+      "status": "PASS",
+      "detail": "count=143 version='2026-11-27.3'"
+    },
+    {
+      "id": "SRC-CATALOG-FAMILIES",
+      "description": "each source family matches its canonical stretch",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "SRC-COVERAGE",
+      "description": "100% of the 143 source ids appear on C/F rows",
+      "status": "PASS",
+      "detail": "0 missing"
+    },
+    {
+      "id": "SRC-NO-INVENTED",
+      "description": "no invented source ids appear on C/F rows",
+      "status": "PASS",
+      "detail": "0 unknown"
+    },
+    {
+      "id": "SRC-SCOPE",
+      "description": "stage scope source ids resolve",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "RULINGS-PRESENT",
+      "description": "R-01..R-06 are declared",
+      "status": "PASS",
+      "detail": "found ['R-01', 'R-02', 'R-03', 'R-04', 'R-05', 'R-06']"
+    },
+    {
+      "id": "STAGES-PRESENT",
+      "description": "S0..S6 are declared exactly once",
+      "status": "PASS",
+      "detail": "found ['S0', 'S1', 'S2', 'S3', 'S4', 'S5', 'S6']"
+    },
+    {
+      "id": "L-03",
+      "description": "stage status, ruling dependencies and ruling blocks_stages agree",
+      "status": "PASS",
+      "detail": "S0 unblocked; S1-S6 blocked"
+    },
+    {
+      "id": "L-02",
+      "description": "blocked-stage C/F/MOD rows propagate depends_on_ruling",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "STAGE-DEPTH-LABEL",
+      "description": "each stage declares its graded depth",
+      "status": "PASS",
+      "detail": "bad: []"
+    },
+    {
+      "id": "L-10",
+      "description": "exact depth counts per stage",
+      "status": "PASS",
+      "detail": "S0 full, S1 module, S2-S6 feature"
+    },
+    {
+      "id": "L-11",
+      "description": "killed_candidates contains exactly six entries",
+      "status": "PASS",
+      "detail": "found 6"
+    },
+    {
+      "id": "CAP-STATUS",
+      "description": "capability status is VERIFIED, DEFINED or UNVERIFIED",
+      "status": "PASS",
+      "detail": "bad: []"
+    },
+    {
+      "id": "FEAT-LINK",
+      "description": "every feature links only to stage-compatible VERIFIED/DEFINED capabilities",
+      "status": "PASS",
+      "detail": "78 features"
+    },
+    {
+      "id": "L-04",
+      "description": "feature to capability links respect stage order",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UC-LINK",
+      "description": "use cases link to features",
+      "status": "PASS",
+      "detail": "15 use cases"
+    },
+    {
+      "id": "F-UC",
+      "description": "every S0 feature has at least one use case",
+      "status": "PASS",
+      "detail": "orphans: []"
+    },
+    {
+      "id": "UC-AC",
+      "description": "every S0 use case has at least one acceptance criterion",
+      "status": "PASS",
+      "detail": "orphans: []"
+    },
+    {
+      "id": "AC-FN",
+      "description": "every acceptance criterion has at least one function/task",
+      "status": "PASS",
+      "detail": "orphans: []"
+    },
+    {
+      "id": "UC-STAGE",
+      "description": "use cases are confined to S0/S1",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "AC-STAGE",
+      "description": "acceptance criteria are confined to S0/S1",
+      "status": "PASS",
+      "detail": "bad: []"
+    },
+    {
+      "id": "FN-STAGE",
+      "description": "function/task rows are confined to S0/S1",
+      "status": "PASS",
+      "detail": "bad: []"
+    },
+    {
+      "id": "L-05",
+      "description": "AC checks are non-trivial and runnable",
+      "status": "PASS",
+      "detail": "17 criteria"
+    },
+    {
+      "id": "L-06",
+      "description": "AC witnesses are non-tautological and satisfy the L2 floor",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "L-07",
+      "description": "gate evidence is produced, unparenthesised and not blocked",
+      "status": "PASS",
+      "detail": "1 gate(s)"
+    },
+    {
+      "id": "L-09",
+      "description": "CSV row and column content matches the JSON matrix",
+      "status": "PASS",
+      "detail": "235 rows, 36 columns"
+    },
+    {
+      "id": "L-01",
+      "description": "zero banned host identifiers in every package file",
+      "status": "PASS",
+      "detail": "0 hits"
+    },
+    {
+      "id": "L-12",
+      "description": "WP03 canonical rulings and single stage legend match the matrix",
+      "status": "PASS",
+      "detail": "6 rulings"
+    }
+  ],
+  "errors": [],
+  "banned_token_hits": []
+}

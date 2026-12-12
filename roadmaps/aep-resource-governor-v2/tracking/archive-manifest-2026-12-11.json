@@ -1,0 +1,1513 @@
+{
+  "schema": "aep-resource-governor/archive-manifest@1",
+  "generated_at": "2026-12-12T06:10:05Z",
+  "project_id": "PVT_kwHOAF8vzc4Btrze",
+  "project_number": 4,
+  "matrix_version": "2026-11-27.3",
+  "count": 167,
+  "items": [
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPnA",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_xw",
+      "bead_id": "BEH-F-38",
+      "sync_key": "aep-rg-v2:BEH-F-38",
+      "stage": "S3",
+      "level": "Behavior",
+      "title": "[behavior] Definition-only behavior: Cargo adapter"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPnk",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_x0",
+      "bead_id": "BEH-F-39",
+      "sync_key": "aep-rg-v2:BEH-F-39",
+      "stage": "S3",
+      "level": "Behavior",
+      "title": "[behavior] Definition-only behavior: Node adapter"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPoA",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_x8",
+      "bead_id": "BEH-F-40",
+      "sync_key": "aep-rg-v2:BEH-F-40",
+      "stage": "S3",
+      "level": "Behavior",
+      "title": "[behavior] Definition-only behavior: Python adapter"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPoU",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_yE",
+      "bead_id": "BEH-F-41",
+      "sync_key": "aep-rg-v2:BEH-F-41",
+      "stage": "S3",
+      "level": "Behavior",
+      "title": "[behavior] Definition-only behavior: Generic adapter protocol"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPo8",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_yI",
+      "bead_id": "BEH-F-42",
+      "sync_key": "aep-rg-v2:BEH-F-42",
+      "stage": "S3",
+      "level": "Behavior",
+      "title": "[behavior] Definition-only behavior: Build timing ingestion"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPpQ",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_yM",
+      "bead_id": "BEH-F-43",
+      "sync_key": "aep-rg-v2:BEH-F-43",
+      "stage": "S3",
+      "level": "Behavior",
+      "title": "[behavior] Definition-only behavior: Hyperfine and dependency graph"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPpg",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_yQ",
+      "bead_id": "BEH-F-44",
+      "sync_key": "aep-rg-v2:BEH-F-44",
+      "stage": "S3",
+      "level": "Behavior",
+      "title": "[behavior] Definition-only behavior: Attribution telemetry"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPp8",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_yU",
+      "bead_id": "BEH-F-45",
+      "sync_key": "aep-rg-v2:BEH-F-45",
+      "stage": "S3",
+      "level": "Behavior",
+      "title": "[behavior] Definition-only behavior: Critical-path classification"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPqg",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_yY",
+      "bead_id": "BEH-F-46",
+      "sync_key": "aep-rg-v2:BEH-F-46",
+      "stage": "S3",
+      "level": "Behavior",
+      "title": "[behavior] Definition-only behavior: Recommendation engine"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPrE",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_yc",
+      "bead_id": "BEH-F-47",
+      "sync_key": "aep-rg-v2:BEH-F-47",
+      "stage": "S3",
+      "level": "Behavior",
+      "title": "[behavior] Definition-only behavior: Benchmark harness"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPro",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_yg",
+      "bead_id": "BEH-F-48",
+      "sync_key": "aep-rg-v2:BEH-F-48",
+      "stage": "S3",
+      "level": "Behavior",
+      "title": "[behavior] Definition-only behavior: Advisor ADR"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPr8",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_yk",
+      "bead_id": "BEH-F-49",
+      "sync_key": "aep-rg-v2:BEH-F-49",
+      "stage": "S3",
+      "level": "Behavior",
+      "title": "[behavior] Definition-only behavior: Capability catalog versioning"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPsM",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_yo",
+      "bead_id": "BEH-F-50",
+      "sync_key": "aep-rg-v2:BEH-F-50",
+      "stage": "S3",
+      "level": "Behavior",
+      "title": "[behavior] Definition-only behavior: Benchmark lab fixtures"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPsg",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_ys",
+      "bead_id": "BEH-F-51",
+      "sync_key": "aep-rg-v2:BEH-F-51",
+      "stage": "S3",
+      "level": "Behavior",
+      "title": "[behavior] Definition-only behavior: Cross-workload scenarios"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPs8",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_yw",
+      "bead_id": "BEH-F-52",
+      "sync_key": "aep-rg-v2:BEH-F-52",
+      "stage": "S4",
+      "level": "Behavior",
+      "title": "[behavior] Definition-only behavior: Memory pressure telemetry"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPtI",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_y0",
+      "bead_id": "BEH-F-53",
+      "sync_key": "aep-rg-v2:BEH-F-53",
+      "stage": "S4",
+      "level": "Behavior",
+      "title": "[behavior] Definition-only behavior: Memory reservations"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPtY",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_y4",
+      "bead_id": "BEH-F-54",
+      "sync_key": "aep-rg-v2:BEH-F-54",
+      "stage": "S4",
+      "level": "Behavior",
+      "title": "[behavior] Definition-only behavior: OOM containment"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPtw",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_y8",
+      "bead_id": "BEH-F-55",
+      "sync_key": "aep-rg-v2:BEH-F-55",
+      "stage": "S4",
+      "level": "Behavior",
+      "title": "[behavior] Definition-only behavior: Agent memory contract"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPuU",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_zA",
+      "bead_id": "BEH-F-56",
+      "sync_key": "aep-rg-v2:BEH-F-56",
+      "stage": "S4",
+      "level": "Behavior",
+      "title": "[behavior] Definition-only behavior: Agent memory durability"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPuo",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_zI",
+      "bead_id": "BEH-F-57",
+      "sync_key": "aep-rg-v2:BEH-F-57",
+      "stage": "S5",
+      "level": "Behavior",
+      "title": "[behavior] Definition-only behavior: Ralph and backlog adapter"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPu4",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_zM",
+      "bead_id": "BEH-F-58",
+      "sync_key": "aep-rg-v2:BEH-F-58",
+      "stage": "S5",
+      "level": "Behavior",
+      "title": "[behavior] Definition-only behavior: Work queue fairness"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPvM",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_zQ",
+      "bead_id": "BEH-F-59",
+      "sync_key": "aep-rg-v2:BEH-F-59",
+      "stage": "S5",
+      "level": "Behavior",
+      "title": "[behavior] Definition-only behavior: CPU tokens"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPvY",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_zU",
+      "bead_id": "BEH-F-60",
+      "sync_key": "aep-rg-v2:BEH-F-60",
+      "stage": "S5",
+      "level": "Behavior",
+      "title": "[behavior] Definition-only behavior: Memory and disk reservations"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPv0",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_zY",
+      "bead_id": "BEH-F-61",
+      "sync_key": "aep-rg-v2:BEH-F-61",
+      "stage": "S5",
+      "level": "Behavior",
+      "title": "[behavior] Definition-only behavior: I/O coordination"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPwQ",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_zc",
+      "bead_id": "BEH-F-62",
+      "sync_key": "aep-rg-v2:BEH-F-62",
+      "stage": "S5",
+      "level": "Behavior",
+      "title": "[behavior] Definition-only behavior: Priorities and aging"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPws",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_zg",
+      "bead_id": "BEH-F-63",
+      "sync_key": "aep-rg-v2:BEH-F-63",
+      "stage": "S5",
+      "level": "Behavior",
+      "title": "[behavior] Definition-only behavior: Remote worker registry"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPxM",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_zk",
+      "bead_id": "BEH-F-64",
+      "sync_key": "aep-rg-v2:BEH-F-64",
+      "stage": "S5",
+      "level": "Behavior",
+      "title": "[behavior] Definition-only behavior: Remote dispatch and reconciliation"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPxo",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_zo",
+      "bead_id": "BEH-F-65",
+      "sync_key": "aep-rg-v2:BEH-F-65",
+      "stage": "S5",
+      "level": "Behavior",
+      "title": "[behavior] Definition-only behavior: Cache namespace isolation"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPyE",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_zs",
+      "bead_id": "BEH-F-66",
+      "sync_key": "aep-rg-v2:BEH-F-66",
+      "stage": "S5",
+      "level": "Behavior",
+      "title": "[behavior] Definition-only behavior: Shared cache trust domain"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPyU",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_zw",
+      "bead_id": "BEH-F-67",
+      "sync_key": "aep-rg-v2:BEH-F-67",
+      "stage": "S5",
+      "level": "Behavior",
+      "title": "[behavior] Definition-only behavior: Multi-agent concurrency proof"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPyw",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_z0",
+      "bead_id": "BEH-F-68",
+      "sync_key": "aep-rg-v2:BEH-F-68",
+      "stage": "S6",
+      "level": "Behavior",
+      "title": "[behavior] Definition-only behavior: Retention planner"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPzQ",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_z4",
+      "bead_id": "BEH-F-69",
+      "sync_key": "aep-rg-v2:BEH-F-69",
+      "stage": "S6",
+      "level": "Behavior",
+      "title": "[behavior] Definition-only behavior: Governed reclamation transaction"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPzo",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_0A",
+      "bead_id": "BEH-F-70",
+      "sync_key": "aep-rg-v2:BEH-F-70",
+      "stage": "S6",
+      "level": "Behavior",
+      "title": "[behavior] Definition-only behavior: Byte verification and audit"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPz8",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_0E",
+      "bead_id": "BEH-F-71",
+      "sync_key": "aep-rg-v2:BEH-F-71",
+      "stage": "S6",
+      "level": "Behavior",
+      "title": "[behavior] Definition-only behavior: P2 adoption evaluation"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxP0c",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_0I",
+      "bead_id": "BEH-F-72",
+      "sync_key": "aep-rg-v2:BEH-F-72",
+      "stage": "S6",
+      "level": "Behavior",
+      "title": "[behavior] Definition-only behavior: Benchmark evidence promotion"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxP08",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_0U",
+      "bead_id": "BEH-F-73",
+      "sync_key": "aep-rg-v2:BEH-F-73",
+      "stage": "S6",
+      "level": "Behavior",
+      "title": "[behavior] Definition-only behavior: CLI experience and reporting"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxP1Q",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_0Y",
+      "bead_id": "BEH-F-74",
+      "sync_key": "aep-rg-v2:BEH-F-74",
+      "stage": "S6",
+      "level": "Behavior",
+      "title": "[behavior] Definition-only behavior: Dashboard"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxP1s",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_0c",
+      "bead_id": "BEH-F-75",
+      "sync_key": "aep-rg-v2:BEH-F-75",
+      "stage": "S6",
+      "level": "Behavior",
+      "title": "[behavior] Definition-only behavior: Cost and capacity reporting"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxP18",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_0k",
+      "bead_id": "BEH-F-76",
+      "sync_key": "aep-rg-v2:BEH-F-76",
+      "stage": "S6",
+      "level": "Behavior",
+      "title": "[behavior] Definition-only behavior: Cross-platform conformance"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxP2c",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_0o",
+      "bead_id": "BEH-F-77",
+      "sync_key": "aep-rg-v2:BEH-F-77",
+      "stage": "S6",
+      "level": "Behavior",
+      "title": "[behavior] Definition-only behavior: Release and rollback"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPuk",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_zE",
+      "bead_id": "BEH-F-ns-sync",
+      "sync_key": "aep-rg-v2:BEH-F-ns-sync",
+      "stage": "S4",
+      "level": "Behavior",
+      "title": "[behavior] Definition-only behavior: NeuroStrata local journal and idempotent sync"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOUs",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_hA",
+      "bead_id": "CAP-C-37",
+      "sync_key": "aep-rg-v2:CAP-C-37",
+      "stage": "S3",
+      "level": "Capability",
+      "title": "[capability] Cargo adapter"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOVA",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_hE",
+      "bead_id": "CAP-C-38",
+      "sync_key": "aep-rg-v2:CAP-C-38",
+      "stage": "S3",
+      "level": "Capability",
+      "title": "[capability] Node adapter"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOVQ",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_hI",
+      "bead_id": "CAP-C-39",
+      "sync_key": "aep-rg-v2:CAP-C-39",
+      "stage": "S3",
+      "level": "Capability",
+      "title": "[capability] Python adapter"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOVo",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_hM",
+      "bead_id": "CAP-C-40",
+      "sync_key": "aep-rg-v2:CAP-C-40",
+      "stage": "S3",
+      "level": "Capability",
+      "title": "[capability] Generic adapter protocol"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOV4",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_hQ",
+      "bead_id": "CAP-C-41",
+      "sync_key": "aep-rg-v2:CAP-C-41",
+      "stage": "S3",
+      "level": "Capability",
+      "title": "[capability] Cargo timing ingestion"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOWE",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_hU",
+      "bead_id": "CAP-C-42",
+      "sync_key": "aep-rg-v2:CAP-C-42",
+      "stage": "S3",
+      "level": "Capability",
+      "title": "[capability] Hyperfine and dependency graph"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOWY",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_hc",
+      "bead_id": "CAP-C-43",
+      "sync_key": "aep-rg-v2:CAP-C-43",
+      "stage": "S3",
+      "level": "Capability",
+      "title": "[capability] Resource telemetry attribution"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOWk",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_hg",
+      "bead_id": "CAP-C-44",
+      "sync_key": "aep-rg-v2:CAP-C-44",
+      "stage": "S3",
+      "level": "Capability",
+      "title": "[capability] Critical-path classification"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOW4",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_hk",
+      "bead_id": "CAP-C-45",
+      "sync_key": "aep-rg-v2:CAP-C-45",
+      "stage": "S3",
+      "level": "Capability",
+      "title": "[capability] Recommendation engine"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOXM",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_ho",
+      "bead_id": "CAP-C-46",
+      "sync_key": "aep-rg-v2:CAP-C-46",
+      "stage": "S3",
+      "level": "Capability",
+      "title": "[capability] Benchmark harness"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOXg",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_hs",
+      "bead_id": "CAP-C-47",
+      "sync_key": "aep-rg-v2:CAP-C-47",
+      "stage": "S3",
+      "level": "Capability",
+      "title": "[capability] Advisor ADR and confidence"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOXw",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_hw",
+      "bead_id": "CAP-C-48",
+      "sync_key": "aep-rg-v2:CAP-C-48",
+      "stage": "S3",
+      "level": "Capability",
+      "title": "[capability] Capability catalog versioning and provenance review"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOYM",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_h0",
+      "bead_id": "CAP-C-49",
+      "sync_key": "aep-rg-v2:CAP-C-49",
+      "stage": "S3",
+      "level": "Capability",
+      "title": "[capability] Benchmark lab fixtures"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOYg",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_h4",
+      "bead_id": "CAP-C-50",
+      "sync_key": "aep-rg-v2:CAP-C-50",
+      "stage": "S3",
+      "level": "Capability",
+      "title": "[capability] Cross-workload scenarios"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOZQ",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_h8",
+      "bead_id": "CAP-C-51",
+      "sync_key": "aep-rg-v2:CAP-C-51",
+      "stage": "S4",
+      "level": "Capability",
+      "title": "[capability] Memory pressure telemetry"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOZo",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_iA",
+      "bead_id": "CAP-C-52",
+      "sync_key": "aep-rg-v2:CAP-C-52",
+      "stage": "S4",
+      "level": "Capability",
+      "title": "[capability] Memory reservations"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOaM",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_iE",
+      "bead_id": "CAP-C-53",
+      "sync_key": "aep-rg-v2:CAP-C-53",
+      "stage": "S4",
+      "level": "Capability",
+      "title": "[capability] OOM containment"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOag",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_iI",
+      "bead_id": "CAP-C-54",
+      "sync_key": "aep-rg-v2:CAP-C-54",
+      "stage": "S4",
+      "level": "Capability",
+      "title": "[capability] Agent memory contract"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOa4",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_iM",
+      "bead_id": "CAP-C-55",
+      "sync_key": "aep-rg-v2:CAP-C-55",
+      "stage": "S4",
+      "level": "Capability",
+      "title": "[capability] Agent memory durability"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOcI",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_iY",
+      "bead_id": "CAP-C-56",
+      "sync_key": "aep-rg-v2:CAP-C-56",
+      "stage": "S5",
+      "level": "Capability",
+      "title": "[capability] Ralph and backlog adapter"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOcg",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_ic",
+      "bead_id": "CAP-C-57",
+      "sync_key": "aep-rg-v2:CAP-C-57",
+      "stage": "S5",
+      "level": "Capability",
+      "title": "[capability] Work queue fairness"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOdE",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_ig",
+      "bead_id": "CAP-C-58",
+      "sync_key": "aep-rg-v2:CAP-C-58",
+      "stage": "S5",
+      "level": "Capability",
+      "title": "[capability] CPU tokens"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOdo",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_ik",
+      "bead_id": "CAP-C-59",
+      "sync_key": "aep-rg-v2:CAP-C-59",
+      "stage": "S5",
+      "level": "Capability",
+      "title": "[capability] Memory and disk reservations"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOdw",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_io",
+      "bead_id": "CAP-C-60",
+      "sync_key": "aep-rg-v2:CAP-C-60",
+      "stage": "S5",
+      "level": "Capability",
+      "title": "[capability] I/O coordination"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOeA",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_is",
+      "bead_id": "CAP-C-61",
+      "sync_key": "aep-rg-v2:CAP-C-61",
+      "stage": "S5",
+      "level": "Capability",
+      "title": "[capability] Priorities and aging"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOeQ",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_iw",
+      "bead_id": "CAP-C-62",
+      "sync_key": "aep-rg-v2:CAP-C-62",
+      "stage": "S5",
+      "level": "Capability",
+      "title": "[capability] Remote worker registry"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOeY",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_i0",
+      "bead_id": "CAP-C-63",
+      "sync_key": "aep-rg-v2:CAP-C-63",
+      "stage": "S5",
+      "level": "Capability",
+      "title": "[capability] Remote dispatch and reconciliation"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOeg",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_i4",
+      "bead_id": "CAP-C-64",
+      "sync_key": "aep-rg-v2:CAP-C-64",
+      "stage": "S5",
+      "level": "Capability",
+      "title": "[capability] Cache namespace isolation"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOes",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_jA",
+      "bead_id": "CAP-C-65",
+      "sync_key": "aep-rg-v2:CAP-C-65",
+      "stage": "S5",
+      "level": "Capability",
+      "title": "[capability] Shared cache trust domain"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOfE",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_jE",
+      "bead_id": "CAP-C-66",
+      "sync_key": "aep-rg-v2:CAP-C-66",
+      "stage": "S5",
+      "level": "Capability",
+      "title": "[capability] Multi-agent concurrency proof"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOfs",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_jQ",
+      "bead_id": "CAP-C-67",
+      "sync_key": "aep-rg-v2:CAP-C-67",
+      "stage": "S6",
+      "level": "Capability",
+      "title": "[capability] Retention planner"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOgA",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_jU",
+      "bead_id": "CAP-C-68",
+      "sync_key": "aep-rg-v2:CAP-C-68",
+      "stage": "S6",
+      "level": "Capability",
+      "title": "[capability] Governed reclamation transaction"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOgI",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_jY",
+      "bead_id": "CAP-C-69",
+      "sync_key": "aep-rg-v2:CAP-C-69",
+      "stage": "S6",
+      "level": "Capability",
+      "title": "[capability] Byte verification and audit"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOgg",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_jc",
+      "bead_id": "CAP-C-70",
+      "sync_key": "aep-rg-v2:CAP-C-70",
+      "stage": "S6",
+      "level": "Capability",
+      "title": "[capability] P2 adoption evaluation"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOg0",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_jg",
+      "bead_id": "CAP-C-71",
+      "sync_key": "aep-rg-v2:CAP-C-71",
+      "stage": "S6",
+      "level": "Capability",
+      "title": "[capability] Benchmark evidence promotion"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOhA",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_jk",
+      "bead_id": "CAP-C-72",
+      "sync_key": "aep-rg-v2:CAP-C-72",
+      "stage": "S6",
+      "level": "Capability",
+      "title": "[capability] CLI experience and reporting"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOhQ",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_jo",
+      "bead_id": "CAP-C-73",
+      "sync_key": "aep-rg-v2:CAP-C-73",
+      "stage": "S6",
+      "level": "Capability",
+      "title": "[capability] Cost and capacity reporting"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOhg",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_js",
+      "bead_id": "CAP-C-74",
+      "sync_key": "aep-rg-v2:CAP-C-74",
+      "stage": "S6",
+      "level": "Capability",
+      "title": "[capability] Cross-platform conformance"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOhs",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_jw",
+      "bead_id": "CAP-C-75",
+      "sync_key": "aep-rg-v2:CAP-C-75",
+      "stage": "S6",
+      "level": "Capability",
+      "title": "[capability] Release and rollback"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOiE",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_j0",
+      "bead_id": "CAP-C-76",
+      "sync_key": "aep-rg-v2:CAP-C-76",
+      "stage": "S6",
+      "level": "Capability",
+      "title": "[capability] Dashboard"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxObQ",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_iQ",
+      "bead_id": "CAP-C-78",
+      "sync_key": "aep-rg-v2:CAP-C-78",
+      "stage": "S4",
+      "level": "Capability",
+      "title": "[capability] User systemd and D-Bus supervision"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOfM",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_jI",
+      "bead_id": "CAP-C-79",
+      "sync_key": "aep-rg-v2:CAP-C-79",
+      "stage": "S5",
+      "level": "Capability",
+      "title": "[capability] Rootless OCI runtime"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOfc",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_jM",
+      "bead_id": "CAP-C-80",
+      "sync_key": "aep-rg-v2:CAP-C-80",
+      "stage": "S5",
+      "level": "Capability",
+      "title": "[capability] Remote worker fleet"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxObo",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_iU",
+      "bead_id": "CAP-C-ns-sync",
+      "sync_key": "aep-rg-v2:CAP-C-ns-sync",
+      "stage": "S4",
+      "level": "Capability",
+      "title": "[capability] NeuroStrata local journal and idempotent sync"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOuE",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_mg",
+      "bead_id": "FEA-F-38",
+      "sync_key": "aep-rg-v2:FEA-F-38",
+      "stage": "S3",
+      "level": "Feature",
+      "title": "[feature] Cargo adapter"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOuU",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_mk",
+      "bead_id": "FEA-F-39",
+      "sync_key": "aep-rg-v2:FEA-F-39",
+      "stage": "S3",
+      "level": "Feature",
+      "title": "[feature] Node adapter"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOu0",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_mo",
+      "bead_id": "FEA-F-40",
+      "sync_key": "aep-rg-v2:FEA-F-40",
+      "stage": "S3",
+      "level": "Feature",
+      "title": "[feature] Python adapter"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOvM",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_ms",
+      "bead_id": "FEA-F-41",
+      "sync_key": "aep-rg-v2:FEA-F-41",
+      "stage": "S3",
+      "level": "Feature",
+      "title": "[feature] Generic adapter protocol"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOvo",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_mw",
+      "bead_id": "FEA-F-42",
+      "sync_key": "aep-rg-v2:FEA-F-42",
+      "stage": "S3",
+      "level": "Feature",
+      "title": "[feature] Build timing ingestion"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOvw",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_m0",
+      "bead_id": "FEA-F-43",
+      "sync_key": "aep-rg-v2:FEA-F-43",
+      "stage": "S3",
+      "level": "Feature",
+      "title": "[feature] Hyperfine and dependency graph"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOv8",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_m4",
+      "bead_id": "FEA-F-44",
+      "sync_key": "aep-rg-v2:FEA-F-44",
+      "stage": "S3",
+      "level": "Feature",
+      "title": "[feature] Attribution telemetry"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOwI",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_m8",
+      "bead_id": "FEA-F-45",
+      "sync_key": "aep-rg-v2:FEA-F-45",
+      "stage": "S3",
+      "level": "Feature",
+      "title": "[feature] Critical-path classification"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOwU",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_nA",
+      "bead_id": "FEA-F-46",
+      "sync_key": "aep-rg-v2:FEA-F-46",
+      "stage": "S3",
+      "level": "Feature",
+      "title": "[feature] Recommendation engine"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOwo",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_nE",
+      "bead_id": "FEA-F-47",
+      "sync_key": "aep-rg-v2:FEA-F-47",
+      "stage": "S3",
+      "level": "Feature",
+      "title": "[feature] Benchmark harness"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOw4",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_nI",
+      "bead_id": "FEA-F-48",
+      "sync_key": "aep-rg-v2:FEA-F-48",
+      "stage": "S3",
+      "level": "Feature",
+      "title": "[feature] Advisor ADR"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOxM",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_nM",
+      "bead_id": "FEA-F-49",
+      "sync_key": "aep-rg-v2:FEA-F-49",
+      "stage": "S3",
+      "level": "Feature",
+      "title": "[feature] Capability catalog versioning"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOxk",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_nQ",
+      "bead_id": "FEA-F-50",
+      "sync_key": "aep-rg-v2:FEA-F-50",
+      "stage": "S3",
+      "level": "Feature",
+      "title": "[feature] Benchmark lab fixtures"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOyE",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_nU",
+      "bead_id": "FEA-F-51",
+      "sync_key": "aep-rg-v2:FEA-F-51",
+      "stage": "S3",
+      "level": "Feature",
+      "title": "[feature] Cross-workload scenarios"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOyU",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_nY",
+      "bead_id": "FEA-F-52",
+      "sync_key": "aep-rg-v2:FEA-F-52",
+      "stage": "S4",
+      "level": "Feature",
+      "title": "[feature] Memory pressure telemetry"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOyY",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_nc",
+      "bead_id": "FEA-F-53",
+      "sync_key": "aep-rg-v2:FEA-F-53",
+      "stage": "S4",
+      "level": "Feature",
+      "title": "[feature] Memory reservations"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOyo",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_ng",
+      "bead_id": "FEA-F-54",
+      "sync_key": "aep-rg-v2:FEA-F-54",
+      "stage": "S4",
+      "level": "Feature",
+      "title": "[feature] OOM containment"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOy4",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_nk",
+      "bead_id": "FEA-F-55",
+      "sync_key": "aep-rg-v2:FEA-F-55",
+      "stage": "S4",
+      "level": "Feature",
+      "title": "[feature] Agent memory contract"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOzA",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_no",
+      "bead_id": "FEA-F-56",
+      "sync_key": "aep-rg-v2:FEA-F-56",
+      "stage": "S4",
+      "level": "Feature",
+      "title": "[feature] Agent memory durability"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOzc",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_nw",
+      "bead_id": "FEA-F-57",
+      "sync_key": "aep-rg-v2:FEA-F-57",
+      "stage": "S5",
+      "level": "Feature",
+      "title": "[feature] Ralph and backlog adapter"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOzo",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_n0",
+      "bead_id": "FEA-F-58",
+      "sync_key": "aep-rg-v2:FEA-F-58",
+      "stage": "S5",
+      "level": "Feature",
+      "title": "[feature] Work queue fairness"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxO0Q",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_n4",
+      "bead_id": "FEA-F-59",
+      "sync_key": "aep-rg-v2:FEA-F-59",
+      "stage": "S5",
+      "level": "Feature",
+      "title": "[feature] CPU tokens"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxO0s",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_n8",
+      "bead_id": "FEA-F-60",
+      "sync_key": "aep-rg-v2:FEA-F-60",
+      "stage": "S5",
+      "level": "Feature",
+      "title": "[feature] Memory and disk reservations"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxO08",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_oA",
+      "bead_id": "FEA-F-61",
+      "sync_key": "aep-rg-v2:FEA-F-61",
+      "stage": "S5",
+      "level": "Feature",
+      "title": "[feature] I/O coordination"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxO1M",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_oE",
+      "bead_id": "FEA-F-62",
+      "sync_key": "aep-rg-v2:FEA-F-62",
+      "stage": "S5",
+      "level": "Feature",
+      "title": "[feature] Priorities and aging"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxO1c",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_oI",
+      "bead_id": "FEA-F-63",
+      "sync_key": "aep-rg-v2:FEA-F-63",
+      "stage": "S5",
+      "level": "Feature",
+      "title": "[feature] Remote worker registry"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxO1s",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_oM",
+      "bead_id": "FEA-F-64",
+      "sync_key": "aep-rg-v2:FEA-F-64",
+      "stage": "S5",
+      "level": "Feature",
+      "title": "[feature] Remote dispatch and reconciliation"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxO14",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_oQ",
+      "bead_id": "FEA-F-65",
+      "sync_key": "aep-rg-v2:FEA-F-65",
+      "stage": "S5",
+      "level": "Feature",
+      "title": "[feature] Cache namespace isolation"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxO2Y",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_oU",
+      "bead_id": "FEA-F-66",
+      "sync_key": "aep-rg-v2:FEA-F-66",
+      "stage": "S5",
+      "level": "Feature",
+      "title": "[feature] Shared cache trust domain"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxO2w",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_oY",
+      "bead_id": "FEA-F-67",
+      "sync_key": "aep-rg-v2:FEA-F-67",
+      "stage": "S5",
+      "level": "Feature",
+      "title": "[feature] Multi-agent concurrency proof"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxO3E",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_oc",
+      "bead_id": "FEA-F-68",
+      "sync_key": "aep-rg-v2:FEA-F-68",
+      "stage": "S6",
+      "level": "Feature",
+      "title": "[feature] Retention planner"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxO3w",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_og",
+      "bead_id": "FEA-F-69",
+      "sync_key": "aep-rg-v2:FEA-F-69",
+      "stage": "S6",
+      "level": "Feature",
+      "title": "[feature] Governed reclamation transaction"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxO4E",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_ok",
+      "bead_id": "FEA-F-70",
+      "sync_key": "aep-rg-v2:FEA-F-70",
+      "stage": "S6",
+      "level": "Feature",
+      "title": "[feature] Byte verification and audit"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxO4Q",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_oo",
+      "bead_id": "FEA-F-71",
+      "sync_key": "aep-rg-v2:FEA-F-71",
+      "stage": "S6",
+      "level": "Feature",
+      "title": "[feature] P2 adoption evaluation"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxO4c",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_os",
+      "bead_id": "FEA-F-72",
+      "sync_key": "aep-rg-v2:FEA-F-72",
+      "stage": "S6",
+      "level": "Feature",
+      "title": "[feature] Benchmark evidence promotion"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxO4s",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_ow",
+      "bead_id": "FEA-F-73",
+      "sync_key": "aep-rg-v2:FEA-F-73",
+      "stage": "S6",
+      "level": "Feature",
+      "title": "[feature] CLI experience and reporting"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxO5E",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_o0",
+      "bead_id": "FEA-F-74",
+      "sync_key": "aep-rg-v2:FEA-F-74",
+      "stage": "S6",
+      "level": "Feature",
+      "title": "[feature] Dashboard"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxO5M",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_o4",
+      "bead_id": "FEA-F-75",
+      "sync_key": "aep-rg-v2:FEA-F-75",
+      "stage": "S6",
+      "level": "Feature",
+      "title": "[feature] Cost and capacity reporting"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxO5c",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_o8",
+      "bead_id": "FEA-F-76",
+      "sync_key": "aep-rg-v2:FEA-F-76",
+      "stage": "S6",
+      "level": "Feature",
+      "title": "[feature] Cross-platform conformance"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxO54",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_pA",
+      "bead_id": "FEA-F-77",
+      "sync_key": "aep-rg-v2:FEA-F-77",
+      "stage": "S6",
+      "level": "Feature",
+      "title": "[feature] Release and rollback"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxOzU",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_ns",
+      "bead_id": "FEA-F-ns-sync",
+      "sync_key": "aep-rg-v2:FEA-F-ns-sync",
+      "stage": "S4",
+      "level": "Feature",
+      "title": "[feature] NeuroStrata local journal and idempotent sync"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPIU",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_sM",
+      "bead_id": "SUB-F-38",
+      "sync_key": "aep-rg-v2:SUB-F-38",
+      "stage": "S3",
+      "level": "Subfeature",
+      "title": "[subfeature] Subfeature: Cargo adapter"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPIc",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_sQ",
+      "bead_id": "SUB-F-39",
+      "sync_key": "aep-rg-v2:SUB-F-39",
+      "stage": "S3",
+      "level": "Subfeature",
+      "title": "[subfeature] Subfeature: Node adapter"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPIo",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_sU",
+      "bead_id": "SUB-F-40",
+      "sync_key": "aep-rg-v2:SUB-F-40",
+      "stage": "S3",
+      "level": "Subfeature",
+      "title": "[subfeature] Subfeature: Python adapter"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPJI",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_sY",
+      "bead_id": "SUB-F-41",
+      "sync_key": "aep-rg-v2:SUB-F-41",
+      "stage": "S3",
+      "level": "Subfeature",
+      "title": "[subfeature] Subfeature: Generic adapter protocol"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPJ4",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_sc",
+      "bead_id": "SUB-F-42",
+      "sync_key": "aep-rg-v2:SUB-F-42",
+      "stage": "S3",
+      "level": "Subfeature",
+      "title": "[subfeature] Subfeature: Build timing ingestion"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPKE",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_sg",
+      "bead_id": "SUB-F-43",
+      "sync_key": "aep-rg-v2:SUB-F-43",
+      "stage": "S3",
+      "level": "Subfeature",
+      "title": "[subfeature] Subfeature: Hyperfine and dependency graph"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPKc",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_ss",
+      "bead_id": "SUB-F-44",
+      "sync_key": "aep-rg-v2:SUB-F-44",
+      "stage": "S3",
+      "level": "Subfeature",
+      "title": "[subfeature] Subfeature: Attribution telemetry"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPKs",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_sw",
+      "bead_id": "SUB-F-45",
+      "sync_key": "aep-rg-v2:SUB-F-45",
+      "stage": "S3",
+      "level": "Subfeature",
+      "title": "[subfeature] Subfeature: Critical-path classification"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPLI",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_s4",
+      "bead_id": "SUB-F-46",
+      "sync_key": "aep-rg-v2:SUB-F-46",
+      "stage": "S3",
+      "level": "Subfeature",
+      "title": "[subfeature] Subfeature: Recommendation engine"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPLU",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_s8",
+      "bead_id": "SUB-F-47",
+      "sync_key": "aep-rg-v2:SUB-F-47",
+      "stage": "S3",
+      "level": "Subfeature",
+      "title": "[subfeature] Subfeature: Benchmark harness"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPLk",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_tE",
+      "bead_id": "SUB-F-48",
+      "sync_key": "aep-rg-v2:SUB-F-48",
+      "stage": "S3",
+      "level": "Subfeature",
+      "title": "[subfeature] Subfeature: Advisor ADR"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPL0",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_tI",
+      "bead_id": "SUB-F-49",
+      "sync_key": "aep-rg-v2:SUB-F-49",
+      "stage": "S3",
+      "level": "Subfeature",
+      "title": "[subfeature] Subfeature: Capability catalog versioning"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPME",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_tM",
+      "bead_id": "SUB-F-50",
+      "sync_key": "aep-rg-v2:SUB-F-50",
+      "stage": "S3",
+      "level": "Subfeature",
+      "title": "[subfeature] Subfeature: Benchmark lab fixtures"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPMY",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_tQ",
+      "bead_id": "SUB-F-51",
+      "sync_key": "aep-rg-v2:SUB-F-51",
+      "stage": "S3",
+      "level": "Subfeature",
+      "title": "[subfeature] Subfeature: Cross-workload scenarios"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPMw",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_tU",
+      "bead_id": "SUB-F-52",
+      "sync_key": "aep-rg-v2:SUB-F-52",
+      "stage": "S4",
+      "level": "Subfeature",
+      "title": "[subfeature] Subfeature: Memory pressure telemetry"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPNE",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_tc",
+      "bead_id": "SUB-F-53",
+      "sync_key": "aep-rg-v2:SUB-F-53",
+      "stage": "S4",
+      "level": "Subfeature",
+      "title": "[subfeature] Subfeature: Memory reservations"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPN4",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_tg",
+      "bead_id": "SUB-F-54",
+      "sync_key": "aep-rg-v2:SUB-F-54",
+      "stage": "S4",
+      "level": "Subfeature",
+      "title": "[subfeature] Subfeature: OOM containment"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPOE",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_tk",
+      "bead_id": "SUB-F-55",
+      "sync_key": "aep-rg-v2:SUB-F-55",
+      "stage": "S4",
+      "level": "Subfeature",
+      "title": "[subfeature] Subfeature: Agent memory contract"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPOc",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_ts",
+      "bead_id": "SUB-F-56",
+      "sync_key": "aep-rg-v2:SUB-F-56",
+      "stage": "S4",
+      "level": "Subfeature",
+      "title": "[subfeature] Subfeature: Agent memory durability"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPPg",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_t4",
+      "bead_id": "SUB-F-57",
+      "sync_key": "aep-rg-v2:SUB-F-57",
+      "stage": "S5",
+      "level": "Subfeature",
+      "title": "[subfeature] Subfeature: Ralph and backlog adapter"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPPs",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_t8",
+      "bead_id": "SUB-F-58",
+      "sync_key": "aep-rg-v2:SUB-F-58",
+      "stage": "S5",
+      "level": "Subfeature",
+      "title": "[subfeature] Subfeature: Work queue fairness"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPQI",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_uA",
+      "bead_id": "SUB-F-59",
+      "sync_key": "aep-rg-v2:SUB-F-59",
+      "stage": "S5",
+      "level": "Subfeature",
+      "title": "[subfeature] Subfeature: CPU tokens"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPQo",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_uE",
+      "bead_id": "SUB-F-60",
+      "sync_key": "aep-rg-v2:SUB-F-60",
+      "stage": "S5",
+      "level": "Subfeature",
+      "title": "[subfeature] Subfeature: Memory and disk reservations"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPRM",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_uI",
+      "bead_id": "SUB-F-61",
+      "sync_key": "aep-rg-v2:SUB-F-61",
+      "stage": "S5",
+      "level": "Subfeature",
+      "title": "[subfeature] Subfeature: I/O coordination"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPRc",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_uM",
+      "bead_id": "SUB-F-62",
+      "sync_key": "aep-rg-v2:SUB-F-62",
+      "stage": "S5",
+      "level": "Subfeature",
+      "title": "[subfeature] Subfeature: Priorities and aging"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPSE",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_uQ",
+      "bead_id": "SUB-F-63",
+      "sync_key": "aep-rg-v2:SUB-F-63",
+      "stage": "S5",
+      "level": "Subfeature",
+      "title": "[subfeature] Subfeature: Remote worker registry"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPTA",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_uY",
+      "bead_id": "SUB-F-64",
+      "sync_key": "aep-rg-v2:SUB-F-64",
+      "stage": "S5",
+      "level": "Subfeature",
+      "title": "[subfeature] Subfeature: Remote dispatch and reconciliation"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPTU",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_ug",
+      "bead_id": "SUB-F-65",
+      "sync_key": "aep-rg-v2:SUB-F-65",
+      "stage": "S5",
+      "level": "Subfeature",
+      "title": "[subfeature] Subfeature: Cache namespace isolation"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPTo",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_uk",
+      "bead_id": "SUB-F-66",
+      "sync_key": "aep-rg-v2:SUB-F-66",
+      "stage": "S5",
+      "level": "Subfeature",
+      "title": "[subfeature] Subfeature: Shared cache trust domain"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPUA",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_uo",
+      "bead_id": "SUB-F-67",
+      "sync_key": "aep-rg-v2:SUB-F-67",
+      "stage": "S5",
+      "level": "Subfeature",
+      "title": "[subfeature] Subfeature: Multi-agent concurrency proof"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPUo",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_us",
+      "bead_id": "SUB-F-68",
+      "sync_key": "aep-rg-v2:SUB-F-68",
+      "stage": "S6",
+      "level": "Subfeature",
+      "title": "[subfeature] Subfeature: Retention planner"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPU4",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_uw",
+      "bead_id": "SUB-F-69",
+      "sync_key": "aep-rg-v2:SUB-F-69",
+      "stage": "S6",
+      "level": "Subfeature",
+      "title": "[subfeature] Subfeature: Governed reclamation transaction"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPVY",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_u0",
+      "bead_id": "SUB-F-70",
+      "sync_key": "aep-rg-v2:SUB-F-70",
+      "stage": "S6",
+      "level": "Subfeature",
+      "title": "[subfeature] Subfeature: Byte verification and audit"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPVo",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_u4",
+      "bead_id": "SUB-F-71",
+      "sync_key": "aep-rg-v2:SUB-F-71",
+      "stage": "S6",
+      "level": "Subfeature",
+      "title": "[subfeature] Subfeature: P2 adoption evaluation"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPWI",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_u8",
+      "bead_id": "SUB-F-72",
+      "sync_key": "aep-rg-v2:SUB-F-72",
+      "stage": "S6",
+      "level": "Subfeature",
+      "title": "[subfeature] Subfeature: Benchmark evidence promotion"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPXA",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_vA",
+      "bead_id": "SUB-F-73",
+      "sync_key": "aep-rg-v2:SUB-F-73",
+      "stage": "S6",
+      "level": "Subfeature",
+      "title": "[subfeature] Subfeature: CLI experience and reporting"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPXU",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_vE",
+      "bead_id": "SUB-F-74",
+      "sync_key": "aep-rg-v2:SUB-F-74",
+      "stage": "S6",
+      "level": "Subfeature",
+      "title": "[subfeature] Subfeature: Dashboard"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPXo",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_vI",
+      "bead_id": "SUB-F-75",
+      "sync_key": "aep-rg-v2:SUB-F-75",
+      "stage": "S6",
+      "level": "Subfeature",
+      "title": "[subfeature] Subfeature: Cost and capacity reporting"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPYE",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_vM",
+      "bead_id": "SUB-F-76",
+      "sync_key": "aep-rg-v2:SUB-F-76",
+      "stage": "S6",
+      "level": "Subfeature",
+      "title": "[subfeature] Subfeature: Cross-platform conformance"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPYc",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_vQ",
+      "bead_id": "SUB-F-77",
+      "sync_key": "aep-rg-v2:SUB-F-77",
+      "stage": "S6",
+      "level": "Subfeature",
+      "title": "[subfeature] Subfeature: Release and rollback"
+    },
+    {
+      "item_id": "PVTI_lAHOAF8vzc4BtrzezhMxPPA",
+      "content_id": "DI_lAHOAF8vzc4BtrzezgL5_t0",
+      "bead_id": "SUB-F-ns-sync",
+      "sync_key": "aep-rg-v2:SUB-F-ns-sync",
+      "stage": "S4",
+      "level": "Subfeature",
+      "title": "[subfeature] Subfeature: NeuroStrata local journal and idempotent sync"
+    }
+  ]
+}
