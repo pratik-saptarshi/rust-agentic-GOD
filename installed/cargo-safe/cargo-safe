@@ -1,0 +1,165 @@
+#!/bin/bash
+
+set -euo pipefail
+
+BUILD_VOLUME="/Volumes/Build"
+DATA_VOLUME="/System/Volumes/Data"
+BUILD_ROOT="$BUILD_VOLUME/rust"
+
+MIN_DATA_GIB=40
+MIN_BUILD_GIB=20
+
+CARGO_BIN="/opt/homebrew/bin/cargo"
+
+die() {
+    echo "ERROR: $*" >&2
+    exit 1
+}
+
+# Validate dedicated filesystem.
+MOUNT_POINT=$(
+    /bin/df -Pk "$BUILD_VOLUME" |
+    /usr/bin/awk 'NR == 2 {
+        for (i=6; i<=NF; i++)
+            printf "%s%s", $i, (i<NF ? " " : "")
+    }'
+)
+
+[ "$MOUNT_POINT" = "$BUILD_VOLUME" ] ||
+    die "Dedicated Build volume is not mounted."
+
+[ -x "$CARGO_BIN" ] ||
+    die "Homebrew Cargo executable not found."
+
+available_gib() {
+    /bin/df -Pk "$1" |
+        /usr/bin/awk 'NR == 2 {
+            print int($4 / 1048576)
+        }'
+}
+
+DATA_FREE=$(available_gib "$DATA_VOLUME")
+BUILD_FREE=$(available_gib "$BUILD_VOLUME")
+
+[ "$DATA_FREE" -ge "$MIN_DATA_GIB" ] ||
+    die "macOS free space below ${MIN_DATA_GIB} GiB."
+
+[ "$BUILD_FREE" -ge "$MIN_BUILD_GIB" ] ||
+    die "Build free space below ${MIN_BUILD_GIB} GiB."
+
+# Permit toolchain inspection outside a workspace.
+case "${1:-}" in
+    --version|-V|--help|-h)
+        exec "$CARGO_BIN" "$@"
+        ;;
+esac
+
+# Reject explicit routing overrides in managed mode.
+for arg in "$@"; do
+    case "$arg" in
+        --target-dir|--target-dir=*|\
+        --manifest-path|--manifest-path=*|\
+        --config|--config=*)
+            die "Unsupported routing override: $arg"
+            ;;
+    esac
+done
+
+# Resolve the actual Cargo workspace.
+MANIFEST=$(
+    "$CARGO_BIN" locate-project \
+        --workspace \
+        --message-format plain
+) || die "Unable to locate Cargo workspace."
+
+WORKSPACE=$(
+    cd "$(dirname "$MANIFEST")" && pwd -P
+)
+
+NAME=$(
+    basename "$WORKSPACE" |
+        tr -c '[:alnum:]_.-' '_'
+)
+
+HASH=$(
+    printf '%s' "$WORKSPACE" |
+        shasum -a 256 |
+        cut -c1-16
+)
+
+# Determine workload category.
+case "$WORKSPACE" in
+    "$HOME"/Git-SCM/ns-wt/verify-*|\
+    "$HOME"/Git-SCM/ns-wt/kani-*)
+        CATEGORY="verification"
+        ;;
+    "$HOME"/Git-SCM/ns-wt/*|\
+    "$HOME"/Git-SCM/.remediation/*)
+        CATEGORY="agents"
+        ;;
+    *)
+        CATEGORY="main"
+        ;;
+esac
+
+# Explicit classification override if needed.
+CATEGORY="${CARGO_SAFE_CATEGORY:-$CATEGORY}"
+
+case "$CATEGORY" in
+    main|agents|verification) ;;
+    *) die "Invalid workload category." ;;
+esac
+
+TARGET="$BUILD_ROOT/targets/$CATEGORY/$NAME-$HASH"
+
+export CARGO_TARGET_DIR="$TARGET"
+export CARGO_BUILD_BUILD_DIR="$TARGET"
+
+MODE="${CARGO_SAFE_MODE:-standard}"
+
+case "$MODE" in
+    standard)
+        # Preserve normal Cargo profile behavior.
+        ;;
+    optimized)
+        export CARGO_PROFILE_DEV_DEBUG="line-tables-only"
+        export CARGO_PROFILE_TEST_DEBUG="line-tables-only"
+        export CARGO_INCREMENTAL=0
+        ;;
+    *)
+        die "Invalid CARGO_SAFE_MODE: $MODE"
+        ;;
+esac
+
+# Enable cache only when explicitly requested.
+if [ "${CARGO_SAFE_CACHE:-0}" = "1" ]; then
+
+    SCCACHE_BIN=$(command -v sccache) ||
+        die "sccache is not installed."
+
+    export RUSTC_WRAPPER="$SCCACHE_BIN"
+    export SCCACHE_DIR="$BUILD_ROOT/cache/sccache"
+    export SCCACHE_CACHE_SIZE="10G"
+
+    # Incremental Rust compilation is generally
+    # incompatible with sccache caching.
+    export CARGO_INCREMENTAL=0
+fi
+
+echo "=== MANAGED CARGO PREFLIGHT ===" >&2
+echo "macOS free:   ${DATA_FREE} GiB" >&2
+echo "Build free:   ${BUILD_FREE} GiB" >&2
+echo "Workspace:    $WORKSPACE" >&2
+echo "Category:     $CATEGORY" >&2
+echo "Target:       $TARGET" >&2
+echo "Mode:         $MODE" >&2
+echo "Cache:        ${CARGO_SAFE_CACHE:-0}" >&2
+
+# Inspection mode: do not start compilation.
+if [ "${1:-}" = "--inspect" ]; then
+    exit 0
+fi
+
+mkdir -p "$TARGET"
+
+exec "$CARGO_BIN" "$@"
